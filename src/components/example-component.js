@@ -8,7 +8,7 @@ class ExampleComponent extends HTMLButtonElement {
     console.log("Added New Example Component");
     this.textContent = "Example Component"
     this.addEventListener("click", (event) => {
-      console.log("Registered CLick for Example Component");
+      console.log("Registered Click for Example Component");
 
       const textBox = document.createElement("input");
       textBox.type = "text";
@@ -21,7 +21,7 @@ class ExampleComponent extends HTMLButtonElement {
           scene : textBox
         }
       }));
-      
+
     });
   }
 }
