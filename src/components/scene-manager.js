@@ -9,6 +9,7 @@ class SceneManager extends HTMLElement {
 
 
     this.addEventListener("sm-switch-scene", (event) => { switch_scene(event)});
+    this.addEventListener("sm-clear-scene", (event) => { clear_scene(event)});
 
 
 
