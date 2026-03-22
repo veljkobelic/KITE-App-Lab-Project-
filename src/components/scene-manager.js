@@ -5,24 +5,29 @@ class SceneManager extends HTMLElement {
   }
 
   connectedCallback() {
-    console.log("Added New Example Component");
+    const sceneManager = document.createElement("button", {is: "example-component"});
+    this.appendChild(sceneManager);
+
+    console.log("Added New Scene Manager");
 
 
-    this.addEventListener("sm-switch-scene", (event) => { switch_scene(event)});
-    this.addEventListener("sm-clear-scene", (event) => { clear_scene(event)});
+    this.addEventListener("sm-switch-scene", (event) => { this.switch_scene(event)});
+    this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
 
+  }
 
-
-    function switch_scene(event) {
-      if (event.detail && event.detail.scene instanceof HTMLElement) {
-        this.replaceChildren(event.detail.scene);
-      }
-    }
-
-    function clear_scene() {
-      this.replaceChildren();
+  switch_scene(event) {
+    console.log("Registered switch_scene event");
+    if (event.detail && event.detail.scene instanceof HTMLElement) {
+      this.replaceChildren(event.detail.scene);
     }
   }
+
+  clear_scene(event) {
+    console.log("Registered clear_scene event");
+    this.replaceChildren();
+  }
+  
 }
 
 customElements.define("scene-manager", SceneManager);
