@@ -12,7 +12,7 @@ class NovelSelector extends HTMLElement {
             { id: 'notarin-telefonieren', title: 'Mit Notarin telefonieren' }
         ];
 
-        // HTML for the list (tailwind is not correctly set up right now)
+        // HTML for the list
         const novelItemsHtml = availableNovels.map(novel => `
             <div data-id="${novel.id}" 
                  class="novel-item group w-full text-center py-4 cursor-pointer hover:bg-gray-50 transition-colors border-b border-black last:border-b-0">
