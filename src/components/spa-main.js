@@ -1,3 +1,5 @@
+import "./scene-manager.js";
+
 class SpaMain extends HTMLElement {
   
   constructor() {

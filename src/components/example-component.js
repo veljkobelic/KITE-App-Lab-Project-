@@ -1,4 +1,4 @@
-class ExampleComponent extends HTMLButtonElement {
+class ExampleComponent extends HTMLElement {
   
   constructor() {
     super();
@@ -9,16 +9,11 @@ class ExampleComponent extends HTMLButtonElement {
     this.textContent = "Example Component"
     this.addEventListener("click", (event) => {
       console.log("Registered Click for Example Component");
-
-      const textBox = document.createElement("input");
-      textBox.type = "text";
-      textBox.value = "Example Text";
-      textBox.className = "p-2 border border-gray-400 rounded";
       
       let sm = document.querySelector("scene-manager");
       sm.dispatchEvent(new CustomEvent("sm-switch-scene", {
         detail: {
-          scene : textBox
+          scene : "start-scene"
         }
       }));
 
@@ -26,4 +21,4 @@ class ExampleComponent extends HTMLButtonElement {
   }
 }
 
-customElements.define("example-component", ExampleComponent, {extends:"button"});
+customElements.define("example-component", ExampleComponent);
