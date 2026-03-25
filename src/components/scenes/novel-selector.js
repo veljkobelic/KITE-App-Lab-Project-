@@ -3,7 +3,6 @@ class NovelSelector extends HTMLElement {
 
         console.log("Added New Novel Selector Component");
 
-
         // Novel map
         const availableNovels = [
             { id: 'buero-anmieten', title: 'Büro anmieten' },
@@ -50,15 +49,16 @@ class NovelSelector extends HTMLElement {
         const items = this.querySelectorAll('.novel-item');
         items.forEach(item => {
             item.addEventListener('click', (event) => {
-                const novelId = event.currentTarget.getAttribute('data-id');
-                
-                console.log(`[Interaction] Novel geklickt: ${novelId}`);
-                
 
+                // just for log info (for now)
+                const novelId = event.currentTarget.getAttribute('data-id');
+                console.log(`Novel clicked: ${novelId}`);
                 
+                // switching to a scene
                 this.dispatchEvent(new CustomEvent("sm-switch-scene", {
                     detail: { 
                         scene: "start-scene" 
+                        // novelId: novelId (probably needed?)
                     },
                     bubbles: true,
                     composed: true  
