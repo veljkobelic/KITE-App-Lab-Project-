@@ -1,6 +1,9 @@
 class NovelSelector extends HTMLElement {
     connectedCallback() {
 
+        console.log("Added New Novel Selector Component");
+
+
         // Novel map
         const availableNovels = [
             { id: 'buero-anmieten', title: 'Büro anmieten' },
@@ -51,11 +54,14 @@ class NovelSelector extends HTMLElement {
                 
                 console.log(`[Interaction] Novel geklickt: ${novelId}`);
                 
-                // singal outside of component
-                this.dispatchEvent(new CustomEvent('switch-to-novel', {
-                    detail: { id: novelId },
+
+                
+                this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+                    detail: { 
+                        scene: "example-component" 
+                    },
                     bubbles: true,
-                    composed: true
+                    composed: true  
                 }));
             });
         });

@@ -13,7 +13,7 @@ class ExampleComponent extends HTMLElement {
       let sm = document.querySelector("scene-manager");
       sm.dispatchEvent(new CustomEvent("sm-switch-scene", {
         detail: {
-          scene : "start-scene"
+          scene : "novel-selector"
         }
       }));
 
