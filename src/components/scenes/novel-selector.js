@@ -58,7 +58,7 @@ class NovelSelector extends HTMLElement {
                 
                 this.dispatchEvent(new CustomEvent("sm-switch-scene", {
                     detail: { 
-                        scene: "example-component" 
+                        scene: "start-scene" 
                     },
                     bubbles: true,
                     composed: true  
