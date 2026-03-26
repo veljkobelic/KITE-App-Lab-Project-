@@ -1,5 +1,5 @@
-import "./sceens/start-scene.js";
-import "./sceens/novel-scene.js";
+import "./scenes/start-scene.js";
+import "./scenes/novel-scene.js";
 
 
 class SceneManager extends HTMLElement {
