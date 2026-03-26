@@ -1,0 +1,41 @@
+class dialogueList extends HTMLElement {
+  
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.renderMessageBox();
+
+    this.messageContainer = this.querySelector('.message-container');
+    this.choiceContainer = this.querySelector('.choice-container');
+  }
+
+  renderMessageBox() {
+    this.innerHTML = `
+      <div class="message-container flex-1 overflow-y-auto flex flex-col p-5 gap-4"></div>
+      <div class="choice-container flex flex-col gap-2.5 p-5 empty:hidden"></div>
+    `;
+  }
+
+  // Provide input variable to distinguish between message sender to adjust message color and position (left/right)
+  showMessage(text) {
+    const messageBox = document.createElement('div');
+    const baseClasses = "max-w-[80%] px-4 py-3 rounded-xl leading-relaxed break-words animate-fade-in text-white";
+
+    if() {
+        messageBox.className = `${baseClasses} self-start bg-kite-green rounded-bl-sm`;
+    } else {
+      messageBox.className = `${baseClasses} self-end bg-kite-blue rounded-br-sm`;
+    }
+
+    messageBox.textContent = text;
+    this.messageContainer.appendChild(messageBox);
+    this.scrollToBottom();
+  }
+
+  showChoices(arrayOfChoices) {}
+
+
+
+}
