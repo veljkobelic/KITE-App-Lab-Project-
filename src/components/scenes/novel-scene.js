@@ -1,7 +1,10 @@
+import "../dummy-scrolling-display.js"
+
 class NovelScene extends HTMLElement {
   
   constructor() {
     super();
+    this.scrollingDisplay = document.createElement("scrolling-display");
   }
 
   currentNovel = {};
@@ -11,8 +14,13 @@ class NovelScene extends HTMLElement {
   scrollingDisplay;
 
   async connectedCallback() {
-
+    
+    //Event Setup
     this.addEventListener("user-confirmation", (event) => { this.userConfirmation(event)});
+
+    this.appendChild(this.scrollingDisplay);
+
+    console.log(this.scrollingDisplay);
 
     let response = await fetch("../../assets/novels.json");
     let data = await response.json();
@@ -46,14 +54,17 @@ class NovelScene extends HTMLElement {
 
       case 4: //Show Message Event
         this.scrollingDisplay.showMessage(this.currentEvent['text']);
-        console.log(this.currentEvent['text']);
+        this.nextNovel();
         this.resolveCurrentEvent();
+        break;
       case 5: //Add Choice Event
-        this.currentChoices.push(this.currentEvent['onChoice']);
+        this.currentChoices.push(this.currentEvent);
+        this.nextNovel();
         this.resolveCurrentEvent();
+        break;
       case 6: //Show Choices Event
-        this.scrollingDisplay.showChoices();
-        console.log(this.currentChoices);
+        this.scrollingDisplay.showChoices(this.currentChoices);
+        break;
       case 7: //End Novel Event
 
         // This case does not exist
@@ -94,33 +105,41 @@ class NovelScene extends HTMLElement {
       case 16: //???
 
       default:
-        console.log("Unknown event with Id");
+        console.log(`Unknown event with Id ${this.currentEvent['id']}`);
     }
   }
 
+
+  userConfirmation(choice) {
+    // Only accept user Confirmation, if the current event is 
+    if(this.currentEvent['eventType'] != 6) {
+      console.log(`Invalid State --- novel-scene.userConfirmation ${this.currentEvent['eventType']}`);
+      return;
+    }
+    
+    console.log(this.currentChoices);
+    console.log(choice);
+    this.switchTo(this.currentChoices[choice['detail']]['onChoice']);
+    
+    this.currentChoices = [];
+    this.resolveCurrentEvent();
+
+  }
+
+  
   nextNovel() {
+    this.switchTo(this.currentEvent['nextId']);
+  }
+
+  switchTo(id) {
     let events = this.currentNovel['novelEvents'];
     for(let i = 0; i < events.length; i++) {
-      if(events[i]['id'] === this.currentEvent['nextId']) {
+      if(events[i]['id'] === id) {
         this.currentEvent = events[i];
         return true;
       }
     }
     return false;
-  }
-
-  userConfirmation(choice) {
-    // Only accept user Confirmation, if the current event is 
-    if(this.currentEvent['event-type'] != 6) {
-      console.log("Invalid State --- novel-scene.userConfirmation");
-      return;
-    }
-    this.currentEvent = this.currentNovel['novelEvents'].currentChoices[choice];
-    
-    this.resolveCurrentEvent();
-
-    this.currentChoices = [];
-
   }
 }
 
