@@ -9,7 +9,7 @@ class StartScene extends HTMLElement {
     const sm = document.querySelector('scene-manager');
     sm.dispatchEvent(new CustomEvent("sm-switch-scene", {
       detail: {
-        scene : "novel-scene"
+        scene : "novel-selector"
       }
     }));
   }
