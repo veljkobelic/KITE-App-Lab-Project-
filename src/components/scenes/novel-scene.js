@@ -5,6 +5,7 @@ class NovelScene extends HTMLElement {
   constructor() {
     super();
     this.dialogueList = document.createElement("dialogue-list");
+    this.dialogueList.classList.add("h-screen");
   }
 
   novel = {};
@@ -19,7 +20,6 @@ class NovelScene extends HTMLElement {
     //Event Setup
     this.addEventListener("user-confirmation", (event) => { this.userConfirmation(event)});
 
-    this.appendChild(this.dialogueList);
     this.classList.add("flex", "flex-col", "items-center", "justify-center", "min-h-screen", "bg-blue-50/30", "font-sans");
 
     console.log(this.dialogueList);
@@ -29,7 +29,22 @@ class NovelScene extends HTMLElement {
     let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
+    this.createBackground();
+
+    document.getElementById('#background').appendChild(this.dialogueList);
+
     this.resolveCurrentEvent();
+  }
+
+  createBackground() {
+    const backgroundImageFileName = this.novel['name'] + '_BG.png';
+    const backgroundImage = new Image();
+    backgroundImage.src = 'assets/Images/Background/' + backgroundImageFileName;
+    const background = document.createElement('div');
+    background.style.backgroundImage = 'url(' + backgroundImage.src + ')';
+    background.id = '#background';
+    background.classList.add("pointer-events-none", "bg-[url("+ backgroundImage.src +"]", "bg-cover", "bg-center", "min-h-64");
+    this.appendChild(background);
   }
 
   resolveCurrentEvent() {
