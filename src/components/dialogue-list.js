@@ -50,10 +50,23 @@ class dialogueList extends HTMLElement {
 
       this.choiceContainer.appendChild(choiceButton);
     });
-    this.scrollToBottom();
+    this.scrollToBottom();  
   }
 
+  handleChoiceSelection(index, text) {
+    this.choiceContainer.innerHTML = '';
+    this.showMessage(text);
+    // Maybe change the information which is passed to the event listener 
+    const event = new CustomEvent('user-confirmation', {
+      detail: { choiceIndex: index },
+      bubbles: true,
+    });
+    this.dispatchEvent(event);
+  }
 
-
-
+  scrollToBottom() {
+  requestAnimationFrame(() => {
+    this.messageContainer.scrollTop = this.messageContainer.scrollHeight;
+  });
+}
 }
