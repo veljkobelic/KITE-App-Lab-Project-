@@ -1,37 +1,32 @@
-import "../dummy-scrolling-display.js"
+import "../dialogue-list.js"
 
 class NovelScene extends HTMLElement {
   
   constructor() {
     super();
-    this.scrollingDisplay = document.createElement("scrolling-display");
+    this.dialogueList = document.createElement("dialogue-list");
   }
 
-  currentNovel = {};
+  novel = {};
   currentEvent = {};
   currentChoices = [];
 
-  scrollingDisplay;
+  dialogueList;
 
-  async connectedCallback() {
+  connectedCallback() {
+    this.novel = this.args['novel']
     
     //Event Setup
     this.addEventListener("user-confirmation", (event) => { this.userConfirmation(event)});
 
-    this.appendChild(this.scrollingDisplay);
+    this.appendChild(this.dialogueList);
+    this.classList.add("flex", "flex-col", "items-center", "justify-center", "min-h-screen", "bg-blue-50/30", "font-sans");
 
-    console.log(this.scrollingDisplay);
+    console.log(this.dialogueList);
 
-    let response = await fetch("../../assets/novels.json");
-    let data = await response.json();
-    let novels = data['visualNovels'];
-    this.novels = novels;
+    console.log(this.novel);
 
-    console.log(this.novels);
-    console.log(typeof this.novels);
-
-    this.currentNovel = novels[0];
-    let events = this.currentNovel['novelEvents'];
+    let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
     this.resolveCurrentEvent();
@@ -45,26 +40,22 @@ class NovelScene extends HTMLElement {
         break;
 
       case 2: //Character Join Event
-        this.nextNovel();
-        this.resolveCurrentEvent();
+        console.log("Character Join Event");
         break;
       case 3: //Character Exit Event
 
+        console.log("Character Exit Event");
         break;
 
       case 4: //Show Message Event
-        this.scrollingDisplay.showMessage(this.currentEvent['text']);
-        this.nextNovel();
-        this.resolveCurrentEvent();
+        this.dialogueList.showMessage(this.currentEvent['text']);
         break;
       case 5: //Add Choice Event
         this.currentChoices.push(this.currentEvent);
-        this.nextNovel();
-        this.resolveCurrentEvent();
         break;
       case 6: //Show Choices Event
-        this.scrollingDisplay.showChoices(this.currentChoices);
-        break;
+        this.dialogueList.showChoices(this.currentChoices);
+        return;
       case 7: //End Novel Event
 
         // This case does not exist
@@ -83,17 +74,17 @@ class NovelScene extends HTMLElement {
       case 10: //Gpt Promt Event
 
         console.log("GPT Promt Event");
-        break;
-
-      case 11: //Save Persistent Event
-
-        console.log("Save Persistent Event");
-        dispatchEvent(new CustomEvent("sm-switch-scene", {
+        this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "novel-selector"
           },
           bubbles : true
         }));
+        return;
+
+      case 11: //Save Persistent Event
+
+        console.log("Save Persistent Event");
         break;
 
       case 12: //Mark Bias Event
@@ -113,6 +104,8 @@ class NovelScene extends HTMLElement {
       default:
         console.log(`Unknown event with Id ${this.currentEvent['id']}`);
     }
+    this.nextNovel();
+    this.resolveCurrentEvent();
   }
 
 
@@ -125,7 +118,7 @@ class NovelScene extends HTMLElement {
     
     console.log(this.currentChoices);
     console.log(choice);
-    this.switchTo(this.currentChoices[choice['detail']]['onChoice']);
+    this.switchTo(this.currentChoices[choice['detail']['choiceIndex']]['onChoice']);
     
     this.currentChoices = [];
     this.resolveCurrentEvent();
@@ -138,7 +131,7 @@ class NovelScene extends HTMLElement {
   }
 
   switchTo(id) {
-    let events = this.currentNovel['novelEvents'];
+    let events = this.novel['novelEvents'];
     for(let i = 0; i < events.length; i++) {
       if(events[i]['id'] === id) {
         this.currentEvent = events[i];

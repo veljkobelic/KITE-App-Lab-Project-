@@ -1,4 +1,4 @@
-class dialogueList extends HTMLElement {
+class DialogueList extends HTMLElement {
   
   constructor() {
     super();
@@ -67,8 +67,11 @@ class dialogueList extends HTMLElement {
   }
 
   scrollToBottom() {
-  requestAnimationFrame(() => {
-    this.messageContainer.scrollTop = this.messageContainer.scrollHeight;
-  });
+    requestAnimationFrame(() => {
+      this.messageContainer.scrollTop = this.messageContainer.scrollHeight;
+    });
+  }
 }
-}
+
+
+customElements.define("dialogue-list", DialogueList);

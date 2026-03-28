@@ -28,6 +28,7 @@ class SceneManager extends HTMLElement {
 
     if (event.detail && typeof event.detail.scene === 'string') {
       const newScene = document.createElement(event.detail.scene);
+      newScene.args = event.detail.args;
       this.replaceChildren(newScene);
     }
   }

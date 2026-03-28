@@ -1,6 +1,7 @@
 {
     "visualNovels": [
         {
+            "name": "Einstieg",
             "title": "Mehr zu KITE",
             "description": "Hier kannst du den Einstiegs-Dialog erneut spielen.",
             "novelEvents": [
@@ -679,6 +680,7 @@
             ]
         },
         {
+            "name": "Eltern",
             "title": "Eltern informieren",
             "description": "Du hast dich entschieden, ein Unternehmen zu gründen, und teilst das nun deinen Eltern mit.",
             "novelEvents": [
@@ -1813,6 +1815,7 @@
             ]
         },
         {
+            "name": "Honorar",
             "title": "Honorar verhandeln",
             "description": "Du bist in Kontakt mit einer Kundin gekommen. Nachdem geklärt wurde, dass deine angebotenen Leistungen zu den Anforderungen deines Gegenübers passen, geht es nun um die Honorarverhandlung.",
             "novelEvents": [
@@ -4373,6 +4376,7 @@
             ]
         },
         {
+            "name": "Investor",
             "title": "Investor überzeugen",
             "description": "Du triffst dich mit einem Angel Investor, der auf einer Pitch Night Interesse an deiner Innovation gezeigt hat und nun mehr erfahren möchte.",
             "novelEvents": [
@@ -5316,6 +5320,7 @@
             ]
         },
         {
+            "name": "Kreditantrag",
             "title": "Kredit beantragen",
             "description": "Du hast heute einen Banktermin, um einen Kredit zu beantragen.",
             "novelEvents": [
@@ -8118,6 +8123,7 @@
             ]
         },
         {
+            "name": "Notarin",
             "title": "Mit Notarin telefonieren",
             "description": "Du rufst bei einer Notarin an, um einen Termin für deine Gründung auszumachen.",
             "novelEvents": [
@@ -8710,6 +8716,7 @@
             ]
         },
         {
+            "name": "Presse",
             "title": "Interview abklären",
             "description": "Auf einer Veranstaltung stellst du deine Geschäftsidee vor und wirst danach von einer Journalistin angesprochen.",
             "novelEvents": [
@@ -10174,6 +10181,7 @@
             ]
         },
         {
+            "name": "Vermieter",
             "title": "Büro anmieten",
             "description": "Du hast heute einen Termin für die Besichtigung von Büro-Räumen.",
             "novelEvents": [
