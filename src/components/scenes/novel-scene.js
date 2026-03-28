@@ -88,11 +88,11 @@ class NovelScene extends HTMLElement {
       case 11: //Save Persistent Event
 
         console.log("Save Persistent Event");
-        const sm = document.querySelector('scene-manager');
-        sm.dispatchEvent(new CustomEvent("sm-switch-scene", {
+        dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "novel-selector"
-          }
+          },
+          bubbles : true
         }));
         break;
 

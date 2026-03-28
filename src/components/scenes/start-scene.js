@@ -6,11 +6,11 @@ class StartScene extends HTMLElement {
 
   connectedCallback() {
     console.log("Starting");
-    const sm = document.querySelector('scene-manager');
-    sm.dispatchEvent(new CustomEvent("sm-switch-scene", {
+    this.dispatchEvent(new CustomEvent("sm-switch-scene", {
       detail: {
         scene : "novel-selector"
-      }
+      },
+      bubbles : true
     }));
   }
 }
