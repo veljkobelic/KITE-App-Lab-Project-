@@ -34,7 +34,25 @@ class dialogueList extends HTMLElement {
     this.scrollToBottom();
   }
 
-  showChoices(arrayOfChoices) {}
+  showChoices(arrayOfChoices) {
+    this.choiceContainer.innerHTML = '';
+
+    arrayOfChoices.forEach((choiceObj, index) => {
+      const choiceButton = document.createElement('button');
+
+      choiceButton.className = "bg-white border-2 border-gray-300 p-4 rounded-lg text-base cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+
+      choiceButton.textContent = choiceObj.text;
+
+      choiceButton.addEventListener('click', () => {
+        this.handleChoiceSelection(index, choiceObj.text);
+      });
+
+      this.choiceContainer.appendChild(choiceButton);
+    });
+    this.scrollToBottom();
+  }
+
 
 
 
