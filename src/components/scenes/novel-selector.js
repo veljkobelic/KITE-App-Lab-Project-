@@ -8,17 +8,6 @@ class NovelSelector extends HTMLElement {
         let data = await response.json();
         this.novels = data['visualNovels'];
 
-        // Novel map
-        // const availableNovels = [
-        //     { id: 'buero-anmieten', title: 'Büro anmieten' },
-        //     { id: 'eltern-informieren', title: 'Eltern informieren' },
-        //     { id: 'honorar-verhandeln', title: 'Honorar verhandeln' },
-        //     { id: 'interview-abklaren', title: 'Interview abklären' },
-        //     { id: 'investor-ueberzeugen', title: 'Investor überzeugen' },
-        //     { id: 'kredit-beantragen', title: 'Kredit beantragen' },
-        //     { id: 'notarin-telefonieren', title: 'Mit Notarin telefonieren' }
-        // ];
-
         // HTML for the list
         const novelItemsHtml = this.novels.map(novel => `
             <div data-id="${novel.name}" 
