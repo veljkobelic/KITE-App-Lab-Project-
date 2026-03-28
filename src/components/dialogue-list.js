@@ -23,11 +23,13 @@ class dialogueList extends HTMLElement {
     const messageBox = document.createElement('div');
     const baseClasses = "max-w-[80%] px-4 py-3 rounded-xl leading-relaxed break-words animate-fade-in text-white";
 
-    if() {
-        messageBox.className = `${baseClasses} self-start bg-kite-green rounded-bl-sm`;
-    } else {
-      messageBox.className = `${baseClasses} self-end bg-kite-blue rounded-br-sm`;
-    }
+    // if() {
+    //     messageBox.className = `${baseClasses} self-start bg-kite-green rounded-bl-sm`;
+    // } else {
+    //   messageBox.className = `${baseClasses} self-end bg-kite-blue rounded-br-sm`;
+    // }
+
+    messageBox.className = baseClasses
 
     messageBox.textContent = text;
     this.messageContainer.appendChild(messageBox);
