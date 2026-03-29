@@ -1,3 +1,5 @@
+import '../headers/navigation-header.js';
+
 class NovelSelector extends HTMLElement {
     connectedCallback() {
 
@@ -26,9 +28,11 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = `
+            <navigation-header></navigation-header>
+
             <div class="flex flex-col items-center justify-center min-h-screen bg-blue-50/30 font-sans">
                 <div class="w-full max-w-md bg-white/80 p-6 rounded-sm shadow-sm">
-                    
+
                     <h1 class="text-2xl font-bold text-center mb-8 tracking-[0.2em] text-slate-800">
                         NOVELS
                     </h1>
@@ -40,7 +44,6 @@ class NovelSelector extends HTMLElement {
                 </div>
             </div>
         `;
-
         this.addEventListeners();
     }
 
