@@ -13,7 +13,6 @@ export class NavigationHeader extends BaseHeader {
   }
 
   setupEvents() {
-    // WICHTIG: Ruft die Events für 'Legal' und 'Settings' aus dem BaseHeader auf!
     super.setupEvents();
 
     this.querySelector('#btn-nav').onclick = () => {
