@@ -13,8 +13,13 @@ export class ClosingHeader extends BaseHeader {
 
   setupEvents() {
     super.setupEvents();
+
     this.querySelector('#btn-close').onclick = () => {
-      this.dispatchEvent(new CustomEvent('sm-close-view', { bubbles: true, composed: true }));
+      this.dispatchEvent(new CustomEvent('sm-switch-scene', {
+        // detail: { scene: "novel-selector" }, 
+        bubbles: true, 
+        composed: true 
+      }));
     };
   }
 }

@@ -1,3 +1,4 @@
+// navigation-header.js
 import { BaseHeader } from './base-header.js';
 
 export class NavigationHeader extends BaseHeader {
@@ -12,9 +13,15 @@ export class NavigationHeader extends BaseHeader {
   }
 
   setupEvents() {
+    // WICHTIG: Ruft die Events für 'Legal' und 'Settings' aus dem BaseHeader auf!
     super.setupEvents();
+
     this.querySelector('#btn-nav').onclick = () => {
-      this.dispatchEvent(new CustomEvent('sm-open-nav', { bubbles: true, composed: true }));
+      this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
+        // detail: { scene: "novel-selector" },
+        bubbles: true, 
+        composed: true 
+      }));
     };
   }
 }

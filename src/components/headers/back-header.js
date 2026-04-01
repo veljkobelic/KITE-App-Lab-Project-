@@ -13,9 +13,15 @@ export class BackHeader extends BaseHeader {
   }
 
   setupEvents() {
+    
     super.setupEvents();
+
     this.querySelector('#btn-back').onclick = () => {
-      this.dispatchEvent(new CustomEvent('sm-go-back', { bubbles: true, composed: true }));
+      this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+        detail: { scene: "novel-selector" },
+        bubbles: true,
+        composed: true
+      }));
     };
   }
 }

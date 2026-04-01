@@ -4,19 +4,22 @@ export class BaseHeader extends HTMLElement {
   }
 
   connectedCallback() {
+    // header is on top 
     this.classList.add('block', 'w-full', 'fixed', 'top-0', 'left-0', 'z-50');
     this.render();
     this.setupEvents();
   }
 
-  // placeholder for the children
+  // placeholder 
   getLeftContent() {
     return `<div></div>`;
   }
 
   render() {
+    // defining design equally for every header
     this.innerHTML = `
       <header class="flex items-center justify-between px-8 py-5 bg-[#0d264f] text-white shadow-md">
+        
         <div class="flex items-center h-full">
           ${this.getLeftContent()}
         </div>
@@ -36,7 +39,9 @@ export class BaseHeader extends HTMLElement {
   }
 
   setupEvents() {
-    this.querySelector('#btn-legal').onclick = () => console.log("Legal Click");
-    this.querySelector('#btn-settings').onclick = () => console.log("Settings Click");
+
+    // For legal and settings to build in later
+    this.querySelector('#btn-legal').onclick = () => console.log("Legal Click (Base)");
+    this.querySelector('#btn-settings').onclick = () => console.log("Settings Click (Base)");
   }
 }

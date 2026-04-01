@@ -30,7 +30,9 @@ class NovelScene extends HTMLElement {
     let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
-    this.injectBackHeader();
+    const header = document.createElement("back-header");
+    this.prepend(header);
+
     this.createBackground();
 
     document.getElementById('#background').appendChild(this.dialogueList);
@@ -156,22 +158,6 @@ class NovelScene extends HTMLElement {
       }
     }
     return false;
-  }
-
-  // method for header 
-  injectBackHeader() {
-    const header = document.createElement("back-header");
-    
-    // click "back" functionality
-    this.addEventListener("sm-go-back", () => {
-      this.dispatchEvent(new CustomEvent("sm-switch-scene", {
-        detail: { scene: "novel-selector" },
-        bubbles: true,
-        composed: true
-      }));
-    });
-
-    this.prepend(header);
   }
 
 }
