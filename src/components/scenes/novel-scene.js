@@ -1,4 +1,5 @@
 import "../dialogue-list.js"
+import "../headers/back-header.js"
 
 class NovelScene extends HTMLElement {
   
@@ -29,6 +30,7 @@ class NovelScene extends HTMLElement {
     let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
+    this.injectBackHeader();
     this.createBackground();
 
     document.getElementById('#background').appendChild(this.dialogueList);
@@ -155,7 +157,26 @@ class NovelScene extends HTMLElement {
     }
     return false;
   }
+
+  // method for header 
+  injectBackHeader() {
+    const header = document.createElement("back-header");
+    
+    // click "back" functionality
+    this.addEventListener("sm-go-back", () => {
+      this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+        detail: { scene: "novel-selector" },
+        bubbles: true,
+        composed: true
+      }));
+    });
+
+    this.prepend(header);
+  }
+
 }
+
+
 
 customElements.define("novel-scene", NovelScene);
 
