@@ -1,2 +1,16 @@
 @import "tailwindcss";
 
+
+@layer utilities {
+  .my-custom-style {
+    @apply aspect-1/2 max-w-full max-h-screen bg-blue-500 shadow-xl;
+    @media (max-aspect-ratio: 1/2) {
+      @apply w-full;
+      background-color: #75c995;
+    }
+    @media (min-aspect-ratio: 1/2) {
+      @apply h-full;
+      background-color: #755995;
+    }
+  }
+}

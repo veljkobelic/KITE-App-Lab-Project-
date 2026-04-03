@@ -5,6 +5,7 @@ class StartScene extends HTMLElement {
 
   connectedCallback() {
     console.log("Starting Scene loaded");
+    this.classList.add("max-w-full", "max-h-full", "box-border")
 
     // html body
     this.innerHTML = `
