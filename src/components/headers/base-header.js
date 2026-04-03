@@ -25,8 +25,8 @@ export class BaseHeader extends HTMLElement {
         </div>
 
         <div class="flex items-center gap-6">
-          <button id="btn-legal" class="w-10 h-10 rounded-full bg-white text-[#0d264f] flex items-center justify-center font-bold text-2xl cursor-pointer hover:scale-110 transition-transform shadow-md">
-            §
+          <button id="btn-legal" class="w-10 h-10 text-white cursor-pointer hover:scale-110 transition-transform flex items-center justify-center">
+            <img src="assets/Images/Buttons/Icon_Legal_Small.png" class="w-10 h-10" />
           </button>
           <button id="btn-settings" class="w-10 h-10 text-white cursor-pointer hover:scale-110 transition-transform flex items-center justify-center">
             <img src="assets/Images/Buttons/settings.png" class="w-10 h-10" />
