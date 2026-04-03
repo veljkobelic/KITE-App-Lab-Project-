@@ -3,10 +3,8 @@ import { BaseHeader } from './base-header.js';
 export class BackHeader extends BaseHeader {
   getLeftContent() {
     return `
-      <button id="btn-back" class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform group text-white">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
-        </svg>
+      <button id="btn-back" class="flex items-center gap-4 text-white cursor-pointer hover:scale-110 transition-transform ml-8">
+        <img class="w-10 h-10 shrink-0" src="assets/Images/DropDown/Arrow_Left.png" />
         <span class="text-3xl font-sans tracking-wide">Zurück</span>
       </button>
     `;
