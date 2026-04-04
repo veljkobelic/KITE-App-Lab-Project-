@@ -3,12 +3,15 @@ image: alpine:latest
 pages:
   stage: deploy
   script:
+    - mkdir -p /tmp/build_assets
+    - cp -r . /tmp/build_assets/
+
     - if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
         mkdir -p public;
-        cp -r . public/;
+        cp -r /tmp/build_assets/* public/;
       else
         mkdir -p public/review/$CI_COMMIT_REF_SLUG;
-        cp -r . public/review/$CI_COMMIT_REF_SLUG/;
+        cp -r /tmp/build_assets/* public/review/$CI_COMMIT_REF_SLUG/;
       fi
   artifacts:
     paths:
