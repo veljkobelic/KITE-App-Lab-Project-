@@ -2,6 +2,7 @@ class DialogueList extends HTMLElement {
   
   constructor() {
     super();
+    this.renderQueue = Promise.resolve();
   }
 
   connectedCallback() {
@@ -15,54 +16,105 @@ class DialogueList extends HTMLElement {
   renderMessageBox() {
     this.innerHTML = `
       <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-smooth flex flex-col p-5">
-        <div class="message-container flex flex-col p-5 gap-4 shrink-0"></div>
+        <div class="message-container mt-auto flex flex-col gap-4 shrink-0"></div>
         <div class="choice-container flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
       </div>
     `;
   }
 
-  // Provide input variable to distinguish between message sender to adjust message color and position (left/right)
-  showMessage(text, isUser = false) {
-    const messageBox = document.createElement('div');
-    const baseClasses = "max-w-[80%] leading-relaxed text-white p-4 rounded-lg text-base text-left transition-all duration-300 opacity-0 translate-y-2";
+  async showMessage(text, isUser = false) {
+    this.renderQueue = this.renderQueue.then(() => {
+      return new Promise((resolve) => {
+        const messageBox = document.createElement('div');
+        const baseClasses = "leading-relaxed text-white p-6 rounded-xl text-lg text-left transition-all duration-300 opacity-0 translate-y-2 grid ease-out scale-95";
 
-    if(isUser) {
-      messageBox.className = `${baseClasses} self-end bg-[#0d264f] rounded-lg`;
-    } else {
-      messageBox.className = `${baseClasses} self-start bg-cyan-700 rounded-lg`;
-    }
+        if(isUser) {
+          messageBox.className = `${baseClasses} max-w-[80%] self-end bg-[#0d264f] rounded-lg`;
+        } else {
+          messageBox.className = `${baseClasses} self-center w-full bg-cyan-700 rounded-lg`;
+        }
 
-    messageBox.textContent = text;
-    this.messageContainer.appendChild(messageBox);
+        const invisibleBox = document.createElement('span');
+        invisibleBox.className = "invisible col-start-1 row-start-1";
+        invisibleBox.textContent = text;
 
-    requestAnimationFrame(() => {
-        messageBox.classList.remove('opacity-0', 'translate-y-2');
-        this.scrollToBottom();
-    });
+        const typewriterBox = document.createElement('span');
+        typewriterBox.className = "col-start-1 row-start-1";
+        typewriterBox.textContent = '';
+
+        messageBox.appendChild(invisibleBox);
+        messageBox.appendChild(typewriterBox);
+        this.messageContainer.appendChild(messageBox);
+
+        requestAnimationFrame(() => {
+            messageBox.classList.remove('opacity-0', 'translate-y-2', 'scale-95');
+            messageBox.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+            this.scrollToBottom();
+
+            let charIndex = 0;
+            const typeInterval = setInterval(() => {
+            if (charIndex < text.length) {
+              typewriterBox.textContent += text.charAt(charIndex);
+              charIndex++;
+            } else {
+              clearInterval(typeInterval);
+              resolve();
+            }
+          }, 25);
+        });
+      })
+    })
+    return this.renderQueue;
   }
 
   showChoices(arrayOfChoices) {
-    this.choiceContainer.innerHTML = '';
+    this.renderQueue = this.renderQueue.then(() => {
+      return new Promise((resolve) => {
+        this.choiceContainer.innerHTML = '';
 
-    arrayOfChoices.forEach((choiceObj, index) => {
-      const choiceButton = document.createElement('button');
+        arrayOfChoices.forEach((choiceObj, index) => {
+          const choiceButton = document.createElement('button');
 
-      choiceButton.className = "bg-white border-2 border-gray-300 p-4 rounded-lg text-base cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.className = "overflow-hidden relative group scale-95 animate-breathe bg-white border-2 border-gray-300 p-6 rounded-xl text-lg cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300 group-hover:text-[#0d264f]">${choiceObj.text}</span>`;
 
-      choiceButton.textContent = choiceObj.text;
+          choiceButton.addEventListener('click', async (e) => {
+            const allButtons = this.choiceContainer.querySelectorAll('button');
+            allButtons.forEach(btn => {
+              btn.disabled = true;
+              btn.classList.remove('animate-breathe');
+            });
+            
+            const fillCircle = document.createElement('div');
+            fillCircle.className = "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 rounded-full bg-[#0d264f] transition-all duration-500 ease-out z-0";
+            choiceButton.appendChild(fillCircle);
 
-      choiceButton.addEventListener('click', () => {
-        this.handleChoiceSelection(index, choiceObj.text);
-      });
+            const textSpan = choiceButton.querySelector('span');
+            textSpan.classList.add('text-white');
+            textSpan.classList.remove('group-hover:text-[#0d264f]');
 
-      this.choiceContainer.appendChild(choiceButton);
-    });
-    this.scrollToBottom();  
+            requestAnimationFrame(() => {
+              fillCircle.classList.remove('w-0', 'h-0');
+              fillCircle.classList.add('w-[250%]', 'aspect-square');
+            });
+
+            await new Promise(r => setTimeout(r, 500));
+            
+            this.handleChoiceSelection(index, choiceObj.text);
+          });
+
+          this.choiceContainer.appendChild(choiceButton);
+        });
+        this.scrollToBottom(); 
+        resolve();
+      })
+    }) 
+    return this.renderQueue;
   }
 
-  handleChoiceSelection(index, text) {
+  async handleChoiceSelection(index, text) {
     this.choiceContainer.innerHTML = '';
-    this.showMessage(text, true);
+    await this.showMessage(text, true);
     // Maybe change the information which is passed to the event listener 
     const event = new CustomEvent('user-confirmation', {
       detail: { choiceIndex: index },
