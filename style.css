@@ -18,6 +18,14 @@
   .bg-blue-ud {
     @apply bg-[url(assets/Images/SceneBase/Background_Blue_upside_down.png)]
   }
+
+  .bg-panorama {
+    @apply bg-[url(assets/Images/FoundersBubble/Panorama.png)]
+  }
+
+  .bg-panorama-landschaft {
+    @apply bg-[url(assets/Images/FoundersBubble/Panorama_Landschaft.png)]
+  }
 }
 
 @source inline("pointer-events-auto");
@@ -112,3 +120,13 @@
 @source inline("md:h-80");
 @source inline("md:w-80");
 @source inline("md:text-9xl");
+
+
+
+
+
+@source inline("bg-[#6d004d]");
+@source inline("overflow-x-scroll h-300 w-[2000px]");
+@source inline("bg-red-500 bg-green-500 bg-blue-500 h-100");
+@source inline("bg-top-right");
+@source inline("bg-white/50")

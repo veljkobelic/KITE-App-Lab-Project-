@@ -16,7 +16,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
 
 
-    const startScene = document.createElement("start-scene");
+    const startScene = document.createElement("novel-selector");
     this.appendChild(startScene);
 
 

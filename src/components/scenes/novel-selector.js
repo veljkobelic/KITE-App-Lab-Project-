@@ -20,46 +20,28 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = `
-            <div class="flex flex-col items-center justify-center min-h-screen bg-blue-50/30 font-sans">
-                <div class="w-full max-w-md bg-white/80 p-6 rounded-sm shadow-sm">
-                    
-                    <h1 class="text-2xl font-bold text-center mb-8 tracking-[0.2em] text-slate-800">
-                        NOVELS
-                    </h1>
-                    
-                    <div class="border-t border-black">
-                        ${novelItemsHtml}
+            <div class="w-full h-full bg-[#6d004d]">
+                <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
+                    <div id=bg-1 class="w-full h-300 bg-panorama">
                     </div>
-
-                </div> 
+                </div>
             </div>
+            
         `;
+        
 
         this.addEventListeners();
     }
 
+    bg_pos = 0;
+
     // listener for clicking on a novel
     addEventListeners() {
-        const items = this.querySelectorAll('.novel-item');
-        items.forEach(item => {
-            item.addEventListener('click', (event) => {
-
-                // just for log info (for now)
-                const novelId = event.currentTarget.getAttribute('data-id');
-                console.log(`Novel clicked: ${novelId}`);
-                
-                // switching to a scene
-                this.dispatchEvent(new CustomEvent("sm-switch-scene", {
-                    detail: { 
-                        scene: "novel-scene",
-                        args: {
-                            novel: this.novels.find(novel => novel.name === novelId)
-                        }
-                    },
-                    bubbles: true,
-                    composed: true  
-                }));
-            });
+        this.addEventListener("wheel", (e) => {
+            console.log("Wheel Event " + e.deltaY);
+            this.bg_pos += e.deltaY > 0 ? 1 : -1;
+            console.log(this.bg_pos);
+            document.getElementById('bg-1').style = `background-position: ${this.bg_pos}% 0%;`
         });
     }
 }
