@@ -129,4 +129,11 @@
 @source inline("overflow-x-scroll h-300 w-[2000px]");
 @source inline("bg-red-500 bg-green-500 bg-blue-500 h-100");
 @source inline("bg-top-right");
-@source inline("bg-white/50")
+@source inline("bg-white/50");
+
+@source inline("text-center align-bottom");
+@source inline("font-semibold");
+@source inline("select-none");
+@source inline("stroke-5 stroke-12 stroke-red-500 ");
+@source inline("text-4xl leading-12");
+@source inline("content-start");

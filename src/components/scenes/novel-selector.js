@@ -8,6 +8,8 @@ class NovelSelector extends HTMLElement {
         let data = await response.json();
         this.novels = data['visualNovels'];
 
+        
+
         // HTML for the list
         const novelItemsHtml = this.novels.map(novel => `
             <div data-id="${novel.name}" 
@@ -18,11 +20,39 @@ class NovelSelector extends HTMLElement {
             </div>
         `).join('');
 
+
+        let hexagon = `
+            <path d="
+            M 96.5,0 
+            L 209.5,0 
+            Q 229.5,0 239.5,17.3
+            L 296,115.7
+            Q 306,133 296,150.3
+            L 239.5,248.7
+            Q 229.5,266 209.5,266
+            L 96.5,266
+            Q 76.5,266 66.5,248.7
+            L 10,150.3
+            Q 0,133 10,115.7
+            L 66.5,17.3
+            Q 76.5,0 96.5,0
+            Z" 
+            fill="lime" 
+            stroke="red" 
+            stroke-width="12"/>
+            <foreignObject x="50" y="80" width="200" height="106" class="flex items-center">
+                <p class="w-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">Eltern Informieren</p>
+            </foreignObject>
+        `;
+
         // base structure
         this.innerHTML = `
             <div class="w-full h-full bg-[#6d004d]">
                 <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
                     <div id=bg-1 class="w-full h-300 bg-panorama">
+                        <svg viewBox="0 0 1000 1000" class="w-full h-full">
+                            ${hexagon}
+                        <svg>
                     </div>
                 </div>
             </div>
