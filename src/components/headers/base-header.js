@@ -1,45 +1,49 @@
 export class BaseHeader extends HTMLElement {
-  constructor() {
-    super();
-  }
-
   connectedCallback() {
-    // header is on top 
-    this.classList.add('block', 'w-full', 'fixed', 'top-0', 'left-0', 'z-50');
+    // Set component layout styles for SVG environment
+    Object.assign(this.style, {
+      display: 'block',
+      width: '1000px',
+      position: 'absolute',
+      top: '0',
+      left: '0',
+      zIndex: '50'
+    });
     this.render();
     this.setupEvents();
   }
 
-  // placeholder 
-  getLeftContent() {
-    return `<div></div>`;
-  }
+  // Placeholder for specific left-side content (override in child classes)
+  getLeftContent() { return `<div></div>`; }
 
   render() {
-    // defining design equally for every header
     this.innerHTML = `
-      <header class="flex items-center justify-between px-8 py-5 bg-[#0d264f] text-white shadow-md">
-        
-        <div class="flex items-center h-full">
-          ${this.getLeftContent()}
-        </div>
+      <header style="width: 1000px; background-color: #0B1A2D; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div style="display: flex; align-items: center; padding: 20px 30px; width: 1000px; box-sizing: border-box;">
+          
+          <div style="display: flex; align-items: center;">
+            ${this.getLeftContent()}
+          </div>
 
-        <div class="flex items-center gap-6">
-          <button id="btn-legal" class="w-10 h-10 text-white cursor-pointer hover:scale-110 transition-transform flex items-center justify-center">
-            <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" class="w-10 h-10" />
-          </button>
-          <button id="btn-settings" class="w-10 h-10 text-white cursor-pointer hover:scale-110 transition-transform flex items-center justify-center">
-            <img src="assets/Images/Buttons/settings.png" class="w-10 h-10" />
-          </button>
+          <div style="display: flex; align-items: center; gap: 30px; margin-left: auto;">
+            <button id="btn-legal" style="background: none; border: none; padding: 0; cursor: default; display: flex;">
+              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" style="width: 40px; height: 40px; object-fit: contain;" />
+            </button>
+            <button id="btn-settings" style="background: none; border: none; padding: 0; cursor: default; display: flex;">
+              <img src="assets/Images/Buttons/settings.png" style="width: 40px; height: 40px; object-fit: contain;" />
+            </button>
+          </div>
+
         </div>
       </header>
     `;
   }
 
   setupEvents() {
-
-    // For legal and settings to build in later
-    this.querySelector('#btn-legal').onclick = () => console.log("Legal Click (Base)");
-    this.querySelector('#btn-settings').onclick = () => console.log("Settings Click (Base)");
+    // Basic event listeners for shared header buttons
+    const l = this.querySelector('#btn-legal'), s = this.querySelector('#btn-settings');
+    if(l) l.onclick = () => console.log("Legal Clicked");
+    if(s) s.onclick = () => console.log("Settings Clicked");
   }
 }
+customElements.define('base-header', BaseHeader);
