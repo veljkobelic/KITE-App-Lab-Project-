@@ -46,15 +46,12 @@ class SceneManager extends HTMLElement {
   }
 
   switch_to_last_scene() {
-    // Ensure there is a previous scene to go back to
     if (this.sceneHistory.length > 1) {
       // Remove current scene from the stack
       this.sceneHistory.pop(); 
       
-      // Get the previous scene's data
+       // Create and load the previous scene
       const lastSceneData = this.sceneHistory[this.sceneHistory.length - 1]; 
-      
-      // Create and load the previous scene
       const newScene = document.createElement(lastSceneData.scene.toLowerCase());
       newScene.args = lastSceneData.args;
       this.replaceChildren(newScene);
