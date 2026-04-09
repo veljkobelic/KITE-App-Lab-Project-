@@ -8,10 +8,6 @@ export class BaseHeader extends HTMLElement {
   }
 
   connectedCallback() {
-    Object.assign(this.style, {
-      display: 'block', width: '1000px', position: 'absolute', top: '0', left: '0', zIndex: '50',
-      cursor: 'default', userSelect: 'none', webkitUserSelect: 'none'
-    });
     this.render();
     this.setupEvents();
   }
@@ -29,10 +25,10 @@ export class BaseHeader extends HTMLElement {
 
           <div style="display:flex; align-items:flex-end; gap:60px; margin-left:auto;">
             <button id="btn-legal" style="${this.btnStyle}" ${this.clickEffect}>
-              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" draggable="false" ondragstart="return false;" style="${this.imgStyle}" />
+              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" style="${this.imgStyle}" />
             </button>
             <button id="btn-settings" style="${this.btnStyle}" ${this.clickEffect}>
-              <img src="assets/Images/Buttons/settings.png" draggable="false" ondragstart="return false;" style="${this.imgStyle}" />
+              <img src="assets/Images/Buttons/settings.png" style="${this.imgStyle}" />
             </button>
           </div>
 
