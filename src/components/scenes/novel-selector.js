@@ -1,4 +1,4 @@
-import '../headers/closing-header.js';
+import '../headers/navigation-header.js';
 
 class NovelSelector extends HTMLElement {
     
@@ -59,6 +59,7 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = `
+            <navigation-header></navigation-header>
             <div class="w-full h-full bg-[#6d004d]">
                 <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
                     <div id=bg-1 class="w-full h-300 bg-panorama">

@@ -1,3 +1,5 @@
+import '../headers/closing-header.js';
+
 class NovelSelectorSidebar extends HTMLElement {
     
     async connectedCallback() {

@@ -14,7 +14,7 @@ export class ClosingHeader extends BaseHeader {
     const c = this.querySelector('#btn-close');
     if(c) {
       c.onclick = () => this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
-        detail: { scene: "start-scene" }, bubbles: true, composed: true 
+        detail: { scene: "novel-selector" }, bubbles: true, composed: true 
       }));
     }
   }
