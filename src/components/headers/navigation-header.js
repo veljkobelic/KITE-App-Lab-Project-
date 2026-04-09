@@ -5,7 +5,7 @@ export class NavigationHeader extends BaseHeader {
   getLeftContent() {
     return `
       <button id="btn-nav" style="background: none; border: none; padding: 0; cursor: default; display: flex;">
-        <img src="assets/Images/Buttons/burger_menu_4x.png" style="width: 40px; height: 40px; object-fit: contain;" />
+        <img src="assets/Images/Buttons/burger_menu_4x.png" style="width: 55px; height: 55px; object-fit: contain;" />
       </button>`;
   }
 
