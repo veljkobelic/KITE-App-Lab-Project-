@@ -1,3 +1,5 @@
+import '../headers/closing-header.js';
+
 class NovelSelector extends HTMLElement {
     
     async connectedCallback() {
@@ -11,7 +13,6 @@ class NovelSelector extends HTMLElement {
         
 
         // HTML for the list
-
         
         function createHex(posX, posY, hexFill, hexBorder, text) {
             return `
@@ -69,7 +70,6 @@ class NovelSelector extends HTMLElement {
             </div>
             
         `;
-        
 
         this.addEventListeners();
     }
