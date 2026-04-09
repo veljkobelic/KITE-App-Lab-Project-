@@ -1,4 +1,4 @@
-import '../headers/navigation-header.js';
+import '../headers/closing-header.js';
 
 class NovelSelector extends HTMLElement {
     
@@ -22,7 +22,7 @@ class NovelSelector extends HTMLElement {
         // base structure
         this.innerHTML = `
             <div class="flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
-                <navigation-header></navigation-header>
+                <closing-header></closing-header>
                 <div class="w-full h-full p-15">
                     
                     <h1 class="select-none text-5xl font-semibold text-center mt-5 mb-20 tracking-tight text-[#0b1a2d]">
