@@ -1,4 +1,12 @@
 export class BaseHeader extends HTMLElement {
+  constructor() {
+    super();
+    // Shared styles defined once in the base class
+    this.btnStyle = "background:none; border:none; padding:0; cursor:default; display:flex; outline:none;";
+    this.imgStyle = "width:60px; height:60px; object-fit:contain; pointer-events:none;";
+    this.clickEffect = `onmousedown="this.style.opacity='0.7'" onmouseup="this.style.opacity='1'" onmouseleave="this.style.opacity='1'"`;
+  }
+
   connectedCallback() {
     Object.assign(this.style, {
       display: 'block', width: '1000px', position: 'absolute', top: '0', left: '0', zIndex: '50',
@@ -11,10 +19,6 @@ export class BaseHeader extends HTMLElement {
   getLeftContent() { return `<div></div>`; }
 
   render() {
-    // Shared style for buttons to darken on click (active) and prevent dragging 
-    const btnStyle = "background:none; border:none; padding:0; cursor:default; display:flex; outline:none;";
-    const imgStyle = "width:60px; height:60px; object-fit:contain; pointer-events:none; -webkit-user-drag:none;";
-
     this.innerHTML = `
       <header style="width:1000px; background-color:#0B1A2D;">
         <div style="display:flex; align-items:flex-end; padding:120px 30px 20px 30px; width:1000px; box-sizing:border-box;">
@@ -24,17 +28,16 @@ export class BaseHeader extends HTMLElement {
           </div>
 
           <div style="display:flex; align-items:flex-end; gap:60px; margin-left:auto;">
-            <button id="btn-legal" style="${btnStyle}" onmousedown="this.style.opacity='0.7'" onmouseup="this.style.opacity='1'" onmouseleave="this.style.opacity='1'">
-              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" draggable="false" ondragstart="return false;" style="${imgStyle}" />
+            <button id="btn-legal" style="${this.btnStyle}" ${this.clickEffect}>
+              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" draggable="false" ondragstart="return false;" style="${this.imgStyle}" />
             </button>
-            <button id="btn-settings" style="${btnStyle}" onmousedown="this.style.opacity='0.7'" onmouseup="this.style.opacity='1'" onmouseleave="this.style.opacity='1'">
-              <img src="assets/Images/Buttons/settings.png" draggable="false" ondragstart="return false;" style="${imgStyle}" />
+            <button id="btn-settings" style="${this.btnStyle}" ${this.clickEffect}>
+              <img src="assets/Images/Buttons/settings.png" draggable="false" ondragstart="return false;" style="${this.imgStyle}" />
             </button>
           </div>
 
         </div>
-      </header>
-    `;
+      </header>`;
   }
 
   setupEvents() {

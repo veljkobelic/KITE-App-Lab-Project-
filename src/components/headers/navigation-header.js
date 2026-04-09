@@ -1,21 +1,22 @@
 import { BaseHeader } from './base-header.js';
 
 export class NavigationHeader extends BaseHeader {
-  // Override to show hamburger menu icon
+  // Hamburger menu icon
   getLeftContent() {
     return `
-      <button id="btn-nav" style="background: none; border: none; padding: 0; cursor: default; display: flex;">
-        <img src="assets/Images/Buttons/burger_menu_4x.png" style="width: 55px; height: 55px; object-fit: contain;" />
+      <button id="btn-nav" style="${this.btnStyle}" ${this.clickEffect}>
+        <img src="assets/Images/Buttons/burger_menu_4x.png" style="${this.imgStyle}"/>
       </button>`;
   }
 
   setupEvents() {
     super.setupEvents();
-    // Open main menu scene
     const n = this.querySelector('#btn-nav');
-    if(n) n.onclick = () => this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
-      detail: { scene: "main-menu" }, bubbles: true, composed: true 
-    }));
+    if(n) {
+      n.onclick = () => this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
+        detail: { scene: "main-menu" }, bubbles: true, composed: true 
+      }));
+    }
   }
 }
 customElements.define('navigation-header', NavigationHeader);
