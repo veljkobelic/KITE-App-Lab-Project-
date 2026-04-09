@@ -26,12 +26,12 @@ class DialogueList extends HTMLElement {
     this.renderQueue = this.renderQueue.then(() => {
       return new Promise((resolve) => {
         const messageBox = document.createElement('div');
-        const baseClasses = "leading-relaxed text-white p-6 rounded-xl text-lg text-left transition-all duration-300 opacity-0 translate-y-2 grid ease-out scale-95";
+        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-3xl text-left transition-all duration-300 opacity-0 translate-y-2 grid ease-out scale-95";
 
         if(isUser) {
-          messageBox.className = `${baseClasses} max-w-[80%] self-end bg-[#0d264f] rounded-lg`;
+          messageBox.className = `${baseClasses} max-w-[80%] self-end bg-[#0c447f]`;
         } else {
-          messageBox.className = `${baseClasses} self-center w-full bg-cyan-700 rounded-lg`;
+          messageBox.className = `${baseClasses} max-w-[80%] self-start bg-[#0e7f90]`;
         }
 
         const invisibleBox = document.createElement('span');
@@ -75,8 +75,8 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "overflow-hidden relative group scale-95 animate-breathe bg-white border-2 border-gray-300 p-6 rounded-xl text-lg cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
-          choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300 group-hover:text-[#0d264f]">${choiceObj.text}</span>`;
+          choiceButton.className = "overflow-hidden relative group scale-95 animate-breathe bg-white p-5 rounded-2xl text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300">${choiceObj.text}</span>`;
 
           choiceButton.addEventListener('click', async (e) => {
             const allButtons = this.choiceContainer.querySelectorAll('button');
@@ -86,12 +86,11 @@ class DialogueList extends HTMLElement {
             });
             
             const fillCircle = document.createElement('div');
-            fillCircle.className = "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 rounded-full bg-[#0d264f] transition-all duration-500 ease-out z-0";
+            fillCircle.className = "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 rounded-full bg-[#0c447f] transition-all duration-500 ease-out z-0";
             choiceButton.appendChild(fillCircle);
 
             const textSpan = choiceButton.querySelector('span');
             textSpan.classList.add('text-white');
-            textSpan.classList.remove('group-hover:text-[#0d264f]');
 
             requestAnimationFrame(() => {
               fillCircle.classList.remove('w-0', 'h-0');

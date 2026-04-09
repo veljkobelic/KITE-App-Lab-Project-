@@ -51,8 +51,8 @@
 
 /* Element Sizes */
 
-@source inline("h-23 h-64 h-85 h-160 h-full h-screen");
-@source inline("min-h-64 min-h-screen");
+@source inline("h-23 h-64 h-85 h-160 h-1/2 h-full h-screen");
+@source inline("min-h-64 min-h-0 min-h-screen");
 
 @source inline("w-81 w-160 w-170 w-full");
 @source inline("max-w-[80%] max-w-md");
@@ -71,9 +71,9 @@
 
 
 /* Flexbox */
-@source inline("flex flex-1 flex-col items-center justify-center");
+@source inline("flex flex-1 flex-col items-center justify-center justify-start");
 @source inline("gap-2.5 gap-4");
-@source inline("self-start self-end");
+@source inline("self-start self-end self-center");
 
 @source inline("overflow-y-auto");
 @source inline("rounded-xl");
@@ -81,7 +81,7 @@
 
 
 /* Backgrounds */
-@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80");
+@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f]");
 @source inline("bg-cover");
 @source inline("bg-center");
 
@@ -91,10 +91,9 @@
 /* Texts */
 
 @source inline("text-center text-left");
-@source inline("text-base text-xl text-3xl text-4xl text-5xl");
+@source inline("text-base text-lg text-xl text-2xl text-3xl text-4xl text-5xl");
 @source inline("text-white text-slate-800 text-gray-900 text-[#0b1a2d]");
 
-@source inline("text-lg");
 @source inline("font-sans");
 @source inline("font-medium font-semibold font-bold");
 
@@ -106,13 +105,19 @@
 
 /* Misc */
 
-@source inline("transition-colors");
+@source inline("transition-colors transition-all");
 
-@source inline("duration-200");
+@source inline("opacity-100");
+
+@source inline("duration-200 duration-200 duration-500");
 
 @source inline("last:border-b-0");
 
 @source inline("empty:hidden");
+
+@source inline("cursor-pointer");
+
+@source inline("rounded-2xl rounded-full");
 
 @source inline("hover:bg-gray-100");
 @source inline("hover:bg-white");
@@ -142,6 +147,7 @@
 @source inline("left-1/2");
 @source inline("-translate-x-1/2");
 @source inline("-translate-y-1/2");
+@source inline("translate-y-0");
 @source inline("w-0");
 @source inline("h-0");
 @source inline("w-[250%]");
@@ -149,7 +155,7 @@
 @source inline("z-0");
 @source inline("z-10");
 @source inline("group");
-@source inline("group-hover:text-[#0d264f]");
+@source inline("group-hover:text-[#0c447f]");
 @source inline("animate-breathe");
 
 
