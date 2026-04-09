@@ -20,7 +20,7 @@ pages:
     variables:
       PAGES_PREFIX: "$CI_COMMIT_REF_SLUG"
       ENV_NAME: "review/$CI_COMMIT_REF_NAME"
-      ENV_URL: $CI_PAGES_URL/$CI_COMMIT_REF_SLUG
+      ENV_URL: $CI_PAGES_URL
   pages:
     path_prefix: "$PAGES_PREFIX"
   environment:
