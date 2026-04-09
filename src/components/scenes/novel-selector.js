@@ -80,13 +80,13 @@ class NovelSelector extends HTMLElement {
     addEventListeners() {
         this.addEventListener("wheel", (e) => {
             console.log("Wheel Event " + e.deltaY);
-            let change = e.deltaY > 0 ? -1 : 1
-            this.bg_pos += change;
+            let change = e.deltaY > 0 ? 1 : -1
+            this.bg_pos -= e.deltaY;
             console.log(this.bg_pos);
-            document.getElementById('bg-1').style = `background-position: ${0.02 * this.bg_pos}% 0%;`
+            document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`
             let hexCanvas = document.getElementById("hex-canvas");
             let vb = hexCanvas.viewBox.baseVal;
-            hexCanvas.setAttribute('viewBox', `${vb.x + change*3} ${vb.y} ${vb.width} ${vb.height}`)
+            hexCanvas.setAttribute('viewBox', `${this.bg_pos*0.09} ${vb.y} ${vb.width} ${vb.height}`)
         });
     }
 }
