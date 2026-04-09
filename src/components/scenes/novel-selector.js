@@ -69,26 +69,45 @@ class NovelSelector extends HTMLElement {
                     </div>
                 </div>
             </div>
-            
         `;
 
         this.addEventListeners();
     }
 
     bg_pos = 0;
+    isDown = false;
+    startX; scrollLeft;
 
     // listener for clicking on a novel
     addEventListeners() {
         this.addEventListener("wheel", (e) => {
             console.log("Wheel Event " + e.deltaY);
-            let change = e.deltaY > 0 ? 1 : -1
-            this.bg_pos -= e.deltaY;
-            console.log(this.bg_pos);
-            document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`
-            let hexCanvas = document.getElementById("hex-canvas");
-            let vb = hexCanvas.viewBox.baseVal;
-            hexCanvas.setAttribute('viewBox', `${this.bg_pos*0.09} ${vb.y} ${vb.width} ${vb.height}`)
+            this.bg_pos -= (e.deltaY + e.deltaX);
+            this.moveElements()
         });
+
+        this.addEventListener('mousedown', (e) => {
+            this.isDown = true;
+            this.startX = e.pageX;
+        });
+        this.addEventListener('mouseleave', () => this.isDown = false);
+        this.addEventListener('mouseup', () => this.isDown = false);
+        this.addEventListener('mousemove', (e) => {
+            if (!this.isDown) return;
+            const x = e.pageX;
+            const walk = (x - this.startX);
+            this.startX = e.pageX;
+            this.bg_pos -= (walk*24.3);
+            this.moveElements();
+        });
+    }
+
+    moveElements() {
+        console.log(this.bg_pos);
+        document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`;
+        let hexCanvas = document.getElementById("hex-canvas");
+        let vb = hexCanvas.viewBox.baseVal;
+        hexCanvas.setAttribute('viewBox', `${this.bg_pos*0.09} ${vb.y} ${vb.width} ${vb.height}`);
     }
 }
 
