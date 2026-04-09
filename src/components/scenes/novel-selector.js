@@ -32,8 +32,8 @@ class NovelSelector extends HTMLElement {
             L 66.5,17.3
             Q 76.5,0 96.5,0
             Z" 
-            fill="${hexFill}" 
-            stroke="${hexBorder}" 
+            fill=${hexFill} 
+            stroke=${hexBorder}
             stroke-width="12"/>
             <foreignObject 
                 x = "50" 
@@ -53,7 +53,7 @@ class NovelSelector extends HTMLElement {
         let counter = 0;
         const novelItemsHtml = this.novels.map(novel => {
             counter++;
-            return  `${createHex(counter*400, counter*(counter%2==0 ? 100 : 0), "lime", "red", novel.name)}`;
+            return  `${createHex(counter*380, counter%2==0 ? 323 : 125, novel.novelColor, novel.novelFrameColor, novel.title)}`;
         }).join('');
 
         // base structure
@@ -61,7 +61,7 @@ class NovelSelector extends HTMLElement {
             <div class="w-full h-full bg-[#6d004d]">
                 <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
                     <div id=bg-1 class="w-full h-300 bg-panorama">
-                        <svg viewBox="0 0 1000 1000" class="w-full h-full">
+                        <svg id=hex-canvas viewBox="0 0 1000 1000" class="w-full h-full">
                             ${novelItemsHtml}
                         <svg>
                     </div>
@@ -80,9 +80,13 @@ class NovelSelector extends HTMLElement {
     addEventListeners() {
         this.addEventListener("wheel", (e) => {
             console.log("Wheel Event " + e.deltaY);
-            this.bg_pos += e.deltaY > 0 ? 1 : -1;
+            let change = e.deltaY > 0 ? -1 : 1
+            this.bg_pos += change;
             console.log(this.bg_pos);
-            document.getElementById('bg-1').style = `background-position: ${this.bg_pos}% 0%;`
+            document.getElementById('bg-1').style = `background-position: ${0.02 * this.bg_pos}% 0%;`
+            let hexCanvas = document.getElementById("hex-canvas");
+            let vb = hexCanvas.viewBox.baseVal;
+            hexCanvas.setAttribute('viewBox', `${vb.x + change*3} ${vb.y} ${vb.width} ${vb.height}`)
         });
     }
 }
