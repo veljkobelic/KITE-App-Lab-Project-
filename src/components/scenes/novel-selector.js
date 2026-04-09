@@ -11,18 +11,13 @@ class NovelSelector extends HTMLElement {
         
 
         // HTML for the list
-        const novelItemsHtml = this.novels.map(novel => `
-            <div data-id="${novel.name}" 
-                 class="novel-item group w-full text-center py-4 cursor-pointer hover:bg-gray-50 transition-colors border-b border-black last:border-b-0">
-                <span class="text-xl font-medium text-gray-900 group-hover:text-blue-600 tracking-tight">
-                    ${novel.title}
-                </span>
-            </div>
-        `).join('');
 
-
-        let hexagon = `
-            <path d="
+        
+        function createHex(posX, posY, hexFill, hexBorder, text) {
+            return `
+            <path 
+            transform = translate(${posX},${posY})
+            d="
             M 96.5,0 
             L 209.5,0 
             Q 229.5,0 239.5,17.3
@@ -37,13 +32,29 @@ class NovelSelector extends HTMLElement {
             L 66.5,17.3
             Q 76.5,0 96.5,0
             Z" 
-            fill="lime" 
-            stroke="red" 
+            fill="${hexFill}" 
+            stroke="${hexBorder}" 
             stroke-width="12"/>
-            <foreignObject x="50" y="80" width="200" height="106" class="flex items-center">
-                <p class="w-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">Eltern Informieren</p>
+            <foreignObject 
+                x = "50" 
+                y = "80"
+                width = "200"
+                height = "106"
+                transform = translate(${posX},${posY})
+                class = "flex items-center">
+                <p class="w-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">
+                    ${text}
+                </p>
             </foreignObject>
         `;
+        }
+        
+
+        let counter = 0;
+        const novelItemsHtml = this.novels.map(novel => {
+            counter++;
+            return  `${createHex(counter*400, counter*(counter%2==0 ? 100 : 0), "lime", "red", novel.name)}`;
+        }).join('');
 
         // base structure
         this.innerHTML = `
@@ -51,7 +62,7 @@ class NovelSelector extends HTMLElement {
                 <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
                     <div id=bg-1 class="w-full h-300 bg-panorama">
                         <svg viewBox="0 0 1000 1000" class="w-full h-full">
-                            ${hexagon}
+                            ${novelItemsHtml}
                         <svg>
                     </div>
                 </div>
