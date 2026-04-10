@@ -238,6 +238,9 @@
   .h-300 {
     height: calc(var(--spacing) * 300);
   }
+  .h-2000 {
+    height: calc(var(--spacing) * 2000);
+  }
   .h-full {
     height: 100%;
   }

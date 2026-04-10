@@ -1,22 +1,18 @@
 import '../headers/navigation-header.js';
 
 class NovelSelector extends HTMLElement {
+
+    novels = {};
     
-    async connectedCallback() {
-
-        console.log("Added New Novel Selector Component");
-
-        let response = await fetch("assets/novels.json");
-        let data = await response.json();
-        this.novels = data['visualNovels'];
-
-        
-
-        // HTML for the list
-        
-        function createHex(posX, posY, hexFill, hexBorder, text) {
+    getNovel = (novelName) => {
+        return this.novels.find(novel => novel.name === novelName);
+    }
+    
+    createHex = (posX, posY, novelName) => {
+            const novel = this.getNovel(novelName);
             return `
-            <path 
+            <g id=${novelName} class = "hex">
+            <path
             transform = translate(${posX},${posY})
             d="
             M 96.5,0 
@@ -33,8 +29,8 @@ class NovelSelector extends HTMLElement {
             L 66.5,17.3
             Q 76.5,0 96.5,0
             Z" 
-            fill=${hexFill} 
-            stroke=${hexBorder}
+            fill=${novel.novelColor} 
+            stroke=${novel.novelFrameColor}
             stroke-width="12"/>
             <foreignObject 
                 x = "50" 
@@ -44,32 +40,49 @@ class NovelSelector extends HTMLElement {
                 transform = translate(${posX},${posY})
                 class = "flex items-center">
                 <p class="w-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">
-                    ${text}
+                    ${novel.title}
                 </p>
             </foreignObject>
+            </g>
         `;
-        }
+    }
+    
+    async connectedCallback() {
+
+        console.log("Added New Novel Selector Component");
+        
+        let response = await fetch("assets/novels.json");
+        let data = await response.json();
+        this.novels = data['visualNovels'];
         
 
         let counter = 0;
         const novelItemsHtml = this.novels.map(novel => {
             counter++;
-            return  `${createHex(counter*380, counter%2==0 ? 323 : 125, novel.novelColor, novel.novelFrameColor, novel.title)}`;
+            return  `${this.createHex(counter*380, counter%2==0 ? 420 : 222, novel.name)}`;
         }).join('');
 
         // base structure
+        this.id = "novel-selector";
+        this.classList.add("w-full", "h-full", "bg-[#6d004d]");
         this.innerHTML = `
             <navigation-header></navigation-header>
-            <div class="w-full h-full bg-[#6d004d]">
-                <div id=bg-2 class="w-full h-300 bg-panorama-landschaft">
-                    <div id=bg-1 class="w-full h-300 bg-panorama">
-                        <svg id=hex-canvas viewBox="0 0 1000 1000" class="w-full h-full">
-                            ${novelItemsHtml}
-                        <svg>
-                    </div>
+            <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
+                <div id=bg-1 class="w-full h-full bg-panorama">
+                    <svg id=hex-canvas viewBox="0 0 1000 1000" class="w-full">
+                        ${novelItemsHtml}
+                    </svg>
                 </div>
             </div>
         `;
+
+        Array.from(this.querySelectorAll(".hex")).forEach(hex => {
+            console.log("Adding listener to hex");
+            hex.addEventListener("click", (event) => {
+                console.log("Clicked on Hex");
+                event["activeHex"] = hex;
+            })
+        })
 
         this.addEventListeners();
     }
@@ -100,6 +113,17 @@ class NovelSelector extends HTMLElement {
             this.bg_pos -= (walk*24.3);
             this.moveElements();
         });
+        this.addEventListener('click', (event) => {
+            this.querySelectorAll(".hex").forEach(hex => {
+                let path = hex.querySelector("path");
+                let novel = this.getNovel(hex.id);
+                if(event["activeHex"] == hex) {
+                    path.setAttribute("stroke", novel.novelColor);
+                } else {
+                    path.setAttribute("stroke", novel.novelFrameColor);
+                } 
+            });
+        })
     }
 
     moveElements() {
@@ -112,3 +136,4 @@ class NovelSelector extends HTMLElement {
 }
 
 customElements.define('novel-selector', NovelSelector);
+
