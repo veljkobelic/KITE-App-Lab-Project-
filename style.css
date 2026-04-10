@@ -55,7 +55,7 @@
 @source inline("min-h-64 min-h-0 min-h-screen");
 
 @source inline("w-81 w-160 w-170 w-full");
-@source inline("max-w-[80%] max-w-md");
+@source inline("max-w-[80%] max-w-[90%] max-w-md");
 
 @source inline("p-4 p-5 p-6 p-15");
 @source inline("py-4 py-8");

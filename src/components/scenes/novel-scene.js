@@ -67,7 +67,7 @@ class NovelScene extends HTMLElement {
         break;
 
       case 4: //Show Message Event
-        this.dialogueList.showMessage(this.currentEvent['text']);
+        this.dialogueList.showMessage(this.currentEvent['text'], false,  this.currentEvent['character']);
         break;
       case 5: //Add Choice Event
         this.currentChoices.push(this.currentEvent);

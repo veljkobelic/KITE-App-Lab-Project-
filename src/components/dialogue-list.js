@@ -22,16 +22,20 @@ class DialogueList extends HTMLElement {
     `;
   }
 
-  async showMessage(text, isUser = false) {
+  async showMessage(text, isUser = false, characterId) {
     this.renderQueue = this.renderQueue.then(() => {
       return new Promise((resolve) => {
         const messageBox = document.createElement('div');
         const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-3xl text-left transition-all duration-300 opacity-0 translate-y-2 grid ease-out scale-95";
 
-        if(isUser) {
-          messageBox.className = `${baseClasses} max-w-[80%] self-end bg-[#0c447f]`;
+        if(isUser || characterId == 1) {
+          console.log("ID -> " + characterId);
+          messageBox.className = `${baseClasses} max-w-[90%] self-end bg-[#0c447f]`;
+        } else if(characterId >= 5 && characterId <= 12) {
+          console.log("ID -> " + characterId);
+          messageBox.className = `${baseClasses} max-w-[90%] self-start bg-[#393a39]`;
         } else {
-          messageBox.className = `${baseClasses} max-w-[80%] self-start bg-[#0e7f90]`;
+          messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
         }
 
         const invisibleBox = document.createElement('span');
@@ -52,12 +56,13 @@ class DialogueList extends HTMLElement {
             this.scrollToBottom();
 
             let charIndex = 0;
-            const typeInterval = setInterval(() => {
+            const typeInterval = setInterval(async () => {
             if (charIndex < text.length) {
               typewriterBox.textContent += text.charAt(charIndex);
               charIndex++;
             } else {
               clearInterval(typeInterval);
+              await new Promise(r => setTimeout(r, 1000));
               resolve();
             }
           }, 25);
@@ -97,7 +102,7 @@ class DialogueList extends HTMLElement {
               fillCircle.classList.add('w-[250%]', 'aspect-square');
             });
 
-            await new Promise(r => setTimeout(r, 500));
+            await new Promise(r => setTimeout(r, 1000));
             
             this.handleChoiceSelection(index, choiceObj.text);
           });
