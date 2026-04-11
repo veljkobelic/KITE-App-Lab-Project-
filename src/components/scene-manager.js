@@ -17,7 +17,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
     this.addEventListener("sm-back", () => { this.switch_to_last_scene() });
 
-    const startScene = document.createElement("novel-selector");
+    const startScene = document.createElement("start-scene");
     this.appendChild(startScene);
     
     // Add initial scene to history (last item is always the current scene)

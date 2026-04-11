@@ -5,7 +5,7 @@ export class NavigationHeader extends BaseHeader {
   getLeftContent() {
     return `
       <button id="btn-nav" style="${this.btnStyle}" ${this.clickEffect}>
-        <img src="assets/Images/Buttons/burger_menu_4x.png" style="${this.imgStyle}"/>
+        <img src="assets/Images/Buttons/Burger_Menu_4x.png" style="${this.imgStyle}"/>
       </button>`;
   }
 

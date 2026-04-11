@@ -72,7 +72,7 @@ class NovelSelector extends HTMLElement {
     }
 
     moveElements = () => {
-        console.log(this.bg_pos);
+        //console.log(this.bg_pos);
         document.getElementById('bg-1').style = `background-position: ${bg1Scrolling + this.bg_pos * bg1ScrollingFactor}% 0%;`;
         document.getElementById('bg-2').style = `background-position: ${bg2Scrolling + this.bg_pos * bg2ScrollingFactor}% 0%;`;
 
@@ -264,7 +264,6 @@ class NovelSelector extends HTMLElement {
 
         this.addEventListener('click', (event) => {
             if(event["activeHex"] === undefined) {
-                console.log("NULL");
                 this.removeBubble();
             }
             Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {

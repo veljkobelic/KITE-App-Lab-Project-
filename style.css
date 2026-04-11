@@ -57,11 +57,11 @@
 
 @source inline("p-4 p-5 p-6 p-8 p-15");
 @source inline("py-4 py-8");
-@source inline("pl-16")
+@source inline("pl-16");
 
 @source inline("border-2 border-5");
 @source inline("border-b border-b-4 border-b-60 border-t");
-@source inline("border-l-20 border-l-transparent);
+@source inline("border-l-20 border-l-transparent");
 @source inline("border-r-20 border-r-transparent");
 @source inline("border-black border-white border-gray-300 border-[#0b1a2d]");
 @source inline("rounded-sm rounded-md rounded-lg rounded-2xl");
