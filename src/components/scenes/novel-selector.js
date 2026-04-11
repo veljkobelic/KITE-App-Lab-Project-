@@ -21,6 +21,7 @@ class NovelSelector extends HTMLElement {
         await this.loadNovels();
         this.renderHTML();
         this.addEventListeners();
+        this.moveElements();
     }
     
     async loadNovels() {
@@ -64,7 +65,8 @@ class NovelSelector extends HTMLElement {
 
     moveElements = () => {
         console.log(this.bg_pos);
-        document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`;
+        document.getElementById('bg-1').style = `background-position: ${10 + this.bg_pos * 0.001}% 0%;`;
+        document.getElementById('bg-2').style = `background-position: ${48 + this.bg_pos * 0.0005}% 0%;`;
         let hexCanvas = document.getElementById("hex-canvas");
         let novelHexes = this.querySelector('#novel-hexes');
         novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
@@ -226,26 +228,39 @@ class NovelSelector extends HTMLElement {
 
     // listener for clicking on a novel
     addEventListeners() {
+
+        const dragStart = (event) => {
+            this.isDown = true;
+            this.startX = event.pageX ?? event.changedTouches[0].screenX;
+        }
+
+        const dragEnd = () => {
+            this.isDown = false;
+        }
+
+        const drag = (event) => {
+            if (!this.isDown) return;
+            const x = event.pageX ?? event.changedTouches[0].screenX;
+            const walk = (x - this.startX);
+            this.startX = x;
+            this.bg_pos -= (walk*24.3);
+            this.moveElements();
+        }
+
         this.addEventListener("wheel", (e) => {
             console.log("Wheel Event " + e.deltaY);
             this.bg_pos -= (e.deltaY + e.deltaX);
             this.moveElements()
         });
 
-        this.addEventListener('mousedown', (e) => {
-            this.isDown = true;
-            this.startX = e.pageX;
-        });
-        this.addEventListener('mouseleave', () => this.isDown = false);
-        this.addEventListener('mouseup', () => this.isDown = false);
-        this.addEventListener('mousemove', (e) => {
-            if (!this.isDown) return;
-            const x = e.pageX;
-            const walk = (x - this.startX);
-            this.startX = e.pageX;
-            this.bg_pos -= (walk*24.3);
-            this.moveElements();
-        });
+        this.addEventListener('mousedown', (event) => dragStart(event));
+        this.addEventListener('touchstart', (event) => dragStart(event))
+        this.addEventListener('mouseleave', () => dragEnd());
+        this.addEventListener('mouseup', () => dragEnd());
+        this.addEventListener('touchend', () => dragEnd());
+        this.addEventListener('touchcancel', () => dragEnd());
+        this.addEventListener('mousemove', (event) => drag(event));
+        this.addEventListener('touchmove', (event) => drag(event));
 
         this.addEventListener('click', (event) => {
             if(event["activeHex"] === undefined) {
