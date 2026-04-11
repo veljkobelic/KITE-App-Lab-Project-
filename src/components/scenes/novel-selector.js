@@ -68,6 +68,20 @@ class NovelSelector extends HTMLElement {
         let hexCanvas = document.getElementById("hex-canvas");
         let novelHexes = this.querySelector('#novel-hexes');
         novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
+
+        let hexes = this.querySelector("#novel-hexes").children
+        let firstHexPos = (new DOMMatrix(window.getComputedStyle(hexes[0]).transform).m41);
+        let lastHexPos = new DOMMatrix(window.getComputedStyle(hexes[hexes.length - 1]).transform).m41;
+
+        if(this.bg_pos < (firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
+            this.bg_pos += 30;
+            console.log("move " + (firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor)
+            requestAnimationFrame(this.moveElements)
+        } else if(this.bg_pos > (lastHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
+            this.bg_pos -= 30;
+            requestAnimationFrame(this.moveElements)
+        }
+
     }
 
     bubbleAnimation = (destination) => {
@@ -78,10 +92,13 @@ class NovelSelector extends HTMLElement {
 
         const animate = () => {
             this.bg_pos += velocity;
+            console.log("bubble " + destination)
             this.moveElements();
 
-            if (frame++ < animationLength) {
+            if (++frame < animationLength) {
                 requestAnimationFrame(animate);
+            } else {
+                this.bg_pos = destination;
             }
         }
 
@@ -156,15 +173,15 @@ class NovelSelector extends HTMLElement {
                     </p>
 
                     <!-- Button-Leiste -->
-                    <div class="flex gap-12 justify-center mb-15">
+                    <div class="flex gap-4 justify-center mb-15">
                         
-                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
+                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-16 flex items-center select-none"
                             style="color:${novel.novelColor}"
                         >
                             SPIELEN
                         </div>
 
-                        <div id="remember-button" class="button-remember bg-contain bg-no-repeat object-contain h-15 w-48 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
+                        <div id="remember-button" class="button-remember bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-16 flex items-center select-none"
                             style="color:${novel.novelColor}"
                         >
                             MERKEN
