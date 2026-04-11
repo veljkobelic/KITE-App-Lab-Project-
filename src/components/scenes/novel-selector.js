@@ -35,11 +35,13 @@ class NovelSelector extends HTMLElement {
             return  `${this.createHex(counter*hexXDiff, counter++%2==0 ? hexYEven : hexYOdd, novel)}`;
         }).join('');
 
+        const infoHex = this.createHex(347, 800, this.getNovel("Einstieg"), true);
+
         // base structure
         this.id = "novel-selector";
         this.classList.add("w-full", "h-full", "bg-[#6d004d]");
-        this.innerHTML = `
-            <navigation-header></navigation-header>
+        this.innerHTML = 
+        `<navigation-header></navigation-header>
             <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
                 <div id=bg-1 class="w-full h-full bg-panorama">
                     <svg id=hex-canvas viewBox="0 0 ${viewportSize} ${viewportSize}" class="w-full h-full">
@@ -54,11 +56,11 @@ class NovelSelector extends HTMLElement {
                             height = "800"
                         >
                         </foreignObject>
+                        ${infoHex}
                     </svg>
                 </div>
-            </div>
-        `;
-    }
+            </div>`
+    ;}
 
     moveElements = () => {
         console.log(this.bg_pos);
@@ -71,7 +73,7 @@ class NovelSelector extends HTMLElement {
     bubbleAnimation = (destination) => {
 
         let frame = 0;
-        let animationLength = 150;
+        let animationLength = 20;
         let velocity = (destination - this.bg_pos)/animationLength;
 
         const animate = () => {
@@ -90,10 +92,8 @@ class NovelSelector extends HTMLElement {
         return this.novels.find(novel => novel.name === novelName);
     }
     
-    createHex = (posX, posY, novel) => {
-            return `
-            <g id=${novel.name} 
-                class = "hex"
+    createHex = (posX, posY, novel, isInfo = false) => {
+        return `<g id=${isInfo ? "InfoHex" : novel.name}
                 transform = translate(${posX},${posY})
             >
             <path
@@ -117,17 +117,17 @@ class NovelSelector extends HTMLElement {
                 stroke-width="12"
             />
             <foreignObject 
-                x = "50" 
-                y = "80"
-                width = "200"
+                x = "30" 
+                y = "75"
+                width = "246"
                 height = "106"
                 class = "flex items-center">
-                <p class="w-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">
+                <p class="flex items-center justify-center w-full h-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">
                     ${novel.title}
                 </p>
             </foreignObject>
-            </g>
-        `;
+            </g>`
+        ;
     }
 
     removeBubble = () => {
@@ -156,24 +156,19 @@ class NovelSelector extends HTMLElement {
                     </p>
 
                     <!-- Button-Leiste -->
-                    <div class="flex gap-4 justify-center">
+                    <div class="flex gap-12 justify-center">
                         
-                        <!-- Button SPIELEN -->
-                        <button class="flex items-center justify-center gap-3 bg-white text-[#10182b] px-6 py-2 rounded font-bold hover:bg-gray-200 transition-colors min-w-[140px]">
-                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
-                                <path d="M8 5v14l11-7z""")/>>
-                            </svg>
+                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-48 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
+                            style="color:${novel.novelColor}"
+                        >
                             SPIELEN
-                        </button>
+                        </div>
 
-                        <!-- Button MERKEN -->
-                        <button class="flex items-center justify-center gap-3 bg-white text-[#10182b] px-6 py-2 rounded font-bold hover:bg-gray-200 transition-colors min-w-[140px]">
-                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
-                                <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z""")/>>
-                            </svg>
+                        <div id="remember-button" class="button-remember bg-contain bg-no-repeat object-contain h-15 w-48 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
+                            style="color:${novel.novelColor}"
+                        >
                             MERKEN
-                        </button>
-
+                        </div>
                     </div>
                 </div>
             </div>
@@ -215,7 +210,7 @@ class NovelSelector extends HTMLElement {
                 console.log("NULL");
                 this.removeBubble();
             }
-            this.querySelectorAll(".hex").forEach(hex => {
+            Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {
                 let path = hex.querySelector("path");
                 let novel = this.getNovel(hex.id);
                 if(event["activeHex"] == hex) {
@@ -223,8 +218,6 @@ class NovelSelector extends HTMLElement {
                     this.createBubble(novel);
                     const matrix = new DOMMatrix(window.getComputedStyle(hex).transform);
                     const hexPosition = matrix.m41;
-                    //this.bg_pos = (hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor ;
-                    //this.moveElements();
                     this.bubbleAnimation((hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor);
                 } else {
                     path.setAttribute("stroke", novel.novelFrameColor);
@@ -232,12 +225,16 @@ class NovelSelector extends HTMLElement {
             });
         });
 
-        Array.from(this.querySelectorAll(".hex")).forEach(hex => {
+        Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {
             console.log("Adding listener to hex");
             hex.addEventListener("click", (event) => {
                 console.log("Clicked on Hex");
                 event["activeHex"] = hex;
             })
+        });
+
+        this.querySelector('#InfoHex').addEventListener('click', () => {
+            console.log("Switching to Info Screen");
         })
     }
 }

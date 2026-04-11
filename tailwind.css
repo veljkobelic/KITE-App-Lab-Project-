@@ -25,6 +25,8 @@
     --text-base--line-height: calc(1.5 / 1);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
     --text-4xl: 2.25rem;
@@ -229,6 +231,9 @@
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
+  .h-15 {
+    height: calc(var(--spacing) * 15);
+  }
   .h-23 {
     height: calc(var(--spacing) * 23);
   }
@@ -267,6 +272,9 @@
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
+  }
+  .w-48 {
+    width: calc(var(--spacing) * 48);
   }
   .w-81 {
     width: calc(var(--spacing) * 81);
@@ -315,6 +323,9 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .gap-12 {
+    gap: calc(var(--spacing) * 12);
   }
   .self-end {
     align-self: flex-end;
@@ -441,6 +452,9 @@
       background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
     }
   }
+  .bg-contain {
+    background-size: contain;
+  }
   .bg-cover {
     background-size: cover;
   }
@@ -449,6 +463,9 @@
   }
   .bg-top-right {
     background-position: right top;
+  }
+  .bg-no-repeat {
+    background-repeat: no-repeat;
   }
   .fill-current {
     fill: currentcolor;
@@ -492,6 +509,9 @@
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
+  .pl-18 {
+    padding-left: calc(var(--spacing) * 18);
+  }
   .text-center {
     text-align: center;
   }
@@ -503,6 +523,10 @@
   }
   .font-sans {
     font-family: var(--font-sans);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
   .text-3xl {
     font-size: var(--text-3xl);
@@ -684,6 +708,12 @@
   }
   .bg-panorama-landschaft {
     background-image: url(assets/Images/FoundersBubble/Panorama_Landschaft.png);
+  }
+  .button-play {
+    background-image: url(assets/Images/Buttons/button_play.png);
+  }
+  .button-remember {
+    background-image: url(assets/Images/Buttons/button_Remeber.png);
   }
 }
 @property --tw-border-style {
