@@ -13,9 +13,12 @@ export class NavigationHeader extends BaseHeader {
     super.setupEvents();
     const n = this.querySelector('#btn-nav');
     if(n) {
-      n.onclick = () => this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
-        detail: { scene: "novel-selector-sidebar" }, bubbles: true, composed: true 
-      }));
+      n.onclick = (event) => {
+        this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
+          detail: { scene: "novel-selector-sidebar" }, bubbles: true, composed: true 
+        }));
+        event.stopPropagation();
+      };
     }
   }
 }

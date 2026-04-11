@@ -5,7 +5,13 @@ const viewportSize = 1000;
 const hexXDiff = 380;
 const hexYEven = -298;
 const hexYOdd = -112;
+const infoHexPos = {"x":347,"y":800};
 
+const bg2Scrolling = 48;
+const bg1Scrolling = 10;
+
+const bg2ScrollingFactor = 0.0005;
+const bg1ScrollingFactor = 0.001;
 const hexScrollingFactor = 0.09;
 
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
@@ -33,53 +39,50 @@ class NovelSelector extends HTMLElement {
     renderHTML() {
         let counter = 0;
         const novelItemsHtml = this.novels.map(novel => {
-            return  `${this.createHex(counter*hexXDiff, counter++%2==0 ? hexYEven : hexYOdd, novel)}`;
+            return `${this.createHex(counter*hexXDiff, counter++%2==0 ? hexYEven : hexYOdd, novel)}`;
         }).join('');
 
-        const infoHex = this.createHex(347, 800, this.getNovel("Einstieg"), true);
+        const infoHex = this.createHex(infoHexPos.x, infoHexPos.y, this.getNovel("Einstieg"), true);
 
         // base structure
-        this.id = "novel-selector";
-        this.classList.add("w-full", "h-full", "bg-[#6d004d]");
         this.innerHTML = 
         `<navigation-header></navigation-header>
-            <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
-                <div id=bg-1 class="w-full h-full bg-panorama">
-                    <svg id=hex-canvas viewBox="0 0 ${viewportSize} ${viewportSize}" class="w-full h-full">
-                        <g id=novel-hexes>
-                        ${novelItemsHtml}
-                        </g>
-                        <foreignObject
-                            id = "bubble"
-                            x = "80" 
-                            y = "171"
-                            width = "840"
-                            height = "800"
-                        >
-                        </foreignObject>
-                        ${infoHex}
-                    </svg>
-                </div>
-            </div>`
-    ;}
+        <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
+            <div id=bg-1 class="w-full h-full bg-panorama">
+                <svg viewBox="0 0 ${viewportSize} ${viewportSize}" class="w-full h-full">
+                    <g id=novel-hexes>
+                    ${novelItemsHtml}
+                    </g>
+                    <foreignObject
+                        id = "bubble"
+                        x = "80" 
+                        y = "171"
+                        width = "840"
+                        height = "800"
+                    >
+                    </foreignObject>
+                    ${infoHex}
+                </svg>
+            </div>
+        </div>`;
+
+        let hexes = this.querySelector('#novel-hexes').children;
+        this.firstHexPos = new DOMMatrix(window.getComputedStyle(hexes[0]).transform).m41;
+        this.lastHexPos = new DOMMatrix(window.getComputedStyle(hexes[hexes.length - 1]).transform).m41;
+    }
 
     moveElements = () => {
         console.log(this.bg_pos);
-        document.getElementById('bg-1').style = `background-position: ${10 + this.bg_pos * 0.001}% 0%;`;
-        document.getElementById('bg-2').style = `background-position: ${48 + this.bg_pos * 0.0005}% 0%;`;
-        let hexCanvas = document.getElementById("hex-canvas");
+        document.getElementById('bg-1').style = `background-position: ${bg1Scrolling + this.bg_pos * bg1ScrollingFactor}% 0%;`;
+        document.getElementById('bg-2').style = `background-position: ${bg2Scrolling + this.bg_pos * bg2ScrollingFactor}% 0%;`;
+
         let novelHexes = this.querySelector('#novel-hexes');
         novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
 
-        let hexes = this.querySelector("#novel-hexes").children
-        let firstHexPos = (new DOMMatrix(window.getComputedStyle(hexes[0]).transform).m41);
-        let lastHexPos = new DOMMatrix(window.getComputedStyle(hexes[hexes.length - 1]).transform).m41;
-
-        if(this.bg_pos < (firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
+        if(this.bg_pos < (this.firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
             this.bg_pos += 30;
-            console.log("move " + (firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor)
             requestAnimationFrame(this.moveElements)
-        } else if(this.bg_pos > (lastHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
+        } else if(this.bg_pos > (this.lastHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
             this.bg_pos -= 30;
             requestAnimationFrame(this.moveElements)
         }
@@ -94,7 +97,6 @@ class NovelSelector extends HTMLElement {
 
         const animate = () => {
             this.bg_pos += velocity;
-            console.log("bubble " + destination)
             this.moveElements();
 
             if (++frame < animationLength) {
@@ -103,7 +105,6 @@ class NovelSelector extends HTMLElement {
                 this.bg_pos = destination;
             }
         }
-
         requestAnimationFrame(animate);
     }
     
@@ -141,7 +142,7 @@ class NovelSelector extends HTMLElement {
                 width = "246"
                 height = "106"
                 class = "flex items-center">
-                <p class="flex items-center justify-center w-full h-full text-center alig text-white text-4xl leading-12 font-semibold select-none content-start">
+                <p class="flex items-center justify-center w-full h-full text-center text-white text-4xl leading-12 font-semibold select-none">
                     ${novel.title}
                 </p>
             </foreignObject>
@@ -166,7 +167,7 @@ class NovelSelector extends HTMLElement {
 
                 <!-- Hauptbox -->
                 <div id="bubble-box"
-                    class="text-white p-8 rounded-2xl shadow-lg w-full"
+                    class="text-white p-8 rounded-2xl w-full"
                     style = "background-color: ${novel.novelColor}"
                 >
                     <!-- Text-Inhalt -->
@@ -177,13 +178,13 @@ class NovelSelector extends HTMLElement {
                     <!-- Button-Leiste -->
                     <div class="flex gap-4 justify-center mb-15">
                         
-                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-16 flex items-center select-none"
+                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-60 font-bold text-2xl pl-16 flex items-center select-none"
                             style="color:${novel.novelColor}"
                         >
                             SPIELEN
                         </div>
 
-                        <div id="remember-button" class="button-remember bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-16 flex items-center select-none"
+                        <div id="remember-button" class="button-remember bg-contain bg-no-repeat object-contain h-15 w-60 font-bold text-2xl pl-16 flex items-center select-none"
                             style="color:${novel.novelColor}"
                         >
                             MERKEN
@@ -204,20 +205,20 @@ class NovelSelector extends HTMLElement {
 
         this.querySelector('#play-button').addEventListener('click', (event) => {
             // just for log info (for now)
-                const novelId = novel.name;
-                console.log(`Novel clicked: ${novelId}`);
+            const novelId = novel.name;
+            console.log(`Novel clicked: ${novelId}`);
                 
-                // switching to a scene
-                this.dispatchEvent(new CustomEvent("sm-switch-scene", {
-                    detail: { 
-                        scene: "novel-scene",
-                        args: {
-                            novel: novel
-                        }
-                    },
-                    bubbles: true,
-                    composed: true  
-                }));
+            // switching to a scene
+            this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+                detail: { 
+                    scene: "novel-scene",
+                    args: {
+                        novel: novel
+                    }
+                },
+                bubbles: true,
+                composed: true
+            }));
         });
 
         this.querySelector('#remember-button').addEventListener('click', () => {
@@ -226,7 +227,6 @@ class NovelSelector extends HTMLElement {
         });
     }
 
-    // listener for clicking on a novel
     addEventListeners() {
 
         const dragStart = (event) => {
