@@ -1,5 +1,9 @@
 import '../headers/navigation-header.js';
 
+const hexXDiff = 380;
+const hexYOdd = -298;
+const hexYEven = -112;
+
 class NovelSelector extends HTMLElement {
 
     novels = {};
@@ -8,10 +12,9 @@ class NovelSelector extends HTMLElement {
         return this.novels.find(novel => novel.name === novelName);
     }
     
-    createHex = (posX, posY, novelName) => {
-            const novel = this.getNovel(novelName);
+    createHex = (posX, posY, novel) => {
             return `
-            <g id=${novelName} class = "hex">
+            <g id=${novel.name} class = "hex">
             <path
             transform = translate(${posX},${posY})
             d="
@@ -46,6 +49,66 @@ class NovelSelector extends HTMLElement {
             </g>
         `;
     }
+
+    removeBubble = () => {
+        const bubble = document.getElementById('bubble');
+        bubble.replaceChildren();
+    }
+
+    createBubble = (novel) => {
+        const bubble = document.getElementById('bubble');
+        bubble.innerHTML =
+    `
+                <div class="relative flex flex-col items-center max-w-lg font-sans">
+                    
+                    <!-- Die Sprechblasen-Spitze (SVG) -->
+                    <div class="w-0 h-0 border-l-20 border-l-transparent border-r-20 border-r-transparent border-b-60"
+                        style = "border-bottom-color: ${novel.novelColor}" 
+                    ></div>
+
+                    <!-- Hauptbox -->
+                    <div id="bubble-box"
+                        class="text-white p-8 rounded-2xl shadow-lg w-full"
+                        style = "background-color: ${novel.novelColor}"
+                    >
+                    
+                        <!-- Text-Inhalt -->
+                        <p class="text-3xl font-semibold leading-normal mb-8 select-none">
+                            ${novel.description}
+                        </p>
+
+                        <!-- Button-Leiste -->
+                        <div class="flex gap-4 justify-center">
+                            
+                            <!-- Button SPIELEN -->
+                            <button class="flex items-center justify-center gap-3 bg-white text-[#10182b] px-6 py-2 rounded font-bold hover:bg-gray-200 transition-colors min-w-[140px]">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                                <path d="M8 5v14l11-7z""")/>>
+                            </svg>
+                            SPIELEN
+                            </button>
+
+                            <!-- Button MERKEN -->
+                            <button class="flex items-center justify-center gap-3 bg-white text-[#10182b] px-6 py-2 rounded font-bold hover:bg-gray-200 transition-colors min-w-[140px]">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                                <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z""")/>>
+                            </svg>
+                            MERKEN
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+        `;
+        const bubbleBox = this.querySelector('#bubble-box');
+        bubbleBox.addEventListener('click', (event) => {
+            event.stopPropagation();
+        });
+        bubbleBox.addEventListener('mousedown', (event) => {
+            event.stopPropagation();
+        });
+    }
+
     
     async connectedCallback() {
 
@@ -59,7 +122,7 @@ class NovelSelector extends HTMLElement {
         let counter = 0;
         const novelItemsHtml = this.novels.map(novel => {
             counter++;
-            return  `${this.createHex(counter*380, counter%2==0 ? 420 : 222, novel.name)}`;
+            return  `${this.createHex(counter*hexXDiff, counter%2==0 ? hexYEven : hexYOdd, novel)}`;
         }).join('');
 
         // base structure
@@ -69,8 +132,18 @@ class NovelSelector extends HTMLElement {
             <navigation-header></navigation-header>
             <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
                 <div id=bg-1 class="w-full h-full bg-panorama">
-                    <svg id=hex-canvas viewBox="0 0 1000 1000" class="w-full">
+                    <svg id=hex-canvas viewBox="0 0 1000 1000" class="w-full h-full">
+                        <g id=novel-hexes>
                         ${novelItemsHtml}
+                        </g>
+                        <foreignObject
+                            id = "bubble"
+                            x = "80" 
+                            y = "171"
+                            width = "840"
+                            height = "800"
+                        >
+                        </foreignObject>
                     </svg>
                 </div>
             </div>
@@ -114,11 +187,16 @@ class NovelSelector extends HTMLElement {
             this.moveElements();
         });
         this.addEventListener('click', (event) => {
+            if(event["activeHex"] === undefined) {
+                console.log("NULL");
+                this.removeBubble();
+            }
             this.querySelectorAll(".hex").forEach(hex => {
                 let path = hex.querySelector("path");
                 let novel = this.getNovel(hex.id);
                 if(event["activeHex"] == hex) {
                     path.setAttribute("stroke", novel.novelColor);
+                    this.createBubble(novel);
                 } else {
                     path.setAttribute("stroke", novel.novelFrameColor);
                 } 
@@ -130,10 +208,10 @@ class NovelSelector extends HTMLElement {
         console.log(this.bg_pos);
         document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`;
         let hexCanvas = document.getElementById("hex-canvas");
-        let vb = hexCanvas.viewBox.baseVal;
-        hexCanvas.setAttribute('viewBox', `${this.bg_pos*0.09} ${vb.y} ${vb.width} ${vb.height}`);
+        let novelHexes = this.querySelector('#novel-hexes');
+        novelHexes.setAttribute("transform", `translate(${this.bg_pos*-0.09},0)`);
+        console.log(novelHexes);
     }
 }
 
 customElements.define('novel-selector', NovelSelector);
-
