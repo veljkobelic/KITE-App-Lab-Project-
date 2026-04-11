@@ -156,9 +156,9 @@ class NovelSelector extends HTMLElement {
                     </p>
 
                     <!-- Button-Leiste -->
-                    <div class="flex gap-12 justify-center">
+                    <div class="flex gap-12 justify-center mb-15">
                         
-                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-48 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
+                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-15 w-60 text-[#10182b] font-bold text-2xl pl-18 flex items-center select-none"
                             style="color:${novel.novelColor}"
                         >
                             SPIELEN
