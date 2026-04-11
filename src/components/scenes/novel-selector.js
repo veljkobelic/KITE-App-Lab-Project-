@@ -93,7 +93,7 @@ class NovelSelector extends HTMLElement {
     }
     
     createHex = (posX, posY, novel, isInfo = false) => {
-        return `<g id=${isInfo ? "InfoHex" : novel.name}
+        return `<g ${isInfo ? 'id="InfoHex"' : `data-id=${novel.name}`}
                 transform = translate(${posX},${posY})
             >
             <path
@@ -174,11 +174,36 @@ class NovelSelector extends HTMLElement {
             </div>
         `;
         const bubbleBox = this.querySelector('#bubble-box');
+
         bubbleBox.addEventListener('click', (event) => {
             event.stopPropagation();
         });
+
         bubbleBox.addEventListener('mousedown', (event) => {
             event.stopPropagation();
+        });
+
+        this.querySelector('#play-button').addEventListener('click', (event) => {
+            // just for log info (for now)
+                const novelId = novel.name;
+                console.log(`Novel clicked: ${novelId}`);
+                
+                // switching to a scene
+                this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+                    detail: { 
+                        scene: "novel-scene",
+                        args: {
+                            novel: novel
+                        }
+                    },
+                    bubbles: true,
+                    composed: true  
+                }));
+        });
+
+        this.querySelector('#remember-button').addEventListener('click', () => {
+            //TODO: Adding funktionality for Novel Rememberence
+            console.log("Adding Novel to Remembered");
         });
     }
 
@@ -212,7 +237,7 @@ class NovelSelector extends HTMLElement {
             }
             Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {
                 let path = hex.querySelector("path");
-                let novel = this.getNovel(hex.id);
+                let novel = this.getNovel(hex.getAttribute('data-id'));
                 if(event["activeHex"] == hex) {
                     path.setAttribute("stroke", novel.novelColor);
                     this.createBubble(novel);
@@ -235,7 +260,7 @@ class NovelSelector extends HTMLElement {
 
         this.querySelector('#InfoHex').addEventListener('click', () => {
             console.log("Switching to Info Screen");
-        })
+        });
     }
 }
 
