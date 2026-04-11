@@ -611,7 +611,7 @@
     background-image: url(assets/Images/Buttons/button_play.png);
   }
   .button-remember {
-    background-image: url(assets/Images/Buttons/button_Remeber.png);
+    background-image: url(assets/Images/Buttons/Button_Remeber.png);
   }
 }
 @property --tw-border-style {
