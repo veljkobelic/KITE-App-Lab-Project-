@@ -12,6 +12,10 @@ const hexScrollingFactor = 0.09;
 const hexSizeX = 306;
 
 class NovelSelector extends HTMLElement {
+    
+    bg_pos = 0;
+    isDown = false;
+    startX; scrollLeft;
 
     async connectedCallback() {
         await this.loadNovels();
@@ -54,6 +58,32 @@ class NovelSelector extends HTMLElement {
                 </div>
             </div>
         `;
+    }
+
+    moveElements = () => {
+        console.log(this.bg_pos);
+        document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`;
+        let hexCanvas = document.getElementById("hex-canvas");
+        let novelHexes = this.querySelector('#novel-hexes');
+        novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
+    }
+
+    bubbleAnimation = (destination) => {
+
+        let frame = 0;
+        let animationLength = 150;
+        let velocity = (destination - this.bg_pos)/animationLength;
+
+        const animate = () => {
+            this.bg_pos += velocity;
+            this.moveElements();
+
+            if (frame++ < animationLength) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        requestAnimationFrame(animate);
     }
     
     getNovel = (novelName) => {
@@ -157,10 +187,6 @@ class NovelSelector extends HTMLElement {
         });
     }
 
-    bg_pos = 0;
-    isDown = false;
-    startX; scrollLeft;
-
     // listener for clicking on a novel
     addEventListeners() {
         this.addEventListener("wheel", (e) => {
@@ -183,6 +209,7 @@ class NovelSelector extends HTMLElement {
             this.bg_pos -= (walk*24.3);
             this.moveElements();
         });
+
         this.addEventListener('click', (event) => {
             if(event["activeHex"] === undefined) {
                 console.log("NULL");
@@ -196,8 +223,9 @@ class NovelSelector extends HTMLElement {
                     this.createBubble(novel);
                     const matrix = new DOMMatrix(window.getComputedStyle(hex).transform);
                     const hexPosition = matrix.m41;
-                    this.bg_pos = (hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor ;
-                    this.moveElements();
+                    //this.bg_pos = (hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor ;
+                    //this.moveElements();
+                    this.bubbleAnimation((hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor);
                 } else {
                     path.setAttribute("stroke", novel.novelFrameColor);
                 } 
@@ -211,14 +239,6 @@ class NovelSelector extends HTMLElement {
                 event["activeHex"] = hex;
             })
         })
-    }
-
-    moveElements() {
-        console.log(this.bg_pos);
-        document.getElementById('bg-1').style = `background-position: ${this.bg_pos * 0.001}% 0%;`;
-        let hexCanvas = document.getElementById("hex-canvas");
-        let novelHexes = this.querySelector('#novel-hexes');
-        novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
     }
 }
 
