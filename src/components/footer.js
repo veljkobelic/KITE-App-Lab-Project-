@@ -1,52 +1,62 @@
 export class Footer extends HTMLElement {
   constructor() {
     super();
-    this.btnStyle = "background:none; border:none; padding:0; cursor:default; display:flex; flex-direction:column; align-items:center; gap:12px; outline:none; transition: all 0.2s; user-select:none; opacity:0.5; -webkit-tap-highlight-color:transparent;";
-    this.imgStyle = "width:60px; height:60px; object-fit:contain; pointer-events:none; -webkit-user-drag:none;";
+    this.btnClass = "bg-transparent border-none p-0 flex flex-col items-center gap-3 outline-none transition-all duration-200 select-none opacity-50";
+    this.imgClass = "w-15 h-15 object-contain pointer-events-none";
   }
 
-  connectedCallback() {
+connectedCallback() {
     Object.assign(this.style, {
-      display: 'block', width: '1000px', position: 'absolute', bottom: '0', left: '0', zIndex: '50',
+      display: 'block',
+      width: '1000px',
+      height: '192px', 
+      position: 'absolute',
+      bottom: '0',
+      left: '0',
     });
+    
     this.render();
     this.setupEvents();
     this.setActive(this.querySelector('#foot-start'));
   }
 
   setActive(btn) {
-    this.querySelectorAll('button').forEach(b => b.style.opacity = "0.5");
-    btn.style.opacity = "1";
+    this.querySelectorAll('button').forEach(b => {
+      b.classList.remove('opacity-100');
+      b.classList.add('opacity-50');
+    });
+    btn.classList.remove('opacity-50');
+    btn.classList.add('opacity-100');
   }
 
   render() {
     this.innerHTML = `
-      <footer style="width:1000px; height: 200px; background-color:#0B1A2D; display:flex; align-items:center; box-sizing:border-box;">
-        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; padding: 0 60px;">
+      <footer class="w-full h-48 bg-slate-950 flex items-center box-border border-t border-white/10">
+        <div class="flex justify-between items-center w-full px-15">
           
-          <button id="foot-start" style="${this.btnStyle}">
-            <img src="assets/Images/Buttons/home.png" style="${this.imgStyle}" />
-            <span style="color:white; font-size:22px; font-family:sans-serif;">Start</span>
+          <button id="foot-start" class="${this.btnClass}">
+            <img src="assets/Images/Buttons/home.png" class="${this.imgClass}" />
+            <span class="text-white text-xl font-sans">Start</span>
           </button>
 
-          <button id="foot-archive" style="${this.btnStyle}">
-            <img src="assets/Images/Buttons/archive.png" style="${this.imgStyle}" />
-            <span style="color:white; font-size:22px; font-family:sans-serif;">Archiv</span>
+          <button id="foot-archive" class="${this.btnClass}">
+            <img src="assets/Images/Buttons/archive.png" class="${this.imgClass}" />
+            <span class="text-white text-xl font-sans">Archiv</span>
           </button>
 
-          <button id="foot-bookmark" style="${this.btnStyle}">
-            <img src="assets/Images/Buttons/bookmark.png" style="${this.imgStyle}" />
-            <span style="color:white; font-size:22px; font-family:sans-serif;">Gemerkt</span>
+          <button id="foot-bookmark" class="${this.btnClass}">
+            <img src="assets/Images/Buttons/bookmark.png" class="${this.imgClass}" />
+            <span class="text-white text-xl font-sans">Gemerkt</span>
           </button>
 
-          <button id="foot-links" style="${this.btnStyle}">
-            <img src="assets/Images/Buttons/weblinks.png" style="${this.imgStyle}" />
-            <span style="color:white; font-size:22px; font-family:sans-serif;">Links</span>
+          <button id="foot-links" class="${this.btnClass}">
+            <img src="assets/Images/Buttons/weblinks.png" class="${this.imgClass}" />
+            <span class="text-white text-xl font-sans">Links</span>
           </button>
 
-          <button id="foot-knowledge" style="${this.btnStyle}">
-            <img src="assets/Images/Buttons/knowledge.png" style="${this.imgStyle}" />
-            <span style="color:white; font-size:22px; font-family:sans-serif;">Wissen</span>
+          <button id="foot-knowledge" class="${this.btnClass}">
+            <img src="assets/Images/Buttons/knowledge.png" class="${this.imgClass}" />
+            <span class="text-white text-xl font-sans">Wissen</span>
           </button>
 
         </div>
@@ -55,10 +65,7 @@ export class Footer extends HTMLElement {
 
   setupEvents() {
     this.querySelectorAll('button').forEach(btn => {
-      btn.onclick = () => {
-        this.setActive(btn);
-        console.log("Nav to: " + btn.id);
-      };
+      btn.onclick = () => this.setActive(btn);
     });
   }
 }

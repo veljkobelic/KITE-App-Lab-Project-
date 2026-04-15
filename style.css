@@ -41,7 +41,7 @@
 }
 
 @source inline("pointer-events-none pointer-events-auto");
-@source inline("select-none");
+@source inline("select-none outline-none");
 
 
 /* @source inline("start");
@@ -49,18 +49,19 @@
 
 /* Element Sizes */
 
-@source inline("h-0 h-5 h-15 h-23 h-64 h-85 h-160 h-full h-screen");
+@source inline("h-0 h-5 h-15 h-23 h-48 h-64 h-85 h-160 h-full h-screen");
 @source inline("min-h-64 min-h-screen");
 
-@source inline("w-0 w-5 w-60 w-81 w-160 w-170 w-full");
+@source inline("w-0 w-5 w-15 w-60 w-81 w-160 w-170 w-full");
 @source inline("max-w-[80%] max-w-md");
 
-@source inline("p-4 p-5 p-6 p-8 p-15");
+@source inline("p-0 p-4 p-5 p-6 p-8 p-15");
+@source inline("px-15 px-60");
 @source inline("py-4 py-8");
 @source inline("pl-16");
 
-@source inline("border-2 border-5");
-@source inline("border-b border-b-4 border-b-60 border-t");
+@source inline("border-0 border-2 border-5");
+@source inline("border-b border-b-4 border-b-60 border-t border-white/10");
 @source inline("border-l-20 border-l-transparent");
 @source inline("border-r-20 border-r-transparent");
 @source inline("border-black border-white border-gray-300 border-[#0b1a2d]");
@@ -72,8 +73,8 @@
 
 
 /* Flexbox */
-@source inline("flex flex-1 flex-col items-center justify-center");
-@source inline("gap-2.5 gap-4");
+@source inline("flex flex-1 flex-col items-center justify-center justify-between");
+@source inline("gap-2.5 gap-3 gap-4");
 @source inline("self-start self-end");
 
 @source inline("overflow-y-auto");
@@ -81,11 +82,11 @@
 
 
 /* Backgrounds */
-@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80");
+@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-slate-950 bg-transparent");
 @source inline("bg-cover bg-contain");
 @source inline("bg-center");
 @source inline("bg-no-repeat");
-
+@source inline("opacity-50 opacity-100");
 
 
 @source inline("object-contain");
@@ -94,7 +95,7 @@
 /* Texts */
 
 @source inline("text-center text-left");
-@source inline("text-base text-2xl text-3xl text-4xl text-5xl");
+@source inline("text-base text-xl text-2xl text-3xl text-4xl text-5xl");
 @source inline("text-white text-slate-800 text-gray-900 text-[#0b1a2d]");
 
 @source inline("font-sans");
@@ -108,7 +109,8 @@
 
 /* Misc */
 
-@source inline("transition-colors");
+@source inline("absolute bottom-0 left-0 z-50 block box-border");
+@source inline("transition-colors transition-all");
 
 @source inline("duration-200");
 
