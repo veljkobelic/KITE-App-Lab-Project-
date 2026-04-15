@@ -14,6 +14,8 @@ const bg2ScrollingFactor = 0.0005;
 const bg1ScrollingFactor = 0.001;
 const hexScrollingFactor = 0.09;
 
+const velocityDragFactor = 5;
+
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
 const hexSizeX = 306;
 
@@ -22,6 +24,7 @@ class NovelSelector extends HTMLElement {
     bg_pos = 0;
     isDown = false;
     startX; scrollLeft;
+    scrollingVelocity = 0;
 
     async connectedCallback() {
         await this.loadNovels();
@@ -79,12 +82,25 @@ class NovelSelector extends HTMLElement {
         let novelHexes = this.querySelector('#novel-hexes');
         novelHexes.setAttribute("transform", `translate(${this.bg_pos*-hexScrollingFactor},0)`);
 
-        if(this.bg_pos < (this.firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
-            this.bg_pos += 30;
-            requestAnimationFrame(this.moveElements)
-        } else if(this.bg_pos > (this.lastHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor) {
-            this.bg_pos -= 30;
-            requestAnimationFrame(this.moveElements)
+        const scaledFirstHexPos = (this.firstHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor;
+        const scaledLastHexPos = (this.lastHexPos - (viewportSize-hexSizeX)/2) / hexScrollingFactor;
+
+        if(this.bg_pos < scaledFirstHexPos) {
+            this.scrollingVelocity = 30 + Math.abs(scaledFirstHexPos - this.bg_pos)/30;
+        } else if(this.bg_pos > scaledLastHexPos) {
+            this.scrollingVelocity = -(30 + Math.abs(scaledLastHexPos - this.bg_pos)/30);
+        }
+
+        if(this.scrollingVelocity != 0 && !this.isDown) {
+            console.log("Scrolling with velocity " + this.scrollingVelocity);
+            this.bg_pos += this.scrollingVelocity
+            const velocityDrag = velocityDragFactor + Math.abs(this.scrollingVelocity/30)
+            if(this.scrollingVelocity > 0) {
+                this.scrollingVelocity = this.scrollingVelocity >= velocityDrag ? this.scrollingVelocity - velocityDrag : 0
+            } else {
+                this.scrollingVelocity = this.scrollingVelocity <= -velocityDrag ? this.scrollingVelocity + velocityDrag : 0
+            }
+            requestAnimationFrame(this.moveElements);
         }
 
     }
@@ -236,6 +252,7 @@ class NovelSelector extends HTMLElement {
 
         const dragEnd = () => {
             this.isDown = false;
+            this.moveElements();
         }
 
         const drag = (event) => {
@@ -244,12 +261,15 @@ class NovelSelector extends HTMLElement {
             const walk = (x - this.startX);
             this.startX = x;
             this.bg_pos -= (walk*24.3);
+            this.scrollingVelocity = -(walk*24.3);
+            console.log("Dragging with velocity " + this.scrollingVelocity);
             this.moveElements();
         }
 
         this.addEventListener("wheel", (e) => {
             console.log("Wheel Event " + e.deltaY);
             this.bg_pos -= (e.deltaY + e.deltaX);
+            this.scrollingVelocity = -(e.deltaY + e.deltaX);
             this.moveElements()
         });
 
