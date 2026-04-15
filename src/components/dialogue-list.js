@@ -11,12 +11,14 @@ class DialogueList extends HTMLElement {
     this.scrollContainer = this.querySelector('.scroll-container');
     this.messageContainer = this.querySelector('.message-container');
     this.choiceContainer = this.querySelector('.choice-container');
+
+    this.initDragScroll();
   }
 
   renderMessageBox() {
     this.innerHTML = `
-      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-smooth flex flex-col p-5">
-        <div class="message-container mt-auto flex flex-col gap-4 shrink-0"></div>
+      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-auto flex flex-col p-5">
+        <div class="message-container mt-auto flex flex-col gap-4 shrink-0 select-none"></div>
         <div class="choice-container flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
       </div>
     `;
@@ -133,6 +135,36 @@ class DialogueList extends HTMLElement {
         this.scrollContainer.scrollTop = this.scrollContainer.scrollHeight;
       });
     })
+  }
+
+  initDragScroll() {
+    const scrollBox = this.scrollContainer;
+    let isDown = false;
+    let startY;
+    let scrollTop;
+
+    scrollBox.addEventListener('mousedown', (e) => {
+      isDown = true;
+      scrollBox.classList.add('active');
+      startY = e.pageY - scrollBox.offsetTop;
+      scrollTop = scrollBox.scrollTop;
+    });
+
+    scrollBox.addEventListener('mouseleave', () => {
+      isDown = false;
+    });
+
+    scrollBox.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+
+    scrollBox.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault(); 
+      const y = e.pageY - scrollBox.offsetTop;
+      const move = (y - startY) * 3;
+      scrollBox.scrollTop = scrollTop - move;
+    });
   }
 }
 

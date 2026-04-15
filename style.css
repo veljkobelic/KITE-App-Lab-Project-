@@ -103,6 +103,8 @@
 
 @source inline("tracking-tight tracking-tighter tracking-[0.2em] tracking-[0.3em]");
 
+@source inliine("select-none");
+
 /* Misc */
 
 @source inline("transition-colors transition-all");
