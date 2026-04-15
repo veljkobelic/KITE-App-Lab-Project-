@@ -28,7 +28,7 @@ class DialogueList extends HTMLElement {
     this.renderQueue = this.renderQueue.then(() => {
       return new Promise((resolve) => {
         const messageBox = document.createElement('div');
-        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-3xl text-left transition-all duration-300 opacity-0 translate-y-2 grid ease-out scale-95";
+        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-3xl text-left grid origin-bottom animate-pop-in";
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
@@ -53,8 +53,6 @@ class DialogueList extends HTMLElement {
         this.messageContainer.appendChild(messageBox);
 
         requestAnimationFrame(() => {
-            messageBox.classList.remove('opacity-0', 'translate-y-2', 'scale-95');
-            messageBox.classList.add('opacity-100', 'translate-y-0', 'scale-100');
             this.scrollToBottom();
 
             let charIndex = 0;
@@ -64,10 +62,10 @@ class DialogueList extends HTMLElement {
               charIndex++;
             } else {
               clearInterval(typeInterval);
-              await new Promise(r => setTimeout(r, 1000));
+              await new Promise(r => setTimeout(r, 750));
               resolve();
             }
-          }, 25);
+          }, 21);
         });
       })
     })
@@ -82,8 +80,15 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "overflow-hidden relative group scale-95 animate-breathe bg-white p-5 rounded-2xl text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.className = "overflow-hidden relative group scale-95 animate-pop-in bg-white p-5 rounded-2xl text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
           choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300">${choiceObj.text}</span>`;
+
+          choiceButton.addEventListener('animationend', (e) => {
+            if (e.animationName === 'popInBounce') {
+              choiceButton.classList.remove('animate-pop-in');
+              choiceButton.classList.add('animate-breathe');
+            }
+          })
 
           choiceButton.addEventListener('click', async (e) => {
             const allButtons = this.choiceContainer.querySelectorAll('button');
@@ -92,19 +97,19 @@ class DialogueList extends HTMLElement {
               btn.classList.remove('animate-breathe');
             });
             
-            const fillCircle = document.createElement('div');
-            fillCircle.className = "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-0 h-0 rounded-full bg-[#0c447f] transition-all duration-500 ease-out z-0";
-            choiceButton.appendChild(fillCircle);
+            const fillLayer = document.createElement('div');
+            fillLayer.className = "absolute rounded-2xl inset-0 origin-center scale-x-0 bg-[#0c447f] transition-transform duration-500 ease-out z-0";
+            choiceButton.appendChild(fillLayer);
 
             const textSpan = choiceButton.querySelector('span');
             textSpan.classList.add('text-white');
 
             requestAnimationFrame(() => {
-              fillCircle.classList.remove('w-0', 'h-0');
-              fillCircle.classList.add('w-[250%]', 'aspect-square');
+              fillLayer.classList.remove('scale-x-0');
+              fillLayer.classList.add('scale-x-100');
             });
 
-            await new Promise(r => setTimeout(r, 1000));
+            await new Promise(r => setTimeout(r, 750));
             
             this.handleChoiceSelection(index, choiceObj.text);
           });
