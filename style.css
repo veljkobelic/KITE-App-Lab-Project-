@@ -40,6 +40,27 @@
   .animate-breathe {
     animation: breathe 1s ease-in-out infinite;
   }
+
+  @keyframes popInBounce {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    45% {
+      opacity: 1;
+      transform: scaleX(1.03) scaleY(1);  
+    }
+    75% {
+      transform: scaleX(0.7) scaleY(1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-pop-in {
+    animation: popInBounce 0.4s forwards;
+  }
 }
 
 @source inline("pointer-events-none pointer-events-auto");
@@ -103,11 +124,11 @@
 
 @source inline("tracking-tight tracking-tighter tracking-[0.2em] tracking-[0.3em]");
 
-@source inliine("select-none");
+@source inline("select-none");
 
 /* Misc */
 
-@source inline("transition-colors transition-all");
+@source inline("transition-colors transition-all transition-transform");
 
 @source inline("opacity-100");
 
@@ -159,5 +180,10 @@
 @source inline("group");
 @source inline("group-hover:text-[#0c447f]");
 @source inline("animate-breathe");
+@source inline("scale-x-0");
+@source inline("scale-x-100");
+@source inline("origin-center");
+@source inline("origin-bottom");
+@source inline("inset-0");
 
 
