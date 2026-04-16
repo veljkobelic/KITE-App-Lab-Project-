@@ -1,10 +1,9 @@
 export class BaseHeader extends HTMLElement {
   constructor() {
     super();
-    // Shared styles defined once in the base class
-    this.btnStyle = "background:none; border:none; padding:0; cursor:default; display:flex; outline:none;";
-    this.imgStyle = "width:60px; height:60px; object-fit:contain; pointer-events:none;";
-    this.clickEffect = `onmousedown="this.style.opacity='0.7'" onmouseup="this.style.opacity='1'" onmouseleave="this.style.opacity='1'"`;
+    // Shared Tailwind classes for buttons and images
+    this.btnClass = "bg-transparent border-none p-0 cursor-default flex outline-none transition-opacity active:opacity-70 select-none";
+    this.imgClass = "w-15 h-15 object-contain pointer-events-none";
   }
 
   connectedCallback() {
@@ -12,23 +11,24 @@ export class BaseHeader extends HTMLElement {
     this.setupEvents();
   }
 
-  getLeftContent() { return `<div></div>`; }
+  // Placeholder for specific content (to be overridden by subclasses)
+  getLeftContent() { return `<div class="w-1"></div>`; }
 
   render() {
     this.innerHTML = `
-      <header style="width:1000px; background-color:#0B1A2D;">
-        <div style="display:flex; align-items:flex-end; padding:120px 30px 20px 30px; width:1000px; box-sizing:border-box;">
+      <header class="w-[1000px] bg-[#0B1A2D]">
+        <div class="flex items-end pt-[120px] px-[30px] pb-[20px] w-full box-border">
           
-          <div style="display:flex; align-items:center;">
+          <div class="flex items-center">
             ${this.getLeftContent()}
           </div>
 
-          <div style="display:flex; align-items:flex-end; gap:60px; margin-left:auto;">
-            <button id="btn-legal" style="${this.btnStyle}" ${this.clickEffect}>
-              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" style="${this.imgStyle}" />
+          <div class="flex items-end gap-[60px] ml-auto">
+            <button id="btn-legal" class="${this.btnClass}">
+              <img src="assets/Images/IconsAndLogos/Icon_Legal_Small.png" class="${this.imgClass}" />
             </button>
-            <button id="btn-settings" style="${this.btnStyle}" ${this.clickEffect}>
-              <img src="assets/Images/Buttons/settings.png" style="${this.imgStyle}" />
+            <button id="btn-settings" class="${this.btnClass}">
+              <img src="assets/Images/Buttons/settings.png" class="${this.imgClass}" />
             </button>
           </div>
 

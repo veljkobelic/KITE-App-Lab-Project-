@@ -250,6 +250,9 @@
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
   }
+  .mt-\[5px\] {
+    margin-top: 5px;
+  }
   .mt-auto {
     margin-top: auto;
   }
@@ -264,6 +267,9 @@
   }
   .mb-30 {
     margin-bottom: calc(var(--spacing) * 30);
+  }
+  .ml-auto {
+    margin-left: auto;
   }
   .box-border {
     box-sizing: border-box;
@@ -346,6 +352,9 @@
   .w-\[250\%\] {
     width: 250%;
   }
+  .w-\[1000px\] {
+    width: 1000px;
+  }
   .w-full {
     width: 100%;
   }
@@ -412,6 +421,9 @@
     --tw-scale-x: 100%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .cursor-default {
+    cursor: default;
+  }
   .cursor-pointer {
     cursor: pointer;
   }
@@ -420,6 +432,9 @@
   }
   .items-center {
     align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
   }
   .justify-between {
     justify-content: space-between;
@@ -441,6 +456,12 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .gap-\[15px\] {
+    gap: 15px;
+  }
+  .gap-\[60px\] {
+    gap: 60px;
   }
   .self-center {
     align-self: center;
@@ -548,6 +569,9 @@
   .border-l-transparent {
     border-left-color: transparent;
   }
+  .bg-\[\#0B1A2D\] {
+    background-color: #0B1A2D;
+  }
   .bg-\[\#0c447f\] {
     background-color: #0c447f;
   }
@@ -620,11 +644,20 @@
   .px-60 {
     padding-inline: calc(var(--spacing) * 60);
   }
+  .px-\[30px\] {
+    padding-inline: 30px;
+  }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
+  }
+  .pt-\[120px\] {
+    padding-top: 120px;
+  }
+  .pb-\[20px\] {
+    padding-bottom: 20px;
   }
   .pl-16 {
     padding-left: calc(var(--spacing) * 16);
@@ -665,6 +698,9 @@
   .text-xl {
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-\[32px\] {
+    font-size: 32px;
   }
   .leading-12 {
     --tw-leading: calc(var(--spacing) * 12);
@@ -740,6 +776,11 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .transition-transform {
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -802,6 +843,11 @@
       @media (hover: hover) {
         color: #0d264f;
       }
+    }
+  }
+  .active\:opacity-70 {
+    &:active {
+      opacity: 70%;
     }
   }
   .md\:h-80 {

@@ -24,7 +24,7 @@ export class Footer extends HTMLElement {
 
   render() {
     this.innerHTML = `
-      <footer class="w-full h-full bg-slate-950 flex items-center box-border border-t border-white/10">
+      <footer class="w-full h-full bg-[#0B1A2D] flex items-center box-border border-t border-white/10">
         <div class="flex justify-between items-center w-full px-15">
           
           <button id="foot-start" class="${this.btnClass}">
