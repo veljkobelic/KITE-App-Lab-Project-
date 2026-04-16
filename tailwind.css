@@ -20,11 +20,8 @@
     --container-md: 28rem;
     --text-base: 1rem;
     --text-base--line-height: calc(1.5 / 1);
-<<<<<<< HEAD
-=======
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
->>>>>>> main
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
@@ -211,19 +208,6 @@
   .pointer-events-none {
     pointer-events: none;
   }
-<<<<<<< HEAD
-  .absolute {
-    position: absolute;
-  }
-  .bottom-0 {
-    bottom: calc(var(--spacing) * 0);
-  }
-  .left-0 {
-    left: calc(var(--spacing) * 0);
-  }
-  .z-50 {
-    z-index: 50;
-=======
   .invisible {
     visibility: hidden;
   }
@@ -239,6 +223,12 @@
   .top-1\/2 {
     top: calc(1 / 2 * 100%);
   }
+  .bottom-0 {
+    bottom: calc(var(--spacing) * 0);
+  }
+  .left-0 {
+    left: calc(var(--spacing) * 0);
+  }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
   }
@@ -248,12 +238,14 @@
   .z-10 {
     z-index: 10;
   }
+  .z-50 {
+    z-index: 50;
+  }
   .col-start-1 {
     grid-column-start: 1;
   }
   .row-start-1 {
     grid-row-start: 1;
->>>>>>> main
   }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
@@ -362,6 +354,9 @@
   }
   .max-w-\[90\%\] {
     max-width: 90%;
+  }
+  .max-w-\[1000px\] {
+    max-width: 1000px;
   }
   .max-w-md {
     max-width: var(--container-md);
@@ -525,6 +520,10 @@
     border-left-style: var(--tw-border-style);
     border-left-width: 20px;
   }
+  .border-none {
+    --tw-border-style: none;
+    border-style: none;
+  }
   .border-\[\#0b1a2d\] {
     border-color: #0b1a2d;
   }
@@ -659,13 +658,10 @@
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
   }
-<<<<<<< HEAD
-=======
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
   }
->>>>>>> main
   .text-xl {
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -725,13 +721,11 @@
   .text-white {
     color: var(--color-white);
   }
-<<<<<<< HEAD
-  .opacity-50 {
-    opacity: 50%;
-=======
   .opacity-0 {
     opacity: 0%;
->>>>>>> main
+  }
+  .opacity-50 {
+    opacity: 50%;
   }
   .opacity-100 {
     opacity: 100%;
@@ -755,11 +749,6 @@
     --tw-duration: 200ms;
     transition-duration: 200ms;
   }
-<<<<<<< HEAD
-  .outline-none {
-    --tw-outline-style: none;
-    outline-style: none;
-=======
   .duration-500 {
     --tw-duration: 500ms;
     transition-duration: 500ms;
@@ -767,7 +756,10 @@
   .ease-out {
     --tw-ease: var(--ease-out);
     transition-timing-function: var(--ease-out);
->>>>>>> main
+  }
+  .outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
   }
   .select-none {
     -webkit-user-select: none;

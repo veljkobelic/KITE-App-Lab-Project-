@@ -5,15 +5,8 @@ export class Footer extends HTMLElement {
     this.imgClass = "w-15 h-15 object-contain pointer-events-none";
   }
 
-connectedCallback() {
-    Object.assign(this.style, {
-      display: 'block',
-      width: '1000px',
-      height: '192px', 
-      position: 'absolute',
-      bottom: '0',
-      left: '0',
-    });
+  connectedCallback() {
+    this.classList.add('block', 'w-full', 'max-w-[1000px]', 'h-48', 'absolute', 'bottom-0', 'left-0', 'z-50');
     
     this.render();
     this.setupEvents();
@@ -31,7 +24,7 @@ connectedCallback() {
 
   render() {
     this.innerHTML = `
-      <footer class="w-full h-48 bg-slate-950 flex items-center box-border border-t border-white/10">
+      <footer class="w-full h-full bg-slate-950 flex items-center box-border border-t border-white/10">
         <div class="flex justify-between items-center w-full px-15">
           
           <button id="foot-start" class="${this.btnClass}">
