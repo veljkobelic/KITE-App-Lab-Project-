@@ -85,7 +85,7 @@
 @source inline("invisible");
 @source inline("group");
 
-@source inline("relative", "absolute");
+@source inline("relative absolute");
 @source inline("z-0 z-10");
 @source inline("origin-center origin-bottom");
 @source inline("inset-0");
@@ -148,7 +148,7 @@
 @source inline("bg-center");
 @source inline("bg-no-repeat");
 
-@source inline("hover:bg-white", "hover:bg-gray-100");
+@source inline("hover:bg-white hover:bg-gray-100");
 
 
 @source inline("object-contain");
