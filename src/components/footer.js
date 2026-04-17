@@ -57,8 +57,14 @@ export class Footer extends HTMLElement {
   }
 
   setupEvents() {
+    this.onclick = (e) => e.stopPropagation();
+    this.onmousedown = (e) => e.stopPropagation();
+
     this.querySelectorAll('button').forEach(btn => {
-      btn.onclick = () => this.setActive(btn);
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        this.setActive(btn);
+      };
     });
   }
 }

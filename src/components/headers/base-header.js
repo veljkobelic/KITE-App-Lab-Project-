@@ -37,9 +37,25 @@ export class BaseHeader extends HTMLElement {
   }
 
   setupEvents() {
-    const l = this.querySelector('#btn-legal'), s = this.querySelector('#btn-settings');
-    if(l) l.onclick = () => console.log("Legal");
-    if(s) s.onclick = () => console.log("Settings");
+    const header = this.querySelector('header');
+    const l = this.querySelector('#btn-legal');
+    const s = this.querySelector('#btn-settings');
+
+    // prevents scrolling while clicking on the header background
+    if (header) {
+      header.onclick = (e) => e.stopPropagation();
+      header.onmousedown = (e) => e.stopPropagation();
+    }
+
+    if(l) l.onclick = (e) => {
+      e.stopPropagation(); 
+      console.log("Legal");
+    };
+    
+    if(s) s.onclick = (e) => {
+      e.stopPropagation(); 
+      console.log("Settings");
+    };
   }
 }
 customElements.define('base-header', BaseHeader);
