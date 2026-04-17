@@ -69,7 +69,7 @@ class NovelSelector extends HTMLElement {
                 </svg>
             </div>
         </div>
-        <main-footer></main-footer>`;
+        <main-footer active-scene="novel-selector"><main-footer>`;
 
         let hexes = this.querySelector('#novel-hexes').children;
         this.firstHexPos = new DOMMatrix(window.getComputedStyle(hexes[0]).transform).m41;

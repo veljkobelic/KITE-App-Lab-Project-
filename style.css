@@ -217,7 +217,7 @@
 @source inline("inset-0");
 
 /* Footer specific sources */
-@source inline("h-48 w-full max-w-[1000px] w-15 h-15 px-15 gap-3 block absolute bottom-0 left-0 z-50 flex justify-between items-center box-border bg-slate-950 bg-transparent border-t border-white/10 opacity-50 opacity-100 text-white text-xl font-sans border-none p-0 outline-none transition-all duration-200 select-none pointer-events-none");
+@source inline("h-48 w-full max-w-[1000px] w-15 h-15 px-15 gap-3 block absolute bottom-0 left-0 z-50 flex justify-between items-center box-border bg-slate-950 bg-transparent border-t border-white/10 opacity-70 opacity-100 text-white text-xl font-sans border-none p-0 outline-none transition-all duration-200 select-none pointer-events-none");
 
 /* Header specific Tailwind sources */
 @source inline("w-[1000px] w-full w-15 h-15 pt-[120px] px-[30px] pb-[20px] gap-[60px] gap-[15px] mt-[5px] bg-[#0B1A2D] bg-transparent text-white active:opacity-70 transition-opacity text-[32px] font-sans tracking-tight flex items-end items-center ml-auto box-border cursor-default border-none p-0 outline-none object-contain pointer-events-none");

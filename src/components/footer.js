@@ -2,7 +2,7 @@ export class Footer extends HTMLElement {
   constructor() {
     super();
     // Shared Tailwind classes for buttons and icons
-    this.btnClass = "bg-transparent border-none p-0 flex flex-col items-center gap-3 outline-none transition-all duration-200 select-none opacity-50";
+    this.btnClass = "bg-transparent border-none p-0 flex flex-col items-center gap-3 outline-none transition-all duration-200 select-none opacity-70";
     this.imgClass = "w-15 h-15 object-contain pointer-events-none";
   }
 
@@ -31,9 +31,9 @@ export class Footer extends HTMLElement {
     if (!btn) return;
     this.querySelectorAll('button').forEach(b => {
       b.classList.remove('opacity-100');
-      b.classList.add('opacity-50');
+      b.classList.add('opacity-70');
     });
-    btn.classList.remove('opacity-50');
+    btn.classList.remove('opacity-70');
     btn.classList.add('opacity-100');
   }
 
@@ -93,8 +93,7 @@ export class Footer extends HTMLElement {
         if (targetScene) {
             this.dispatchEvent(new CustomEvent('sm-switch-scene', { 
               detail: { scene: targetScene }, 
-              bubbles: true, 
-              composed: true 
+              bubbles: true,  
             }));
         }
       };
