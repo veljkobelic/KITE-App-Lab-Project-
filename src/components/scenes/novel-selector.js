@@ -20,6 +20,10 @@ const velocityDragFactor = 5;
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
 const hexSizeX = 306;
 
+const bubbleYDesktop = 171;
+/** Nudge bubble lower in user units on narrow screens (matches desktop alignment after scaling). */
+const bubbleYMobile = 265;
+
 class NovelSelector extends HTMLElement {
     
     bg_pos = 0;
@@ -32,6 +36,22 @@ class NovelSelector extends HTMLElement {
         this.renderHTML();
         this.addEventListeners();
         this.moveElements();
+        this.updateBubbleY();
+        this._onBubbleYResize = () => this.updateBubbleY();
+        window.addEventListener("resize", this._onBubbleYResize);
+    }
+
+    disconnectedCallback() {
+        if (this._onBubbleYResize) {
+            window.removeEventListener("resize", this._onBubbleYResize);
+        }
+    }
+
+    updateBubbleY() {
+        const bubble = this.querySelector("#bubble");
+        if (!bubble) return;
+        const y = window.matchMedia("(max-width: 640px)").matches ? bubbleYMobile : bubbleYDesktop;
+        bubble.setAttribute("y", String(y));
     }
     
     async loadNovels() {
@@ -51,7 +71,7 @@ class NovelSelector extends HTMLElement {
         // base structure
         this.innerHTML = 
         `<navigation-header></navigation-header>
-        <div id=bg-2 class="w-full h-full touch-none bg-panorama-landschaft">
+        <div id=bg-2 class="w-full h-full touch-pan-y bg-panorama-landschaft">
             <div id=bg-1 class="w-full h-full bg-panorama">
                 <svg viewBox="0 0 ${viewportSize} ${viewportSize}" class="w-full h-full">
                     <g id=novel-hexes>
@@ -60,7 +80,7 @@ class NovelSelector extends HTMLElement {
                     <foreignObject
                         id = "bubble"
                         x = "80" 
-                        y = "171"
+                        y = "${bubbleYDesktop}"
                         width = "840"
                         height = "800"
                     >
@@ -265,7 +285,6 @@ class NovelSelector extends HTMLElement {
 
         const drag = (event) => {
             if (!this.isDown) return;
-            if(event.cancelable) event.preventDefault();
             const x = getPointerX(event);
             const walk = (x - this.startX);
             this.startX = x;
@@ -289,7 +308,7 @@ class NovelSelector extends HTMLElement {
         this.addEventListener('touchend', () => dragEnd());
         this.addEventListener('touchcancel', () => dragEnd());
         this.addEventListener('mousemove', (event) => drag(event));
-        this.addEventListener('touchmove', (event) => drag(event), { passive: false });
+        this.addEventListener('touchmove', (event) => drag(event), { passive: true });
 
         this.addEventListener('click', (event) => {
             if(event["activeHex"] === undefined) {

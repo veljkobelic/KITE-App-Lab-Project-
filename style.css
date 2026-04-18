@@ -88,7 +88,7 @@
 /* Element Sizes */
 
 @source inline("h-23 h-64 h-85 h-160 h-1/2 h-full h-screen");
-@source inline("min-h-64 min-h-0 min-h-screen");
+@source inline("min-h-64 min-h-0 min-h-screen min-h-dvh");
 
 @source inline("w-81 w-160 w-170 w-full");
 @source inline("max-w-[80%] max-w-[90%] max-w-md");
@@ -184,7 +184,7 @@
 @source inline("opacity-0");
 @source inline("translate-y-2");
 @source inline("overflow-hidden");
-@source inline("touch-none");
+@source inline("touch-none touch-pan-y");
 @source inline("scroll-smooth");
 @source inline("mt-auto");
 @source inline("justify-end");
