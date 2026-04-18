@@ -98,7 +98,7 @@
 @source inline("w-0 w-5 w-60 w-81 w-160 w-170 w-full");
 @source inline("max-w-[80%] max-w-md");
 
-@source inline("p-3 p-4 p-5 p-6 p-8 p-15 md:p-5");
+@source inline("p-3 p-4 p-5 p-6 p-8 p-15 md:p-5 md:p-6 lg:p-6");
 @source inline("py-4 py-8");
 @source inline("pl-16");
 
