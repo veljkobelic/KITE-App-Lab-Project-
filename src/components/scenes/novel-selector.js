@@ -22,12 +22,15 @@ const hexSizeX = 306;
 
 const bubbleYDesktop = 171;
 /** Nudge bubble lower in user units on narrow screens (matches desktop alignment after scaling). */
-const bubbleYMobile = 265;
+const bubbleYMobile = 360;
 
 class NovelSelector extends HTMLElement {
     
     bg_pos = 0;
     isDown = false;
+    touchStarted = false;
+    shouldDragHorizontally = false;
+    startY;
     startX; scrollLeft;
     scrollingVelocity = 0;
 
@@ -272,19 +275,39 @@ class NovelSelector extends HTMLElement {
             if(event.changedTouches && event.changedTouches[0]) return event.changedTouches[0].clientX;
             return event.clientX;
         }
+        const getPointerY = (event) => {
+            if(event.touches && event.touches[0]) return event.touches[0].clientY;
+            if(event.changedTouches && event.changedTouches[0]) return event.changedTouches[0].clientY;
+            return event.clientY;
+        }
 
         const dragStart = (event) => {
             this.isDown = true;
             this.startX = getPointerX(event);
+            this.startY = getPointerY(event);
+            this.touchStarted = event.type.startsWith('touch');
+            this.shouldDragHorizontally = !this.touchStarted;
         }
 
         const dragEnd = () => {
             this.isDown = false;
+            this.touchStarted = false;
+            this.shouldDragHorizontally = false;
             this.moveElements();
         }
 
         const drag = (event) => {
             if (!this.isDown) return;
+            if (this.touchStarted && !this.shouldDragHorizontally) {
+                const x = getPointerX(event);
+                const y = getPointerY(event);
+                const deltaX = Math.abs(x - this.startX);
+                const deltaY = Math.abs(y - this.startY);
+                if (deltaY > deltaX) {
+                    return;
+                }
+                this.shouldDragHorizontally = true;
+            }
             const x = getPointerX(event);
             const walk = (x - this.startX);
             this.startX = x;
