@@ -184,6 +184,7 @@
 @source inline("opacity-0");
 @source inline("translate-y-2");
 @source inline("overflow-hidden");
+@source inline("touch-none");
 @source inline("scroll-smooth");
 @source inline("mt-auto");
 @source inline("justify-end");

@@ -51,7 +51,7 @@ class NovelSelector extends HTMLElement {
         // base structure
         this.innerHTML = 
         `<navigation-header></navigation-header>
-        <div id=bg-2 class="w-full h-full bg-panorama-landschaft">
+        <div id=bg-2 class="w-full h-full touch-none bg-panorama-landschaft">
             <div id=bg-1 class="w-full h-full bg-panorama">
                 <svg viewBox="0 0 ${viewportSize} ${viewportSize}" class="w-full h-full">
                     <g id=novel-hexes>
@@ -294,9 +294,10 @@ class NovelSelector extends HTMLElement {
                 if(event["activeHex"] == hex) {
                     path.setAttribute("stroke", novel.novelColor);
                     this.createBubble(novel);
-                    const matrix = new DOMMatrix(window.getComputedStyle(hex).transform);
-                    const hexPosition = matrix.m41;
-                    this.bubbleAnimation((hexPosition - (viewportSize-hexSizeX)/2) / hexScrollingFactor);
+                    // Local translate only — getComputedStyle includes parent #novel-hexes pan, which breaks centering after scroll.
+                    const consolidated = hex.transform?.baseVal?.consolidate();
+                    const hexLocalX = consolidated ? consolidated.matrix.e : 0;
+                    this.bubbleAnimation((hexLocalX - (viewportSize-hexSizeX)/2) / hexScrollingFactor);
                 } else {
                     path.setAttribute("stroke", novel.novelFrameColor);
                 } 

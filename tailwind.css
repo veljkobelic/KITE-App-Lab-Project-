@@ -427,6 +427,9 @@
   .cursor-pointer {
     cursor: pointer;
   }
+  .touch-none {
+    touch-action: none;
+  }
   .flex-col {
     flex-direction: column;
   }
