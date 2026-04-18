@@ -72,8 +72,8 @@ class NovelSelector extends HTMLElement {
         <main-footer active-scene="novel-selector"><main-footer>`;
 
         let hexes = this.querySelector('#novel-hexes').children;
-        this.firstHexPos = new DOMMatrix(window.getComputedStyle(hexes[0]).transform).m41;
-        this.lastHexPos = new DOMMatrix(window.getComputedStyle(hexes[hexes.length - 1]).transform).m41;
+        this.firstHexPos = 0;
+        this.lastHexPos = (hexes.length - 1) * hexXDiff;
     }
 
     moveElements = () => {
@@ -131,7 +131,7 @@ class NovelSelector extends HTMLElement {
     }
     
     createHex = (posX, posY, novel, isInfo = false) => {
-        return `<g ${isInfo ? 'id="InfoHex"' : `data-id=${novel.name}`}
+        return `<g ${isInfo ? 'id="InfoHex"' : `data-id=${novel.name} data-pos-x=${posX}`}
                 transform = translate(${posX},${posY})
             >
             <path
@@ -247,9 +247,15 @@ class NovelSelector extends HTMLElement {
 
     addEventListeners() {
 
+        const getPointerX = (event) => {
+            if(event.touches && event.touches[0]) return event.touches[0].clientX;
+            if(event.changedTouches && event.changedTouches[0]) return event.changedTouches[0].clientX;
+            return event.clientX;
+        }
+
         const dragStart = (event) => {
             this.isDown = true;
-            this.startX = event.pageX ?? event.changedTouches[0].screenX;
+            this.startX = getPointerX(event);
         }
 
         const dragEnd = () => {
@@ -259,7 +265,8 @@ class NovelSelector extends HTMLElement {
 
         const drag = (event) => {
             if (!this.isDown) return;
-            const x = event.pageX ?? event.changedTouches[0].screenX;
+            if(event.cancelable) event.preventDefault();
+            const x = getPointerX(event);
             const walk = (x - this.startX);
             this.startX = x;
             this.bg_pos -= (walk*24.3);
@@ -282,7 +289,7 @@ class NovelSelector extends HTMLElement {
         this.addEventListener('touchend', () => dragEnd());
         this.addEventListener('touchcancel', () => dragEnd());
         this.addEventListener('mousemove', (event) => drag(event));
-        this.addEventListener('touchmove', (event) => drag(event));
+        this.addEventListener('touchmove', (event) => drag(event), { passive: false });
 
         this.addEventListener('click', (event) => {
             if(event["activeHex"] === undefined) {
@@ -294,9 +301,7 @@ class NovelSelector extends HTMLElement {
                 if(event["activeHex"] == hex) {
                     path.setAttribute("stroke", novel.novelColor);
                     this.createBubble(novel);
-                    // Local translate only — getComputedStyle includes parent #novel-hexes pan, which breaks centering after scroll.
-                    const consolidated = hex.transform?.baseVal?.consolidate();
-                    const hexLocalX = consolidated ? consolidated.matrix.e : 0;
+                    const hexLocalX = Number(hex.getAttribute('data-pos-x')) || 0;
                     this.bubbleAnimation((hexLocalX - (viewportSize-hexSizeX)/2) / hexScrollingFactor);
                 } else {
                     path.setAttribute("stroke", novel.novelFrameColor);
