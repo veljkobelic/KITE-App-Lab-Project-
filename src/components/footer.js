@@ -9,6 +9,10 @@ export class Footer extends HTMLElement {
   connectedCallback() {
     // Styling the custom element itself
     this.classList.add('block', 'w-full', 'max-w-[1000px]', 'h-48', 'absolute', 'bottom-0', 'left-0', 'z-50', 'pointer-events-auto');
+
+    // iOS Safari: keep footer above the home indicator (safe area)
+    this.style.paddingBottom = 'env(safe-area-inset-bottom, 0px)';
+    this.style.height = 'calc(12rem + env(safe-area-inset-bottom, 0px))';
     
     this.render();
     this.setupEvents();

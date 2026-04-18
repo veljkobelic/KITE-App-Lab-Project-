@@ -22,7 +22,7 @@ const hexSizeX = 306;
 
 const bubbleYDesktop = 171;
 /** Nudge bubble lower in user units on narrow screens (matches desktop alignment after scaling). */
-const bubbleYMobile = 360;
+const bubbleYMobile = 600;
 
 class NovelSelector extends HTMLElement {
     
