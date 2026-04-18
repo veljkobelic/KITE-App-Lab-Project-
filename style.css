@@ -61,6 +61,20 @@
   .animate-pop-in {
     animation: popInBounce 0.4s forwards;
   }
+
+  @keyframes swipeBlue {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  .animate-swipe-blue {
+    animation: swipeBlue 0.5s ease-in-out forwards;
+  }
+
+
   .bg-panorama {
     @apply bg-[url(assets/Images/FoundersBubble/Panorama.png)]
   }
@@ -222,3 +236,25 @@
 
 /* Header specific Tailwind sources */
 @source inline("w-[1000px] w-full w-15 h-15 pt-[120px] px-[30px] pb-[20px] gap-[60px] gap-[15px] mt-[5px] bg-[#0B1A2D] bg-transparent text-white active:opacity-70 transition-opacity text-[32px] font-sans tracking-tight flex items-end items-center ml-auto box-border cursor-default border-none p-0 outline-none object-contain pointer-events-none");
+
+
+
+
+
+
+
+
+
+
+
+
+
+@source inline("scale-x-70 duration-50000 ease-in-out transition grid grid-cols-1 grid-rows-1 col-start-1 row-start-1 place-self-center");
+
+@layer utilities {
+  .fill-layer {
+    width: 0;
+    background-color: #0c447f;
+    transition: width 0.5s ease-out;
+  }
+}
