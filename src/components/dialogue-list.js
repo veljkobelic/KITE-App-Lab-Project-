@@ -33,7 +33,7 @@ class DialogueList extends HTMLElement {
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-40 bg-[#0c447f]`;
+          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-10 bg-[#0c447f]`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
           messageBox.className = `${baseClasses} max-w-[85%] mr-auto ml-2 bg-[#393a39]`;
