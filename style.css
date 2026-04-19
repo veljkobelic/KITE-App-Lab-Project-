@@ -103,6 +103,7 @@
 @source inline("px-4");
 @source inline("py-4 py-8");
 @source inline("pl-16");
+@source inline("pb-10");
 
 @source inline("border-2 border-5");
 @source inline("border-b border-b-4 border-b-60 border-t");
@@ -114,8 +115,8 @@
 
 @source inline("mt-5");
 @source inline("mb-8 mb-15 mb-20 mb-30");
-@source inline("mr-6 md:mr-8");
-@source inline("ml-6 md:ml-8");
+@source inline("mr-2 mr-6 md:mr-8");
+@source inline("ml-2 ml-6 md:ml-8");
 @source inline("ml-auto mr-auto");
 @source inline("mx-auto");
 

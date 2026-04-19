@@ -17,10 +17,10 @@ class DialogueList extends HTMLElement {
 
   renderMessageBox() {
     this.innerHTML = `
-      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6">
+      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6 pb-10">
         <div class="flex-1 shrink-0 min-h-[20px]"></div>
-        <div class="message-container mt-auto flex flex-col gap-4 shrink-0 select-none"></div>
-        <div class="choice-container flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
+        <div class="message-container w-full flex flex-col gap-4 shrink-0 select-none"></div>
+        <div class="choice-container w-full flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
       </div>
     `;
   }
@@ -33,10 +33,10 @@ class DialogueList extends HTMLElement {
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] self-end bg-[#0c447f] mr-6 md:mr-8`;
+          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-2 bg-[#0c447f]`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] self-start bg-[#393a39] ml-6 md:ml-8`;
+          messageBox.className = `${baseClasses} max-w-[85%] mr-auto ml-2 bg-[#393a39]`;
         } else {
           messageBox.className = `${baseClasses} max-w-[90%] bg-[#0e7f90] mx-auto`;
         }
