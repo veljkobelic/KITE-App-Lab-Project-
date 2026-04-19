@@ -17,7 +17,7 @@ class DialogueList extends HTMLElement {
 
   renderMessageBox() {
     this.innerHTML = `
-      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6 pb-10 mr-10 sm:mr-0">
+      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6 pb-10">
         <div class="flex-1 shrink-0 min-h-[20px]"></div>
         <div class="message-container w-full flex flex-col gap-4 shrink-0 select-none"></div>
         <div class="choice-container w-full flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
@@ -33,7 +33,7 @@ class DialogueList extends HTMLElement {
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-2 bg-[#0c447f]`;
+          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-10 sm:mr-0 bg-[#0c447f]`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
           messageBox.className = `${baseClasses} max-w-[85%] mr-auto ml-2 bg-[#393a39]`;

@@ -258,6 +258,9 @@
   .mr-10 {
     margin-right: calc(var(--spacing) * 10);
   }
+  .mr-40 {
+    margin-right: calc(var(--spacing) * 40);
+  }
   .mr-auto {
     margin-right: auto;
   }
