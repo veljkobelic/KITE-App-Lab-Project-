@@ -336,6 +336,12 @@
   .w-170 {
     width: calc(var(--spacing) * 170);
   }
+  .w-\[90\%\] {
+    width: 90%;
+  }
+  .w-\[95\%\] {
+    width: 95%;
+  }
   .w-\[250\%\] {
     width: 250%;
   }
@@ -874,7 +880,7 @@
     }
     45% {
       opacity: 1;
-      transform: scaleX(1.03) scaleY(1);
+      transform: scale(1.01);
     }
     75% {
       transform: scaleX(0.7) scaleY(1);

@@ -48,7 +48,7 @@
     }
     45% {
       opacity: 1;
-      transform: scaleX(1.03) scaleY(1);  
+      transform: scale(1.01);  
     }
     75% {
       transform: scaleX(0.7) scaleY(1);
@@ -96,7 +96,7 @@
 @source inline("min-h-64 min-h-screen");
 
 @source inline("w-0 w-5 w-60 w-81 w-160 w-170 w-full");
-@source inline("w-[95%]")
+@source inline("w-[90%] w-[95%]");
 @source inline("max-w-[80%] max-w-md");
 
 @source inline("p-3 p-4 p-5 p-6 p-8 p-15 md:p-5 md:p-6 md:px-6 lg:p-6");
