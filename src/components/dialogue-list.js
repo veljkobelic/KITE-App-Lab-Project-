@@ -29,7 +29,7 @@ class DialogueList extends HTMLElement {
     this.renderQueue = this.renderQueue.then(() => {
       return new Promise((resolve) => {
         const messageBox = document.createElement('div');
-        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-xl md:text-3xl break-words text-left grid origin-bottom isolate transform-gpu";
+        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-xl md:text-3xl break-words text-left grid origin-bottom isolate transform-gpu animate-pop-in";
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
