@@ -17,7 +17,8 @@ class DialogueList extends HTMLElement {
 
   renderMessageBox() {
     this.innerHTML = `
-      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-auto flex flex-col p-5">
+      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6">
+        <div class="flex-1 shrink-0 min-h-[20px]"></div>
         <div class="message-container mt-auto flex flex-col gap-4 shrink-0 select-none"></div>
         <div class="choice-container flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
       </div>
@@ -32,12 +33,12 @@ class DialogueList extends HTMLElement {
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] self-end bg-[#0c447f] mr-6 md:mr-8`;
+          messageBox.className = `${baseClasses} max-w-[85%] self-end bg-[#0c447f] mr-auto`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] self-start bg-[#393a39] ml-6 md:ml-8`;
+          messageBox.className = `${baseClasses} max-w-[85%] self-start bg-[#393a39] ml-auto`;
         } else {
-          messageBox.className = `${baseClasses} max-w-[90%] self-center bg-[#0e7f90]`;
+          messageBox.className = `${baseClasses} max-w-[90%] bg-[#0e7f90] mx-auto`;
         }
 
         const invisibleBox = document.createElement('span');
@@ -80,7 +81,7 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "overflow-hidden relative group w-[95%] self-center mx-auto animate-pop-in bg-white p-3 md:p-5 rounded-2xl text-xl md:text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.className = "overflow-hidden relative group w-[95%] mx-auto animate-pop-in bg-white p-3 md:p-5 rounded-2xl text-xl md:text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
           choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300">${choiceObj.text}</span>`;
 
           choiceButton.addEventListener('animationend', (e) => {
