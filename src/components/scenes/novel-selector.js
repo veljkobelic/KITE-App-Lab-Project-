@@ -20,10 +20,6 @@ const velocityDragFactor = 5;
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
 const hexSizeX = 306;
 
-const bubbleYDesktop = 171;
-/** Nudge bubble lower in user units on narrow screens (matches desktop alignment after scaling). */
-const bubbleYMobile = 600;
-
 class NovelSelector extends HTMLElement {
     
     bg_pos = 0;
@@ -53,7 +49,13 @@ class NovelSelector extends HTMLElement {
     updateBubbleY() {
         const bubble = this.querySelector("#bubble");
         if (!bubble) return;
-        const y = window.matchMedia("(max-width: 640px)").matches ? bubbleYMobile : bubbleYDesktop;
+    
+        const isMobile = window.matchMedia("(max-width: 640px)").matches;
+    
+        const y = isMobile
+            ? viewportSize * 0.30   
+            : viewportSize * 0.17;  
+    
         bubble.setAttribute("y", String(y));
     }
     
@@ -83,7 +85,7 @@ class NovelSelector extends HTMLElement {
                     <foreignObject
                         id = "bubble"
                         x = "80" 
-                        y = "${bubbleYDesktop}"
+                        y = "0"
                         width = "840"
                         height = "800"
                     >
