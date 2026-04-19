@@ -32,12 +32,12 @@ class DialogueList extends HTMLElement {
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[90%] self-end bg-[#0c447f]`;
+          messageBox.className = `${baseClasses} max-w-[85%] self-end bg-[#0c447f] mr-6 md:mr-8`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[90%] self-start bg-[#393a39]`;
+          messageBox.className = `${baseClasses} max-w-[85%] self-start bg-[#393a39] ml-6 md:ml-8`;
         } else {
-          messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
+          messageBox.className = `${baseClasses} max-w-[90%] self-center bg-[#0e7f90]`;
         }
 
         const invisibleBox = document.createElement('span');
@@ -80,7 +80,7 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "overflow-hidden relative group scale-95 animate-pop-in bg-white p-3 md:p-5 rounded-2xl text-xl md:text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
+          choiceButton.className = "overflow-hidden relative group w-[95%] self-center mx-auto animate-pop-in bg-white p-3 md:p-5 rounded-2xl text-xl md:text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left";
           choiceButton.innerHTML = `<span class="relative z-10 transition-colors duration-300">${choiceObj.text}</span>`;
 
           choiceButton.addEventListener('animationend', (e) => {
