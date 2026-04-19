@@ -115,7 +115,7 @@
 
 @source inline("mt-5");
 @source inline("mb-8 mb-15 mb-20 mb-30");
-@source inline("mr-2 mr-6 md:mr-8");
+@source inline("mr-2 mr-6 md:mr-8 mr-10 sm:mr-0");
 @source inline("ml-2 ml-6 md:ml-8");
 @source inline("ml-auto mr-auto");
 @source inline("mx-auto");

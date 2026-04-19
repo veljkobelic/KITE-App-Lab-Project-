@@ -255,6 +255,9 @@
   .mr-6 {
     margin-right: calc(var(--spacing) * 6);
   }
+  .mr-10 {
+    margin-right: calc(var(--spacing) * 10);
+  }
   .mr-auto {
     margin-right: auto;
   }
@@ -789,6 +792,11 @@
       @media (hover: hover) {
         color: #0d264f;
       }
+    }
+  }
+  .sm\:mr-0 {
+    @media (width >= 40rem) {
+      margin-right: calc(var(--spacing) * 0);
     }
   }
   .md\:mr-8 {
