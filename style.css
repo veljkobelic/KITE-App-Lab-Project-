@@ -122,6 +122,7 @@
 
 /* Flexbox */
 @source inline("flex flex-1 flex-col items-center justify-center justify-start");
+@source inline("block");
 @source inline("gap-2.5 gap-4");
 @source inline("self-start self-end self-center");
 
@@ -139,10 +140,11 @@
 @source inline("bg-cover bg-contain");
 @source inline("bg-center");
 @source inline("bg-no-repeat");
-
-
-
 @source inline("object-contain");
+
+/* Rendering */
+@source inline("isolate");
+@source inline("transform-gpu");
 
 
 /* Texts */
