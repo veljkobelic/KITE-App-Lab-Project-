@@ -8,7 +8,7 @@ export class Footer extends HTMLElement {
 
   connectedCallback() {
     // Styling the custom element itself
-    this.classList.add('block', 'w-full', 'max-w-[1000px]', 'h-48', 'absolute', 'bottom-0', 'left-0', 'z-50', 'pointer-events-auto');
+    this.classList.add('block', 'w-full', 'h-48', 'bottom-0', 'left-0', 'z-50', 'pointer-events-auto');
     
     this.render();
     this.setupEvents();
@@ -38,6 +38,7 @@ export class Footer extends HTMLElement {
   }
 
   render() {
+    this.classList = "w-full h-[10%]"
     this.innerHTML = `
       <footer class="w-full h-full bg-[#0B1A2D] flex items-center box-border border-t border-white/10">
         <div class="flex justify-between items-center w-full px-15">

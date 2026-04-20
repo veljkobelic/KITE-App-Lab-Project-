@@ -1,4 +1,5 @@
 import "./scenes/start-scene.js";
+import "./scenes/settings-scene.js";
 import "./scenes/novel-scene.js";
 import "./scenes/novel-selector.js";
 import "./scenes/novel-selector-sidebar.js";
@@ -17,7 +18,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
     this.addEventListener("sm-back", () => { this.switch_to_last_scene() });
 
-    const startScene = document.createElement("start-scene");
+    const startScene = document.createElement("settings-scene");
     this.appendChild(startScene);
     
     // Add initial scene to history (last item is always the current scene)

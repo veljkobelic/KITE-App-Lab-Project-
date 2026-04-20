@@ -15,8 +15,9 @@ export class BaseHeader extends HTMLElement {
   getLeftContent() { return `<div class="w-1"></div>`; }
 
   render() {
+    this.classList.add("w-full", "h-[10%]");
     this.innerHTML = `
-      <header class="w-[1000px] bg-[#0B1A2D]">
+      <header class="w-full h-full bg-[#0B1A2D]">
         <div class="flex items-end pt-30 px-[30px] pb-5 w-full box-border">
           
           <div class="flex items-center">
