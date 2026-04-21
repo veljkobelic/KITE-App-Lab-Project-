@@ -201,6 +201,9 @@
   }
 }
 @layer utilities {
+  .\@container {
+    container-type: inline-size;
+  }
   .pointer-events-auto {
     pointer-events: auto;
   }
@@ -276,6 +279,15 @@
   .mb-30 {
     margin-bottom: calc(var(--spacing) * 30);
   }
+  .mb-\[6\%\] {
+    margin-bottom: 6%;
+  }
+  .mb-\[8\%\] {
+    margin-bottom: 8%;
+  }
+  .mb-\[12\%\] {
+    margin-bottom: 12%;
+  }
   .ml-2 {
     margin-left: calc(var(--spacing) * 2);
   }
@@ -321,6 +333,15 @@
   .h-160 {
     height: calc(var(--spacing) * 160);
   }
+  .h-\[4\.6\%\] {
+    height: 4.6%;
+  }
+  .h-\[17\%\] {
+    height: 17%;
+  }
+  .h-auto {
+    height: auto;
+  }
   .h-full {
     height: 100%;
   }
@@ -353,6 +374,15 @@
   }
   .w-170 {
     width: calc(var(--spacing) * 170);
+  }
+  .w-\[32\.4\%\] {
+    width: 32.4%;
+  }
+  .w-\[64\%\] {
+    width: 64%;
+  }
+  .w-\[68\%\] {
+    width: 68%;
   }
   .w-\[90\%\] {
     width: 90%;
@@ -480,6 +510,9 @@
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
+  .rounded-\[0\.6cqw\] {
+    border-radius: 0.6cqw;
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -508,6 +541,10 @@
   .border-5 {
     border-style: var(--tw-border-style);
     border-width: 5px;
+  }
+  .border-\[0\.5cqw\] {
+    border-style: var(--tw-border-style);
+    border-width: 0.5cqw;
   }
   .border-t {
     border-top-style: var(--tw-border-style);
@@ -665,6 +702,9 @@
   .text-xl {
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-\[3cqw\] {
+    font-size: 3cqw;
   }
   .leading-12 {
     --tw-leading: calc(var(--spacing) * 12);
