@@ -226,3 +226,12 @@
 @source inline("mb-6 last:mb-0");
 @source inline("text-lg");
 @source inline("mt-2");
+
+@source inline("flex-row");
+@source inline("mt-10");
+@source inline("gap-7 gap-3.5");
+@source inline("py-9 p-7");
+@source inline("h-44 w-44");
+@source inline("max-w-sm");
+@source inline("py-3");
+@source inline("text-blue-700 underline break-words");
