@@ -24,20 +24,16 @@ class LegalInformationScene extends HTMLElement {
                   height="240"
                   class="h-64 w-64 object-contain pointer-events-none select-none"
                 />
-                <h1 class="select-none text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">
+                <h1 class="select-none text-center text-5xl font-bold tracking-tight text-[#284673]">
                   Rechtliche Informationen
                 </h1>
               </div>
 
               <div class="flex w-full flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
-                <span class="text-3xl font-bold text-[#0b1a2d]">Gefördert vom:</span>
                 <div class="flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-xl bg-white py-4">
                   <img
                     src="assets/Images/IconsAndLogos/Logo_Sponsor.png"
-                    alt=""
-                    width="640"
-                    height="360"
-                    class="max-h-64 w-full object-contain pointer-events-none select-none"
+                    class="max-h-120 w-full object-contain pointer-events-none select-none"
                   />
                 </div>
               </div>

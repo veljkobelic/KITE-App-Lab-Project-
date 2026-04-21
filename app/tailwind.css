@@ -982,6 +982,9 @@
   .text-\[\#0b1a2d\]\/70 {
     color: color-mix(in oklab, #0b1a2d 70%, transparent);
   }
+  .text-\[\#284673\] {
+    color: #284673;
+  }
   .text-black {
     color: var(--color-black);
   }
@@ -1191,10 +1194,6 @@
   }
   .button-remember {
     background-image: url(assets/Images/Buttons/Button_Remeber.png);
-  }
-  .legal-scene-pad-x {
-    box-sizing: border-box;
-    padding-inline: clamp(3.25rem, 10vw, 7rem);
   }
 }
 @property --tw-scale-x {

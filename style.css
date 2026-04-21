@@ -184,7 +184,7 @@
 @source inline("text-center text-left");
 @source inline("text-sm text-base text-lg text-xl text-2xl text-[28px] text-3xl text-4xl text-5xl text-6xl text-[32px] text-[40px] text-[48px] text-7xl text-8xl");
 
-@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d] text-[#0b1a2d]/70");
+@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d] text-[#0b1a2d]/70 text-[#284673]");
 
 @source inline("font-sans");
 @source inline("font-medium font-semibold font-bold");
