@@ -41,6 +41,20 @@
     animation: breathe 1s ease-in-out infinite;
   }
 
+  @keyframes swipeBlue {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  .animate-swipe-blue {
+    animation: swipeBlue 0.5s ease-in-out forwards;
+  }
+
+
   @keyframes popInBounce {
     0% {
       opacity: 0;
@@ -104,13 +118,14 @@
 @source inline("py-4 py-8");
 @source inline("pl-16");
 @source inline("pb-10");
+@source inline("p-[2cqw] p-[5cqw]")
 
 @source inline("border-2 border-5 border-[0.5cqw]");
 @source inline("border-b border-b-4 border-b-60 border-t");
 @source inline("border-l-20 border-l-transparent");
 @source inline("border-r-20 border-r-transparent");
 @source inline("border-black border-white border-gray-300 border-[#0b1a2d]");
-@source inline("rounded-sm rounded-md rounded-lg rounded-xl rounded-2xl md:rounded-2xl rounded-[0.6cqw]");
+@source inline("rounded-sm rounded-md rounded-lg rounded-xl rounded-2xl md:rounded-2xl rounded-[0.6cqw] rounded-[1.6cqw] rounded-[4cqw]");
 @source inline("rounded-br-sm rounded-bl-sm");
 
 @source inline("mt-5");
@@ -124,12 +139,15 @@
 /* Flexbox */
 @source inline("flex flex-1 flex-col items-center justify-center justify-start");
 @source inline("block");
-@source inline("gap-2.5 gap-4");
+@source inline("gap-2.5 gap-4 gap-[1.6cqw] gap-[1-cqw] gap-[2.5cqw] gap-[1.3cqw]");
 @source inline("self-start self-end self-center");
 
 @source inline("overflow-y-auto");
 @source inline("overflow-x-hidden");
 @source inline("rounded-xl");
+
+/* Grid */
+@source inline("place-self-center");
 
 
 
@@ -197,6 +215,8 @@
 @source inline("mt-auto");
 @source inline("justify-end");
 @source inline("grid");
+@source inline("grid-cols-1");
+@source inline("grid-rows-1");
 @source inline("col-start-1");
 @source inline("row-start-1");
 @source inline("invisible");

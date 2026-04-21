@@ -17,10 +17,9 @@ class DialogueList extends HTMLElement {
 
   renderMessageBox() {
     this.innerHTML = `
-      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto overflow-x-hidden scroll-auto flex flex-col px-4 py-4 md:px-6 pb-10">
-        <div class="flex-1 shrink-0 min-h-[20px]"></div>
-        <div class="message-container w-full flex flex-col gap-4 shrink-0 select-none"></div>
-        <div class="choice-container w-full flex flex-col gap-2.5 p-5 empty:hidden shrink-0"></div>
+      <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-auto flex flex-col p-[2cqw]">
+        <div class="message-container mt-auto flex flex-col gap-[1.6cqw] shrink-0 select-none"></div>
+        <div class="choice-container flex flex-col gap-[1.3cqw] p-[2cqw] empty:hidden shrink-0"></div>
       </div>
     `;
   }
@@ -29,16 +28,16 @@ class DialogueList extends HTMLElement {
     this.renderQueue = this.renderQueue.then(() => {
       return new Promise((resolve) => {
         const messageBox = document.createElement('div');
-        const baseClasses = "leading-relaxed text-white p-5 rounded-2xl text-xl md:text-3xl break-words text-left grid origin-bottom isolate transform-gpu animate-pop-in";
+        const baseClasses = "leading-relaxed text-white p-[2cqw] rounded-[1.6cqw] text-[3cqw] text-left grid origin-bottom animate-pop-in";
 
         if(isUser || characterId == 1) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] ml-auto mr-10 bg-[#0c447f]`;
+          messageBox.className = `${baseClasses} max-w-[90%] self-end bg-[#0c447f]`;
         } else if(characterId >= 5 && characterId <= 12) {
           console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[85%] mr-auto ml-2 bg-[#393a39]`;
+          messageBox.className = `${baseClasses} max-w-[90%] self-start bg-[#393a39]`;
         } else {
-          messageBox.className = `${baseClasses} max-w-[90%] bg-[#0e7f90] mx-auto`;
+          messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
         }
 
         const invisibleBox = document.createElement('span');
@@ -81,8 +80,8 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "overflow-hidden relative group w-[90%] mx-auto animate-pop-in bg-white p-3 md:p-5 rounded-2xl text-xl md:text-3xl cursor-pointer transition-colors duration-200 hover:bg-gray-100 text-left flex items-center isolate transform-gpu";
-          choiceButton.innerHTML = `<span class="block w-full relative z-10 transition-colors duration-300">${choiceObj.text}</span>`;
+          choiceButton.className = "grid grid-cols-1 grid-rows-1 scale-95 animate-pop-in bg-white rounded-[1.6cqw] text-[3cqw] cursor-pointer hover:bg-gray-100 text-left";
+          choiceButton.innerHTML = `<span class="z-10 p-[2cqw] transition-colors duration-300 col-start-1 row-start-1">${choiceObj.text}</span>`;
 
           choiceButton.addEventListener('animationend', (e) => {
             if (e.animationName === 'popInBounce') {
@@ -99,7 +98,7 @@ class DialogueList extends HTMLElement {
             });
             
             const fillLayer = document.createElement('div');
-            fillLayer.className = "absolute rounded-2xl inset-0 origin-center scale-x-0 bg-[#0c447f] transition-transform duration-500 ease-out z-0";
+            fillLayer.className = "h-full p-[2cqw] rounded-[1.6cqw] col-start-1 row-start-1 bg-[#0c447f] transition z-0 place-self-center animate-swipe-blue";
             choiceButton.appendChild(fillLayer);
 
             const textSpan = choiceButton.querySelector('span');
