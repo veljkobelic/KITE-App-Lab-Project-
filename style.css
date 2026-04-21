@@ -111,31 +111,31 @@
 
 /* Element Sizes */
 
-@source inline("h-0 h-5 h-15 h-23 h-48 h-64 h-85 h-160 h-1/2 h-full h-screen");
+@source inline("h-0 h-5 h-15 h-23 h-24 h-32 h-48 h-64 h-85 h-160 h-1/2 h-full h-screen max-h-[932px]");
 @source inline("min-h-64 min-h-screen");
 
-@source inline("w-0 w-5 w-15 w-60 w-81 w-160 w-170 w-[1000px] w-full");
+@source inline("w-0 w-5 w-15 w-24 w-60 w-81 w-160 w-170 w-[1000px] w-full max-w-[430px]");
 @source inline("max-w-[80%] max-w-[90%] max-w-md");
 
-@source inline("p-0 p-4 p-5 p-6 p-8 p-15");
-@source inline("px-[30px] px-15 px-60");
-@source inline("py-4 py-8");
-@source inline("pt-30");
-@source inline("pb-5");
+@source inline("p-0 p-4 p-5 p-6 p-8 p-10 p-15");
+@source inline("px-[30px] px-6 px-8 px-15 px-60");
+@source inline("py-4 py-5 py-8 py-10");
+@source inline("pt-10 pt-30");
+@source inline("pb-5 pb-8 pb-10 pb-15");
 @source inline("pl-16");
 
 @source inline("border-none");
-@source inline("border-0 border-2 border-5");
+@source inline("border-0 border-2 border-5 border-dashed");
 @source inline("border-b border-b-4 border-b-60 border-t border-white/10");
 @source inline("border-l-20 border-l-transparent");
 @source inline("border-r-20 border-r-transparent");
-@source inline("border-black border-white border-gray-300 border-[#0b1a2d]");
-@source inline("rounded-sm rounded-md rounded-lg rounded-2xl");
+@source inline("border-black border-white border-gray-50 border-gray-100 border-gray-200 border-gray-300 border-[#0b1a2d]");
+@source inline("rounded rounded-sm rounded-md rounded-lg rounded-xl rounded-2xl");
 @source inline("rounded-br-sm rounded-bl-sm");
 
-@source inline("mt-[5px] mt-5 mt-auto");
-@source inline("mb-8 mb-15 mb-20 mb-30");
-@source inline("ml-auto");
+@source inline("mt-2 mt-4 mt-[5px] mt-5 mt-10 mt-auto");
+@source inline("mb-2 mb-8 mb-15 mb-20 mb-30");
+@source inline("ml-auto mx-auto");
 
 @source inline("scale-95");
 @source inline("scale-100");
@@ -144,7 +144,8 @@
 
 @source inline("block");
 
-@source inline("box-border");
+@source inline("box-border shadow-sm shadow-2xl");
+@source inline("aspect-video");
 
 /* Flexbox */
 @source inline("flex flex-1 flex-col");
@@ -153,24 +154,24 @@
 @source inline("grid");
 @source inline("col-start-1");
 @source inline("row-start-1");
-@source inline("gap-2.5 gap-3 gap-[15px] gap-4 gap-15");
+@source inline("gap-2 gap-2.5 gap-3 gap-[15px] gap-4 gap-6 gap-8 gap-15");
 @source inline("self-start self-end self-center");
 @source inline("shrink-0");
-@source inline("overflow-y-auto");
+@source inline("overflow-hidden overflow-y-auto");
 @source inline("rounded-xl");
 
 
 
 /* Backgrounds */
 @source inline("bg-transparent");
-@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D]");
+@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-gray-50 bg-gray-100 bg-slate-800 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D]");
 @source inline("bg-cover");
 @source inline("bg-[length:100%_100%]");
 @source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80");
 @source inline("bg-cover bg-contain");
 @source inline("bg-center");
 @source inline("bg-no-repeat");
-@source inline("opacity-50 opacity-70 opacity-100");
+@source inline("opacity-50 opacity-60 opacity-70 opacity-100");
 @source inline("active:opacity-70");
 
 @source inline("hover:bg-white hover:bg-gray-100");
@@ -181,18 +182,18 @@
 /* Texts */
 
 @source inline("text-center text-left");
-@source inline("text-base text-lg text-xl text-2xl text-3xl text-4xl text-5xl text-[32px]");
+@source inline("text-sm text-base text-lg text-xl text-2xl text-[28px] text-3xl text-4xl text-5xl text-[32px] text-7xl text-8xl");
 
-@source inline("text-white text-slate-800 text-gray-900 text-[#0b1a2d]");
+@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d]");
 
 @source inline("font-sans");
 @source inline("font-medium font-semibold font-bold");
 
-@source inline("break-words");
+@source inline("break-words uppercase");
 
 @source inline("leading-relaxed leading-normal leading-12");
 
-@source inline("tracking-tight tracking-tighter tracking-[0.2em] tracking-[0.3em]");
+@source inline("tracking-tight tracking-tighter tracking-wide tracking-widest tracking-[0.2em] tracking-[0.3em]");
 
 @source inline("select-none");
 
@@ -215,4 +216,13 @@
 
 @source inline("rounded-2xl rounded-full");
 
-@source inline("overflow-hidden");
+@source inline("overflow-hidden no-scrollbar");
+
+@source inline("bg-gradient-to-b from-white/40 to-transparent");
+@source inline("min-h-0");
+@source inline("z-20");
+@source inline("pb-48 pb-4");
+@source inline("w-40 h-40 max-h-48");
+@source inline("mb-6 last:mb-0");
+@source inline("text-lg");
+@source inline("mt-2");

@@ -1,0 +1,22 @@
+{
+  "impressum": {
+    "title": "Impressum",
+    "paragraphs": [
+      "Platzhalter für das Impressum. Bitte den finalen Wortlaut von der Projekt- oder Rechtsseite einpflegen."
+    ]
+  },
+  "datenschutz": {
+    "title": "Datenschutz",
+    "paragraphs": [
+      "Dieser Text ist ein Platzhalter. Er sollte durch die datenschutzrechtlich geprüfte Fassung aus der Referenz-App ersetzt werden.",
+      "Es werden nur die für den Betrieb nötigen Daten verarbeitet. Details zu Zweck, Rechtsgrundlage, Speicherdauer und Betroffenenrechten folgen im finalen Dokument."
+    ]
+  },
+  "nutzungsbedingungen": {
+    "title": "Nutzungsbedingungen",
+    "paragraphs": [
+      "Platzhalter für die Nutzungsbedingungen. Bitte den finalen Wortlaut von der Projekt- oder Rechtsseite einpflegen.",
+      "Hier werden später unter anderem Nutzungsumfang, Haftung und Änderungsvorbehalte geregelt."
+    ]
+  }
+}
