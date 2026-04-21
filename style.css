@@ -239,4 +239,5 @@
 }
 
 
-@source inline("@container text-sc-4 text-sc-2 text-[10cqw] text-[3cqw] text-[4cqw] text-[4.5cqw] text-[5cqw] mb-[5%] mr-[5%] ml-[10%] h-[5%] h-[30%] h-[20%] h-[10%] px-[5%] mx-10 justify-self-end ml-auto tracking-wide");
+@source inline("@container text-sc-4 text-sc-2 text-[10cqw] text-[3cqw] text-[4cqw] text-[4.5cqw] text-[5cqw] mb-[5%] mr-[5%] ml-[10%] h-[5%] h-[25%] h-[30%] h-[40%] h-[20%] h-[10%] h-[80%] px-[5%] scale-50 mx-10 justify-self-end ml-auto tracking-wide");
+@source inline("overflow-x-hidden overflow-y-scroll object-cover")
