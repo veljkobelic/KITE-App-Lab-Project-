@@ -14,47 +14,47 @@ class LegalInformationScene extends HTMLElement {
           <back-header class="w-full shrink-0"></back-header>
 
           <div class="min-h-0 flex-1 w-full overflow-y-auto no-scrollbar">
-            <div class="mx-auto flex w-full max-w-md flex-col items-center gap-7 px-8 py-9 pb-48">
+            <div class="flex w-full flex-col items-center gap-8 px-24 py-9 pb-48">
 
-              <div class="flex w-full flex-col items-center gap-3">
+              <div class="flex w-full flex-col items-center gap-4">
                 <img
                   src="assets/Images/IconsAndLogos/Icon_Legal_Big.png"
                   alt=""
-                  width="160"
-                  height="160"
-                  class="h-44 w-44 object-contain pointer-events-none select-none"
+                  width="240"
+                  height="240"
+                  class="h-64 w-64 object-contain pointer-events-none select-none"
                 />
-                <h1 class="select-none text-center text-2xl font-bold tracking-tight text-[#0b1a2d]">
+                <h1 class="select-none text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">
                   Rechtliche Informationen
                 </h1>
               </div>
 
-              <div class="flex w-full flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm">
-                <span class="text-lg font-bold text-[#0b1a2d]">Gefördert vom:</span>
-                <div class="flex w-full items-center justify-center overflow-hidden rounded-xl bg-white">
+              <div class="flex w-full flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
+                <span class="text-3xl font-bold text-[#0b1a2d]">Gefördert vom:</span>
+                <div class="flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-xl bg-white py-4">
                   <img
                     src="assets/Images/IconsAndLogos/Logo_Sponsor.png"
                     alt=""
                     width="640"
                     height="360"
-                    class="max-h-48 w-full object-contain pointer-events-none select-none"
+                    class="max-h-64 w-full object-contain pointer-events-none select-none"
                   />
                 </div>
               </div>
 
-              <div class="flex w-full max-w-sm flex-col gap-3.5">
-                <button id="btn-impressum" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-5 text-center text-base font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+              <div class="flex w-full flex-col gap-4">
+                <button id="btn-impressum" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Impressum
                 </button>
-                <button id="btn-datenschutz" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-5 text-center text-base font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+                <button id="btn-datenschutz" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Datenschutz
                 </button>
-                <button id="btn-nutzung" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-5 text-center text-base font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+                <button id="btn-nutzung" type="button" class="w-full cursor-pointer select-none rounded-xl border-0 bg-[#0B1A2D] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Nutzungsbedingungen
                 </button>
               </div>
 
-              <div class="w-full pb-2 text-center text-sm font-medium opacity-60">
+              <div class="w-full pb-2 text-center text-xl font-medium text-[#0b1a2d]/70">
                 Version: 1.5.1
               </div>
 

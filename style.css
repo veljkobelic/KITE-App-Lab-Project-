@@ -111,15 +111,15 @@
 
 /* Element Sizes */
 
-@source inline("h-0 h-5 h-15 h-23 h-24 h-32 h-48 h-64 h-85 h-160 h-1/2 h-full h-screen max-h-[932px]");
-@source inline("min-h-64 min-h-screen");
+@source inline("h-0 h-5 h-15 h-23 h-24 h-32 h-48 h-64 h-85 h-160 h-1/2 h-full h-screen max-h-[932px] max-h-64");
+@source inline("min-h-64 min-h-screen min-h-[200px]");
 
-@source inline("w-0 w-5 w-15 w-24 w-60 w-81 w-160 w-170 w-[1000px] w-full max-w-[430px]");
+@source inline("w-0 w-5 w-15 w-24 w-32 w-48 w-60 w-64 w-81 w-160 w-170 w-[1000px] w-full max-w-[430px]");
 @source inline("max-w-[80%] max-w-[90%] max-w-md");
 
 @source inline("p-0 p-4 p-5 p-6 p-8 p-10 p-15");
-@source inline("px-[30px] px-6 px-8 px-15 px-60");
-@source inline("py-4 py-5 py-8 py-10");
+@source inline("px-[30px] px-5 px-6 px-8 px-15 px-20 px-22 px-24 px-60");
+@source inline("py-4 py-5 py-7 py-8 py-10");
 @source inline("pt-10 pt-30");
 @source inline("pb-5 pb-8 pb-10 pb-15");
 @source inline("pl-16");
@@ -133,8 +133,8 @@
 @source inline("rounded rounded-sm rounded-md rounded-lg rounded-xl rounded-2xl");
 @source inline("rounded-br-sm rounded-bl-sm");
 
-@source inline("mt-2 mt-4 mt-[5px] mt-5 mt-10 mt-auto");
-@source inline("mb-2 mb-8 mb-15 mb-20 mb-30");
+@source inline("mt-2 mt-4 mt-[5px] mt-5 mt-10 mt-12 mt-14 mt-auto");
+@source inline("mb-2 mb-3 mb-4 mb-5 mb-6 mb-7 mb-8 mb-10 mb-12 mb-15 mb-20 mb-30");
 @source inline("ml-auto mx-auto");
 
 @source inline("scale-95");
@@ -182,16 +182,16 @@
 /* Texts */
 
 @source inline("text-center text-left");
-@source inline("text-sm text-base text-lg text-xl text-2xl text-[28px] text-3xl text-4xl text-5xl text-[32px] text-7xl text-8xl");
+@source inline("text-sm text-base text-lg text-xl text-2xl text-[28px] text-3xl text-4xl text-5xl text-6xl text-[32px] text-[40px] text-[48px] text-7xl text-8xl");
 
-@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d]");
+@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d] text-[#0b1a2d]/70");
 
 @source inline("font-sans");
 @source inline("font-medium font-semibold font-bold");
 
 @source inline("break-words uppercase");
 
-@source inline("leading-relaxed leading-normal leading-12");
+@source inline("leading-relaxed leading-normal leading-12 leading-[1.55] leading-[1.65] leading-none");
 
 @source inline("tracking-tight tracking-tighter tracking-wide tracking-widest tracking-[0.2em] tracking-[0.3em]");
 

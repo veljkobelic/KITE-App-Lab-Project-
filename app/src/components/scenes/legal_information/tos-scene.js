@@ -9,7 +9,7 @@ import {
 class TosScene extends HTMLElement {
   async connectedCallback() {
     let mainHtml =
-      '<h1 class="mb-8 text-center text-3xl font-bold tracking-tight text-[#0b1a2d]">Nutzungsbedingungen</h1><p class="text-base text-[#0b1a2d]">Content could not be loaded.</p>';
+      '<h1 class="mb-12 text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">Nutzungsbedingungen</h1><p class="text-3xl leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
     try {
       const res = await fetch("assets/json/legal-content.json");
@@ -18,7 +18,7 @@ class TosScene extends HTMLElement {
       if (block) {
         const title = escapeHtml(block.title || "Nutzungsbedingungen");
         const body = renderLegalSections(block.sections);
-        mainHtml = `<h1 class="mb-8 text-center text-3xl font-bold tracking-tight text-[#0b1a2d]">${title}</h1>${body}`;
+        mainHtml = `<h1 class="mb-12 text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">${title}</h1>${body}`;
       }
     } catch (_) {
       // keep fallback 
