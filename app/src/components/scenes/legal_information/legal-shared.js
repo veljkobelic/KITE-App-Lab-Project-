@@ -68,11 +68,11 @@ export function renderLegalSections(sections) {
 export function renderDataprivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
-    <div class="mb-12 flex w-full flex-row items-center justify-between">
+    <div class="mb-15 mt-15 flex w-full flex-row items-center justify-between">
       
       <div class="h-15 w-15 shrink-0"></div>
       
-      <button type="button" tabindex="-1" class="cursor-default select-none rounded border border-[#0b1a2d] bg-transparent px-10 py-3 text-center text-2xl font-bold uppercase tracking-wider text-[#0b1a2d]">
+      <button type="button" tabindex="-1" class="cursor-default select-none rounded border border-[#0b1a2d] bg-transparent px-10 py-6 text-center text-2xl font-bold uppercase tracking-wider text-[#0b1a2d]">
         ${escapeHtml(toolbar.resetLabel)}
       </button>
 
@@ -94,7 +94,7 @@ export function legalPageShell(mainColumnHtml, overlayHtml = "") {
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/40 to-transparent"></div>
         <div class="relative z-10 flex min-h-0 w-full flex-1 flex-col">
           <back-header class="w-full shrink-0"></back-header>
-          <main data-legal-viewport class="min-h-0 flex-1 overflow-hidden no-scrollbar cursor-grab select-none">
+          <main data-legal-viewport class="min-h-0 flex-1 overflow-hidden no-scrollbar select-none">
             <div data-legal-content class="w-full text-left will-change-transform px-24 py-10 pb-48">
               ${mainColumnHtml}
             </div>
@@ -176,8 +176,6 @@ export function attachElasticScroll(rootEl) {
   const dragEnd = () => {
     if (!isDown) return;
     isDown = false;
-    viewport.classList.remove("cursor-grabbing");
-    viewport.classList.add("cursor-grab");
     window.removeEventListener("mousemove", drag);
     window.removeEventListener("mouseup", dragEnd);
     moveElements();
@@ -203,8 +201,6 @@ export function attachElasticScroll(rootEl) {
     startY = y0;
     dragStartY = y0;
     scrollingVelocity = 0;
-    viewport.classList.remove("cursor-grab");
-    viewport.classList.add("cursor-grabbing");
 
     if (event.type === "mousedown") {
       event.preventDefault();

@@ -50,7 +50,7 @@ class LegalInformationScene extends HTMLElement {
                 </button>
               </div>
 
-              <div class="w-full pb-2 text-center text-4xl font-medium text-[#0b1a2d]/70">
+              <div class="w-full pb-2 text-center text-3xl font-medium text-[#0b1a2d]/70">
                 Version: 1.5.1
               </div>
 

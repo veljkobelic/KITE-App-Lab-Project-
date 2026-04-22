@@ -9,7 +9,7 @@ export function renderDataprivacyInfoPopup(toolbar) {
   const body = escapeHtml(toolbar.infoText || DEFAULT_INFO_TEXT);
   
   return `
-    <div data-info-modal hidden aria-hidden="true" class="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center p-6 sm:p-12" style="background:rgba(255,255,255,0.78);">
+    <div data-info-modal hidden aria-hidden="true" class="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center p-6 sm:p-12 bg-white/80">
       
       <div role="dialog" aria-modal="true" aria-labelledby="datenschutz-info-title" class="flex w-full flex-col rounded-2xl px-10 py-10 sm:px-16 sm:py-12" style="max-width:min(96vw,52rem);background:#0b1a2d;color:#fff;box-shadow:0 25px 50px -12px rgb(0 0 0 / 0.35);">
         
