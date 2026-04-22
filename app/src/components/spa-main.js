@@ -8,7 +8,7 @@ class SpaMain extends HTMLElement {
 
   connectedCallback() {
 
-    this.classList.add("spa-main-style", "bg_blue_ud", "overflow-hidden");
+    this.classList.add("spa-main-style", "bg_blue_ud", "overflow-hidden", "@container");
     // this.innerHTML = `
     //   <svg viewBox="0 0 1000 2000" class="w-full h-full">
     //     <foreignObject x="0" y="0" width="1000" height="2000">

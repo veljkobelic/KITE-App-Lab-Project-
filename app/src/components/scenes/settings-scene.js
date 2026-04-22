@@ -16,91 +16,76 @@ class SettingsScene extends HTMLElement{
             this.innerHTML = `
             <div class="flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
               <back-header></back-header>
-              <div class="flex flex-col items-center justify-center overflow-x-hidden overflow-y-scroll no-scrollbar  h-[80%] w-full px-[5%]">
+              <div class="flex flex-col items-center justify-center overflow-x-hidden overflow-y-scroll no-scrollbar h-[80%] w-full px-[5%]">
                 <!-- Viel Inhalt hier -->
-                <img class="h-1/4 object-cover" src="assets/Images/IconsAndLogos/Icon_Settings.png"/>
+                <img class="h-[30cqw] object-cover" src="assets/Images/IconsAndLogos/Icon_Settings.png"/>
+                <p class="font-semibold w-full text-center text-[5cqw] text-[#14305d] tracking-semibold mb-[5%]">
+                  EINSTELLUNGEN
+                </p>
 
 
-
-                <div class="w-full h-[5%] @container select-none font-semibold text-center mb-[5%]">
-                  <p class="w-full h-full text-[3cqw] text-[#14305d] tracking-semibold">
-                    EINSTELLUNGEN
-                  </p>
+                <div class="w-full h-[10cqw] bg-[#F5944E] rounded-[2cqw] p-[1cqw] font-semibold mb-[3cqw] flex items-center text-[4cqw] text-white text-white tracking-semibold">
+                  Audio-Optionen
                 </div>
 
-
-                <div class="w-full h-[5%] @container bg-[#F5944E] rounded-[2vw] p-[1vw] font-semibold">
-                  <p class="w-full h-full flex items-center text-[4.5cqw] text-white text-white tracking-semibold">
-                    Audio-Optionen
-                  </p>
-                </div>
-
-                <div class="w-full h-[25%] @container bg-white rounded-[2vw] p-[1vw] font-semibold mx-10">
-                  <div class="w-full h-[40%] flex flex-row">
+                <div class="w-full h-[40cqw] bg-white rounded-[2cqw] p-[2cqw] font-semibold mb-[3cqw]">
+                  <div class="w-full h-[12cqw] flex flex-row">
                     <img class="h-full object-cover scale-50" src="assets/Images/IconsAndLogos/Icon_Dialogue.png"/>
                     <p class="h-full flex items-center text-[#14305d] text-[5cqw]">Dialoge Vorlesen</p>
                     <img id="dialogue-switch" class="h-full object-cover ml-auto mr-[5%]" src="assets/Images/IconsAndLogos/Icon_Settings_Inactive.png"/>
                   </div>
-                  <p class="w-full text-[#14305d] text-[4cqw] font-medium tracking-wide">
+                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide">
                     Dieser Button schaltet die Sprachausgabe in den Visual Novels an bzw. aus. Ist die Sprachausgabe aktiviert, werden die Dialoge vertont und der Text, auf welchen du drückst, wird dir vorgelesen.
                   </p>
                 </div>
                 
                 
-                <div class="w-full h-[25%] @container bg-white rounded-[2vw] p-[1vw] font-semibold mx-10">
-                  <div class="w-full h-[40%] flex flex-row">
+                <div class="w-full h-[70cqw] bg-white rounded-[2cqw] p-[2cqw] font-semibold mb-[5cqw]">
+                  <div class="w-full h-[15cqw] flex flex-row">
                     <img class="h-full object-cover scale-50" src="assets/Images/IconsAndLogos/Icon_Soundeffect.png"/>
-                    <p class="h-full flex items-center text-[#14305d] text-[5cqw]">Dialoge Vorlesen</p>
+                    <p class="h-full flex items-center text-[#14305d] text-[5cqw]">Sounds aktivieren</p>
                     <img id="sound-switch" class="h-full object-cover ml-auto mr-[5%]" src="assets/Images/IconsAndLogos/Icon_Settings_Inactive.png"/>
                   </div>
-                  <p class="w-full text-[#14305d] text-[4cqw] font-medium tracking-wide">
+                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide">
                     Hier kannst du Soundeffekte der gesammten App aktivieren und ihre Laudstärke steuern, unabhängig von der Vorleselautstärke
                   </p>
-                  <p class="w-full text-[#14305d] text-[4cqw] font-medium tracking-wide">
+                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide">
                     Hinweis: Ist die Systemlautstärke auf 0 gestellt, oder der Stumm-Modus von iOS-Geräten aktiv, sind die Soundeffekte nicht hörbar.
                   </p>
 
 
-                  <div class="w-full h-[30%] flex items-center">
-                  <!-- Linkes Bild (klein) -->
-                  <img 
-                    src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                    alt="Leise" 
-                    class="h-full object-contain"
-                  />
+                  <div class="w-full h-[15cqw] flex items-center">
+                    <!-- Linkes Bild (klein) -->
+                    <img 
+                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
+                      alt="Leise" 
+                      class="h-[5cqw] object-contain"
+                    />
 
-                  <!-- Slider Container -->
-                  <div class="w-full flex items-center">
+                  <!-- Das Elternelement definiert den Container-Typ -->
+                  <div class="[container-type:inline-size] w-full h-[5cqw] mx-[20cqw]">
+                    
                     <input 
                       type="range" 
                       min="0" 
                       max="100" 
                       value="80"
-                      class="w-full h-1 bg-[#0f172a] appearance-none cursor-pointer rounded-full
-                            /* Chrome & Safari */
-                            [&::-webkit-slider-thumb]:appearance-none 
-                            [&::-webkit-slider-thumb]:h-5 
-                            [&::-webkit-slider-thumb]:w-5 
-                            [&::-webkit-slider-thumb]:rounded-full 
-                            [&::-webkit-slider-thumb]:bg-[#0f172a]
-                            /* Firefox */
-                            [&::-moz-range-thumb]:h-5 
-                            [&::-moz-range-thumb]:w-5 
-                            [&::-moz-range-thumb]:rounded-full 
-                            [&::-moz-range-thumb]:bg-[#0f172a] 
-                            [&::-moz-range-thumb]:border-none"
+                      class="w-full h-full appearance-none slider"
                     >
                   </div>
 
-                  <!-- Rechtes Bild (groß) -->
-                  <img 
-                    src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                    alt="Laut" 
-                    class="h-full object-contain"
-                  />
+                    <!-- Rechtes Bild (groß) -->
+                    <img 
+                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
+                      alt="Laut" 
+                      class="h-[10cqw] object-contain"
+                    />
+                  </div>
+
                 </div>
 
-
+                <div class="w-full h-[10cqw] bg-[#F5944E] rounded-[2cqw] p-[1cqw] font-semibold mb-[3cqw] flex items-center text-[4cqw] text-white text-white tracking-semibold">
+                  Textdarstellung
                 </div>
 
               </div> 
