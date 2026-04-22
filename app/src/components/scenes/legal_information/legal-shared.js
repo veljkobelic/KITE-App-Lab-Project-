@@ -97,237 +97,161 @@ export function legalPageShell(mainColumnHtml) {
     `;
 }
 
-// Drag-to-scroll with elastic overscroll and spring-back release.
-// Inspired by the velocity-based physics used in novel-selector.js.
-const SPRING_STIFFNESS = 0.22;
-const SPRING_SNAP_EPSILON = 0.5;
-const INERTIA_DRAG_BASE = 1.5;
-const INERTIA_DRAG_FACTOR = 30;
-const RUBBER_BAND = 250;
-const DRAG_THRESHOLD = 6;
-const DRAG_SPEED = 1.6;
-const WHEEL_SPEED = 1.0;
-const MAX_VELOCITY = 120;
+// Same physics as novel-selector.js (moveElements + velocity drag), vertical: scrollPos
+// and translateY, bounds [0, maxScroll]. Extra: window mouse drag, wheel capture,
+// resize clamp, click-vs-drag for links — novel-selector uses the whole scene + X axis.
+const velocityDragFactor = 5;
+const scrollDragFactor = 1.35;
+const dragClickThresholdPx = 6;
 
 export function attachElasticScroll(rootEl) {
   const viewport = rootEl.querySelector("[data-legal-viewport]");
   const content = rootEl.querySelector("[data-legal-content]");
   if (!viewport || !content) return;
 
-  const state = {
-    pos: 0,
-    velocity: 0,
-    isDown: false,
-    dragMoved: false,
-    startY: 0,
-    lastY: 0,
-    lastT: 0,
-    maxPos: 0,
-    rafId: 0,
-  };
+  let scrollPos = 0;
+  let scrollingVelocity = 0;
+  let isDown = false;
+  let startY = 0;
+  let dragStartY = 0;
+  let dragMoved = false;
+  let rafId = 0;
 
-  const refreshMaxPos = () => {
-    state.maxPos = Math.max(0, content.scrollHeight - viewport.clientHeight);
-  };
+  const moveElements = () => {
+    rafId = 0;
+    content.style.transform = `translate3d(0, ${-scrollPos}px, 0)`;
 
-  const apply = () => {
-    content.style.transform = `translate3d(0, ${-state.pos}px, 0)`;
-  };
+    const maxScroll = Math.max(0, content.scrollHeight - viewport.clientHeight);
 
-  const overshoot = () => {
-    if (state.pos < 0) return -state.pos;
-    if (state.pos > state.maxPos) return state.pos - state.maxPos;
-    return 0;
-  };
+    if (scrollPos < 0) {
+      scrollingVelocity = 30 + Math.abs(scrollPos) / 30;
+    } else if (scrollPos > maxScroll) {
+      scrollingVelocity = -(30 + Math.abs(scrollPos - maxScroll) / 30);
+    }
 
-  const outSign = () => {
-    if (state.pos < 0) return -1;
-    if (state.pos > state.maxPos) return 1;
-    return 0;
-  };
+    if (scrollingVelocity !== 0 && !isDown) {
+      const wasBelow = scrollPos < 0;
+      const wasAbove = scrollPos > maxScroll;
+      scrollPos += scrollingVelocity;
 
-  const step = () => {
-    state.rafId = 0;
-    const maxPos = state.maxPos;
-    let alive = true;
-
-    if (state.pos < 0 || state.pos > maxPos) {
-      // Exponential spring toward nearest bound, no overshoot.
-      const target = state.pos < 0 ? 0 : maxPos;
-      const delta = target - state.pos;
-      if (Math.abs(delta) < SPRING_SNAP_EPSILON) {
-        state.pos = target;
-        state.velocity = 0;
-        alive = false;
+      // Clamp spring-back so it can't overshoot the bound (prevents flicker).
+      if (wasBelow && scrollPos > 0) {
+        scrollPos = 0;
+        scrollingVelocity = 0;
+      } else if (wasAbove && scrollPos < maxScroll) {
+        scrollPos = maxScroll;
+        scrollingVelocity = 0;
       } else {
-        state.pos += delta * SPRING_STIFFNESS;
-        state.velocity = 0;
-      }
-    } else if (state.velocity !== 0) {
-      const next = state.pos + state.velocity;
-      if (next < 0) {
-        state.pos = 0;
-        state.velocity = 0;
-        alive = false;
-      } else if (next > maxPos) {
-        state.pos = maxPos;
-        state.velocity = 0;
-        alive = false;
-      } else {
-        state.pos = next;
-        const drag = INERTIA_DRAG_BASE + Math.abs(state.velocity) / INERTIA_DRAG_FACTOR;
-        if (state.velocity > 0) {
-          state.velocity = state.velocity > drag ? state.velocity - drag : 0;
+        const velocityDrag = velocityDragFactor + Math.abs(scrollingVelocity / 30);
+        if (scrollingVelocity > 0) {
+          scrollingVelocity =
+            scrollingVelocity >= velocityDrag ? scrollingVelocity - velocityDrag : 0;
         } else {
-          state.velocity = state.velocity < -drag ? state.velocity + drag : 0;
+          scrollingVelocity =
+            scrollingVelocity <= -velocityDrag ? scrollingVelocity + velocityDrag : 0;
         }
-        if (state.velocity === 0) alive = false;
       }
-    } else {
-      alive = false;
-    }
 
-    apply();
-
-    if (alive && !state.isDown) {
-      state.rafId = requestAnimationFrame(step);
-    }
-  };
-
-  const kick = () => {
-    if (!state.rafId && !state.isDown) {
-      state.rafId = requestAnimationFrame(step);
-    }
-  };
-
-  const stopRaf = () => {
-    if (state.rafId) {
-      cancelAnimationFrame(state.rafId);
-      state.rafId = 0;
+      if (scrollingVelocity !== 0 || scrollPos < 0 || scrollPos > maxScroll) {
+        rafId = requestAnimationFrame(moveElements);
+      }
     }
   };
 
   const getY = (event) => {
     if (event.pageY != null) return event.pageY;
-    if (event.changedTouches && event.changedTouches[0]) return event.changedTouches[0].pageY;
     if (event.touches && event.touches[0]) return event.touches[0].pageY;
+    if (event.changedTouches && event.changedTouches[0]) return event.changedTouches[0].pageY;
     return 0;
   };
 
-  const clampVelocity = (v) => {
-    if (v > MAX_VELOCITY) return MAX_VELOCITY;
-    if (v < -MAX_VELOCITY) return -MAX_VELOCITY;
-    return v;
-  };
-
-  const dragMove = (event) => {
-    if (!state.isDown) return;
-    const y = getY(event);
-    const dy = y - state.lastY;
-    state.lastY = y;
-
-    if (!state.dragMoved && Math.abs(y - state.startY) > DRAG_THRESHOLD) {
-      state.dragMoved = true;
-    }
-
-    let delta = -dy * DRAG_SPEED;
-
-    // Rubber-band: dampen additional motion when already out of bounds
-    // and still pulling further past the edge.
-    const over = overshoot();
-    const outDir = outSign();
-    if (over > 0 && outDir !== 0 && Math.sign(delta) === outDir) {
-      delta *= 1 / (1 + over / RUBBER_BAND);
-    }
-
-    state.pos += delta;
-    state.velocity = clampVelocity(delta);
-    apply();
-  };
-
   const dragEnd = () => {
-    if (!state.isDown) return;
-    state.isDown = false;
+    if (!isDown) return;
+    isDown = false;
     viewport.classList.remove("cursor-grabbing");
     viewport.classList.add("cursor-grab");
-    window.removeEventListener("mousemove", dragMove);
+    window.removeEventListener("mousemove", drag);
     window.removeEventListener("mouseup", dragEnd);
-    kick();
+    moveElements();
+  };
+
+  const drag = (event) => {
+    if (!isDown) return;
+    const y = getY(event);
+    const walk = y - startY;
+    startY = y;
+    if (!dragMoved && Math.abs(y - dragStartY) > dragClickThresholdPx) dragMoved = true;
+    scrollPos -= walk * scrollDragFactor;
+    scrollingVelocity = -(walk * scrollDragFactor);
+    moveElements();
   };
 
   const dragStart = (event) => {
-    stopRaf();
-    refreshMaxPos();
-    state.isDown = true;
-    state.dragMoved = false;
-    state.velocity = 0;
-    state.startY = getY(event);
-    state.lastY = state.startY;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    isDown = true;
+    dragMoved = false;
+    const y0 = getY(event);
+    startY = y0;
+    dragStartY = y0;
+    scrollingVelocity = 0;
     viewport.classList.remove("cursor-grab");
     viewport.classList.add("cursor-grabbing");
 
     if (event.type === "mousedown") {
-      // Prevent text-selection / native image drag; track outside viewport too.
       event.preventDefault();
-      window.addEventListener("mousemove", dragMove);
+      window.addEventListener("mousemove", drag);
       window.addEventListener("mouseup", dragEnd);
     }
   };
 
   viewport.addEventListener("mousedown", dragStart);
   viewport.addEventListener("touchstart", dragStart, { passive: true });
-  viewport.addEventListener("touchmove", dragMove, { passive: true });
+  viewport.addEventListener("touchmove", drag, { passive: true });
   viewport.addEventListener("touchend", dragEnd);
   viewport.addEventListener("touchcancel", dragEnd);
 
   viewport.addEventListener(
     "wheel",
-    (event) => {
-      event.preventDefault();
-      stopRaf();
-      refreshMaxPos();
-      let delta = event.deltaY * WHEEL_SPEED;
+    (e) => {
+      e.preventDefault();
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      const maxScroll = Math.max(0, content.scrollHeight - viewport.clientHeight);
+      let d = e.deltaY + e.deltaX;
 
-      const over = overshoot();
-      const outDir = outSign();
-      if (over > 0 && outDir !== 0 && Math.sign(delta) === outDir) {
-        delta *= 1 / (1 + over / RUBBER_BAND);
+      // Rubber-band: if already past a bound, dampen further wheel in that direction.
+      if (scrollPos < 0 && d < 0) {
+        d /= 1 + Math.abs(scrollPos) / 200;
+      } else if (scrollPos > maxScroll && d > 0) {
+        d /= 1 + Math.abs(scrollPos - maxScroll) / 200;
       }
 
-      state.pos += delta;
-      state.velocity = 0;
-      apply();
-      kick();
+      scrollPos += d;
+      scrollingVelocity = 0;
+      moveElements();
     },
     { passive: false }
   );
 
-  // Suppress click (e.g. on links) if the press turned into a drag.
   viewport.addEventListener(
     "click",
-    (event) => {
-      if (state.dragMoved) {
-        event.preventDefault();
-        event.stopPropagation();
-        state.dragMoved = false;
+    (e) => {
+      if (dragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragMoved = false;
       }
     },
     true
   );
-
-  viewport.addEventListener("dragstart", (event) => event.preventDefault());
+  viewport.addEventListener("dragstart", (e) => e.preventDefault());
 
   const onResize = () => {
-    refreshMaxPos();
-    if (state.pos > state.maxPos) state.pos = state.maxPos;
-    if (state.pos < 0) state.pos = 0;
-    apply();
+    const maxScroll = Math.max(0, content.scrollHeight - viewport.clientHeight);
+    scrollPos = Math.min(Math.max(0, scrollPos), maxScroll);
+    moveElements();
   };
   window.addEventListener("resize", onResize);
-
-  // Initial layout measurement (content may still be laying out).
-  requestAnimationFrame(() => {
-    refreshMaxPos();
-    apply();
-  });
+  requestAnimationFrame(moveElements);
 }
