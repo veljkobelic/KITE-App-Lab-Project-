@@ -1,6 +1,7 @@
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
+  attachElasticScroll,
   escapeHtml,
   legalPageShell,
   renderLegalSections,
@@ -18,13 +19,14 @@ class ImprintScene extends HTMLElement {
       if (block) {
         const title = escapeHtml(block.title || "Impressum");
         const body = renderLegalSections(block.sections);
-        mainHtml = `<h1 class="mb-12 text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">${title}</h1>${body}`;
+        mainHtml = `<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#213a60]">${title}</h1>${body}`;
       }
     } catch (_) {
       // keep fallback
     }
 
     this.innerHTML = legalPageShell(mainHtml);
+    attachElasticScroll(this);
   }
 }
 

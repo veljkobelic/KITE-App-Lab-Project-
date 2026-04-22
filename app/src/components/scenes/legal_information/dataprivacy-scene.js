@@ -1,6 +1,7 @@
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
+  attachElasticScroll,
   escapeHtml,
   legalPageShell,
   renderDatenschutzToolbar,
@@ -20,13 +21,14 @@ class DataprivacyScene extends HTMLElement {
         const title = escapeHtml(block.title || "Datenschutz");
         const toolbar = renderDatenschutzToolbar(block.toolbar);
         const body = renderLegalSections(block.sections);
-        mainHtml = `<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#0b1a2d]">${title}</h1>${toolbar}${body}`;
+        mainHtml = `<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbar}${body}`;
       }
     } catch (_) {
       // keep fallback 
     }
 
     this.innerHTML = legalPageShell(mainHtml);
+    attachElasticScroll(this);
   }
 }
 
