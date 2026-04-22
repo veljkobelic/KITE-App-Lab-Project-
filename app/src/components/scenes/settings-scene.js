@@ -101,13 +101,13 @@ class SettingsScene extends HTMLElement{
               </div>
               <main-footer></main-footer>
             </div>
-            <div id=popup-container class="col-start-1 row-start-1 w-full h-full">
+            <div id=popup-container class="col-start-1 row-start-1 w-full h-full z-10">
             </div>
           </div>
       `;
     
     this.popup = document.createElement("div");
-    this.popup.classList = "col-start-1 row-start-1 w-full h-full z-10 bg-white/50 flex items-center justify-center"
+    this.popup.classList = "col-start-1 row-start-1 w-full h-full bg-white/50 flex items-center justify-center"
     this.popup.innerHTML = `
       <div class="w-[85cqw] h-[43cqw] rounded-[2cqw] bg-[#132034] flex flex-col items-center">
         <div class="w-[80cqw] text-white text-[5cqw] text-center p-[2cqw] border-b-[0.5cqw]">INFORMATION</div>
@@ -134,9 +134,20 @@ class SettingsScene extends HTMLElement{
       }
     });
     this.popup.querySelector("#popup-button").addEventListener("click", (event) => {
-      this.querySelector("#popup-container").replaceChildren();
+      this.hidePopup();
     })
+  }
 
+  showPopup() {
+    let popupContainer = this.querySelector("#popup-container");
+    popupContainer.replaceChildren(this.popup);
+    popupContainer.classList.remove("pointer-events-none");
+  }
+
+  hidePopup() {
+    let popupContainer = this.querySelector("#popup-container");
+    popupContainer.replaceChildren();
+    popupContainer.classList.add("pointer-events-none");
   }
 
   storeSettings() {
