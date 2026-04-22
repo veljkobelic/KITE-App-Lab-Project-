@@ -280,6 +280,9 @@
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
   }
+  .mt-20 {
+    margin-top: calc(var(--spacing) * 20);
+  }
   .mt-\[5px\] {
     margin-top: 5px;
   }
@@ -549,6 +552,9 @@
   .gap-8 {
     gap: calc(var(--spacing) * 8);
   }
+  .gap-10 {
+    gap: calc(var(--spacing) * 10);
+  }
   .gap-15 {
     gap: calc(var(--spacing) * 15);
   }
@@ -682,6 +688,9 @@
   }
   .bg-\[\#0e7f90\] {
     background-color: #0e7f90;
+  }
+  .bg-\[\#142b52\] {
+    background-color: #142b52;
   }
   .bg-\[\#393a39\] {
     background-color: #393a39;
@@ -981,6 +990,9 @@
   }
   .text-\[\#0b1a2d\]\/70 {
     color: color-mix(in oklab, #0b1a2d 70%, transparent);
+  }
+  .text-\[\#142b52\] {
+    color: #142b52;
   }
   .text-\[\#213a60\] {
     color: #213a60;

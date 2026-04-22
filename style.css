@@ -164,7 +164,7 @@
 
 /* Backgrounds */
 @source inline("bg-transparent");
-@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-gray-50 bg-gray-100 bg-slate-800 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D]");
+@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-gray-50 bg-gray-100 bg-slate-800 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D] bg-[#142b52]");
 @source inline("bg-cover");
 @source inline("bg-[length:100%_100%]");
 @source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80");
@@ -184,7 +184,7 @@
 @source inline("text-center text-left");
 @source inline("text-sm text-base text-lg text-xl text-2xl text-[28px] text-3xl text-4xl text-5xl text-6xl text-[32px] text-[40px] text-[48px] text-7xl text-8xl");
 
-@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d] text-[#0b1a2d]/70 text-[#284673] text-[#213a60]");
+@source inline("text-white text-black text-slate-800 text-gray-400 text-gray-500 text-gray-900 text-orange-500 text-[#0b1a2d] text-[#0b1a2d]/70 text-[#284673] text-[#213a60] text-[#142b52]");
 
 @source inline("font-sans");
 @source inline("font-medium font-semibold font-bold");
@@ -228,8 +228,8 @@
 @source inline("mt-2");
 
 @source inline("flex-row");
-@source inline("mt-10");
-@source inline("gap-7 gap-3.5");
+@source inline("mt-10 mt-20");
+@source inline("gap-7 gap-3.5 gap-10");
 @source inline("py-9 p-7");
 @source inline("h-44 w-44");
 @source inline("max-w-sm");
