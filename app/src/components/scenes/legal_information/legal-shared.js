@@ -63,16 +63,23 @@ export function renderLegalSections(sections) {
 }
 
 
-// Visual-only row matching reference Datenschutz (no click handlers).
+// Datenschutz toolbar row (info pop-up lives in dataprivacy-info-popup.js, outside scroll).
 
-export function renderDatenschutzToolbar(toolbar) {
+export function renderDataprivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
-    <div class="mb-8 flex w-full flex-row items-center justify-center gap-4">
-      <button type="button" tabindex="-1" class="max-w-xs flex-1 cursor-default select-none rounded-lg border-2 border-[#0b1a2d] bg-white px-6 py-5 text-center text-3xl font-bold uppercase tracking-wide text-[#0b1a2d]">
+    <div class="mb-12 flex w-full flex-row items-center justify-between">
+      
+      <div class="h-15 w-15 shrink-0"></div>
+      
+      <button type="button" tabindex="-1" class="cursor-default select-none rounded border border-[#0b1a2d] bg-transparent px-10 py-3 text-center text-2xl font-bold uppercase tracking-wider text-[#0b1a2d]">
         ${escapeHtml(toolbar.resetLabel)}
       </button>
-      <span class="flex shrink-0 items-center justify-center rounded-full border-2 border-[#0b1a2d] px-6 py-5 text-5xl font-bold text-[#0b1a2d]" aria-hidden="true">i</span>
+
+      <button type="button" data-info-open aria-label="Info" class="flex shrink-0 cursor-pointer items-center justify-center transition-opacity active:opacity-70">
+        <img src="assets/Images/Buttons/Info_Circle.png" alt="" class="h-15 w-15 object-contain pointer-events-none select-none" />
+      </button>
+      
     </div>
   `;
 }
@@ -80,7 +87,7 @@ export function renderDatenschutzToolbar(toolbar) {
 
 // Full-page: background, back header, scroll area, footer.
 
-export function legalPageShell(mainColumnHtml) {
+export function legalPageShell(mainColumnHtml, overlayHtml = "") {
   return `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
         <div class="pointer-events-none absolute inset-0 bg-bright bg-cover"></div>
@@ -93,6 +100,7 @@ export function legalPageShell(mainColumnHtml) {
             </div>
           </main>
         </div>
+        ${overlayHtml}
       </div>
     `;
 }

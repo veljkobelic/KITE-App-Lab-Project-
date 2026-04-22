@@ -46,7 +46,8 @@
   "datenschutz": {
     "title": "Datenschutz",
     "toolbar": {
-      "resetLabel": "APP ZURÜCKSETZEN"
+      "resetLabel": "APP ZURÜCKSETZEN",
+      "infoText": "Mit diesem Button kannst du deine App zurücksetzen. Sämtliche Daten, welche durch dein Spielen entstanden sind, werden gelöscht."
     },
     "sections": [
       {
