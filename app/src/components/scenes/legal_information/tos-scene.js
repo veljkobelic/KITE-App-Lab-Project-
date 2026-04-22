@@ -1,3 +1,4 @@
+// Terms of use page: load nutzungsbedingungen from legal-content.json, elastic scroll.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
@@ -12,6 +13,7 @@ class TosScene extends HTMLElement {
     let mainHtml =
       '<h1 class="mb-12 text-center text-4xl font-bold tracking-tight text-[#0b1a2d]">Nutzungsbedingungen</h1><p class="text-3xl leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
+    // data.nutzungsbedingungen: title + sections[]
     try {
       const res = await fetch("assets/json/legal-content.json");
       const data = await res.json();
@@ -22,10 +24,10 @@ class TosScene extends HTMLElement {
         mainHtml = `<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#213a60]">${title}</h1>${body}`;
       }
     } catch (_) {
-      // keep fallback 
+      // keep fallback
     }
 
-    this.innerHTML = legalPageShell(mainHtml);
+    this.innerHTML = legalPageShell(mainHtml); // no overlay
     attachElasticScroll(this);
   }
 }

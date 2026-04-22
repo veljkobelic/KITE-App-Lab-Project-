@@ -1,10 +1,11 @@
 import "../../headers/back-header.js";
 import "../../footer.js";
 
-// Hub: hero, sponsor line, links to imprint / privacy / terms, version line.
+// Legal hub: entry point with links to Impressum, Datenschutz, Nutzungsbedingungen (native scroll).
 
 class LegalInformationScene extends HTMLElement {
   connectedCallback() {
+    // Static layout + footer; buttons dispatch sm-switch-scene for the router
     this.innerHTML = `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
         <div class="pointer-events-none absolute inset-0 bg-bright bg-cover"></div>
@@ -66,6 +67,7 @@ class LegalInformationScene extends HTMLElement {
   }
 
   setupEvents() {
+    // Bubble composed sm-switch-scene so the app shell can change the active scene
     const btnImpressum = this.querySelector("#btn-impressum");
     const btnDatenschutz = this.querySelector("#btn-datenschutz");
     const btnNutzung = this.querySelector("#btn-nutzung");

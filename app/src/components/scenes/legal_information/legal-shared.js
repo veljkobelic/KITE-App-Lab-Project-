@@ -1,10 +1,9 @@
-/**
- * Shared helpers for legal sub-pages (imprint, privacy, terms).
- * Keeps one shell layout and safe HTML escaping for JSON-driven copy.
- */
+// Shared helpers for legal sub-pages: safe HTML from JSON, layout shell, Datenschutz toolbar, elastic scroll.
 
+// Link styling inside rendered legal paragraphs
 const MAIN_LINK_CLASS = "text-blue-700 underline break-words";
 
+// Escape text for safe insertion into HTML
 export function escapeHtml(text) {
   return String(text)
     .replace(/&/g, "&amp;")
@@ -13,19 +12,19 @@ export function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
+// Only allow http(s) links in mixed text+link paragraphs
 function isSafeHref(href) {
   const h = String(href || "").trim();
   return h.startsWith("https://") || h.startsWith("http://");
 }
 
-/**
- * One body paragraph: plain string or mixed text/link segments.
- */
+// One paragraph: plain string or array of text / link segments
 function renderParagraphBlock(p) {
   if (typeof p === "string") {
     return `<p class="mb-6 text-4xl leading-tight text-[#0b1a2d]">${escapeHtml(p)}</p>`;
   }
   if (!Array.isArray(p)) return "";
+  
   const inner = p
     .map((seg) => {
       if (typeof seg === "string") return escapeHtml(seg);
@@ -36,12 +35,11 @@ function renderParagraphBlock(p) {
       return "";
     })
     .join("");
+    
   return `<p class="mb-6 text-4xl leading-tight text-[#0b1a2d]">${inner}</p>`;
 }
 
-
-// Renders titled sections: optional `lines` (joined with BR) and/or `paragraphs`.
-
+// Build HTML for all sections (heading, optional lines, optional paragraphs)
 export function renderLegalSections(sections) {
   if (!sections || !sections.length) return "";
   return sections
@@ -50,6 +48,7 @@ export function renderLegalSections(sections) {
       const heading = section.heading
         ? `<h2 class="mb-8 text-4xl font-bold text-[#0b1a2d]${top}">${escapeHtml(section.heading)}</h2>`
         : "";
+      
       let body = "";
       if (section.lines && section.lines.length) {
         body += `<p class="mb-8 text-4xl leading-tight text-[#0b1a2d]">${section.lines.map(escapeHtml).join("<br />")}</p>`;
@@ -62,14 +61,11 @@ export function renderLegalSections(sections) {
     .join("");
 }
 
-
-// Datenschutz toolbar row (info pop-up lives in dataprivacy-info-popup.js, outside scroll).
-
+// Datenschutz-only row: reset label (visual) + info button (opens popup)
 export function renderDataprivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
     <div class="mb-15 mt-15 flex w-full flex-row items-center justify-between">
-      
       <div class="h-15 w-15 shrink-0"></div>
       
       <button type="button" tabindex="-1" class="cursor-default select-none rounded border border-[#0b1a2d] bg-transparent px-10 py-6 text-center text-2xl font-bold uppercase tracking-wider text-[#0b1a2d]">
@@ -79,14 +75,11 @@ export function renderDataprivacyToolbar(toolbar) {
       <button type="button" data-info-open aria-label="Info" class="flex shrink-0 cursor-pointer items-center justify-center transition-opacity active:opacity-70">
         <img src="assets/Images/Buttons/Info_Circle.png" alt="" class="h-15 w-15 object-contain pointer-events-none select-none" />
       </button>
-      
     </div>
   `;
 }
 
-
-// Full-page: background, back header, scroll area, footer.
-
+// Outer layout: backgrounds, back header, scroll column; optional overlay HTML after main (e.g. modal)
 export function legalPageShell(mainColumnHtml, overlayHtml = "") {
   return `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
@@ -105,13 +98,12 @@ export function legalPageShell(mainColumnHtml, overlayHtml = "") {
     `;
 }
 
-// Same physics as novel-selector.js (moveElements + velocity drag), vertical: scrollPos
-// and translateY, bounds [0, maxScroll]. Extra: window mouse drag, wheel capture,
-// resize clamp, click-vs-drag for links — novel-selector uses the whole scene + X axis.
+// Drag + wheel vertical scroll with overscroll bounce (same idea as novel-selector)
 const velocityDragFactor = 5;
 const scrollDragFactor = 1.35;
 const dragClickThresholdPx = 6;
 
+// Attach after innerHTML: binds [data-legal-viewport] / [data-legal-content] inside rootEl
 export function attachElasticScroll(rootEl) {
   const viewport = rootEl.querySelector("[data-legal-viewport]");
   const content = rootEl.querySelector("[data-legal-content]");
@@ -142,7 +134,6 @@ export function attachElasticScroll(rootEl) {
       const wasAbove = scrollPos > maxScroll;
       scrollPos += scrollingVelocity;
 
-      // Clamp spring-back so it can't overshoot the bound (prevents flicker).
       if (wasBelow && scrollPos > 0) {
         scrollPos = 0;
         scrollingVelocity = 0;
@@ -186,7 +177,9 @@ export function attachElasticScroll(rootEl) {
     const y = getY(event);
     const walk = y - startY;
     startY = y;
+    
     if (!dragMoved && Math.abs(y - dragStartY) > dragClickThresholdPx) dragMoved = true;
+    
     scrollPos -= walk * scrollDragFactor;
     scrollingVelocity = -(walk * scrollDragFactor);
     moveElements();
@@ -224,7 +217,6 @@ export function attachElasticScroll(rootEl) {
       const maxScroll = Math.max(0, content.scrollHeight - viewport.clientHeight);
       let d = e.deltaY + e.deltaX;
 
-      // Rubber-band: if already past a bound, dampen further wheel in that direction.
       if (scrollPos < 0 && d < 0) {
         d /= 1 + Math.abs(scrollPos) / 200;
       } else if (scrollPos > maxScroll && d > 0) {
@@ -249,6 +241,7 @@ export function attachElasticScroll(rootEl) {
     },
     true
   );
+
   viewport.addEventListener("dragstart", (e) => e.preventDefault());
 
   const onResize = () => {
@@ -256,6 +249,7 @@ export function attachElasticScroll(rootEl) {
     scrollPos = Math.min(Math.max(0, scrollPos), maxScroll);
     moveElements();
   };
+  
   window.addEventListener("resize", onResize);
   requestAnimationFrame(moveElements);
 }

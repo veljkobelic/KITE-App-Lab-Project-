@@ -1,3 +1,4 @@
+// Impressum page: load imprint block from legal-content.json, elastic scroll.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
@@ -12,6 +13,7 @@ class ImprintScene extends HTMLElement {
     let mainHtml =
       '<h1 class="mb-12 text-center text-7xl font-bold tracking-tight text-[#0b1a2d]">Impressum</h1><p class="text-3xl leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
+    // data.impressum: title + sections[]
     try {
       const res = await fetch("assets/json/legal-content.json");
       const data = await res.json();
@@ -25,7 +27,7 @@ class ImprintScene extends HTMLElement {
       // keep fallback
     }
 
-    this.innerHTML = legalPageShell(mainHtml);
+    this.innerHTML = legalPageShell(mainHtml); // no overlay on imprint
     attachElasticScroll(this);
   }
 }

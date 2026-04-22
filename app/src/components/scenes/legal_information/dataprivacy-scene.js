@@ -1,3 +1,4 @@
+// Datenschutz (privacy) page: JSON content, elastic scroll, info popup overlay.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
@@ -14,10 +15,12 @@ import {
 
 class DataprivacyScene extends HTMLElement {
   async connectedCallback() {
+    // Fallback HTML if fetch fails or block missing
     let mainHtml =
       '<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-3xl leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
     let overlayHtml = "";
+    // data.datenschutz: title, toolbar (reset + info), sections[]
     try {
       const res = await fetch("assets/json/legal-content.json");
       const data = await res.json();
@@ -30,9 +33,10 @@ class DataprivacyScene extends HTMLElement {
         if (block.toolbar) overlayHtml = renderDataprivacyInfoPopup(block.toolbar);
       }
     } catch (_) {
-      // keep fallback 
+      // keep fallback
     }
 
+    // overlayHtml is appended outside the scroll transform (see legalPageShell)
     this.innerHTML = legalPageShell(mainHtml, overlayHtml);
     attachElasticScroll(this);
     attachDataprivacyInfoPopup(this);
