@@ -10,18 +10,18 @@ export function renderDataprivacyInfoPopup(toolbar) {
   const body = escapeHtml(toolbar.infoText || DEFAULT_INFO_TEXT);
 
   return `
-    <div data-info-modal hidden aria-hidden="true" class="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center p-6 sm:p-12" style="background:rgba(255,255,255,0.78);">
+    <div data-info-modal hidden aria-hidden="true" class="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center p-6 bg-white/80">
 
-      <div role="dialog" aria-modal="true" aria-labelledby="datenschutz-info-title" class="flex w-full flex-col rounded-2xl px-10 py-10 sm:px-16 sm:py-12" style="max-width:min(96vw,52rem);background:#0b1a2d;color:#fff;box-shadow:0 25px 50px -12px rgb(0 0 0 / 0.35);">
+      <div role="dialog" aria-modal="true" aria-labelledby="datenschutz-info-title" class="flex w-full max-w-[min(96vw,52rem)] flex-col rounded-2xl bg-[#0B1A2D] px-10 py-10 text-white shadow-2xl">
 
-        <h2 id="datenschutz-info-title" class="mb-4 select-none text-center text-4xl font-bold tracking-widest text-white sm:text-5xl">INFORMATION</h2>
+        <h2 id="datenschutz-info-title" class="mb-4 select-none text-center text-4xl font-bold tracking-widest text-white">INFORMATION</h2>
 
         <hr class="mb-8 border-0 border-t border-white opacity-90" />
 
-        <p class="pt-2 select-none text-center text-3xl leading-relaxed text-white sm:text-4xl">${body}</p>
+        <p class="pt-2 select-none text-center text-3xl leading-relaxed text-white">${body}</p>
 
         <div class="mt-12 flex shrink-0 justify-center">
-          <button type="button" data-info-ok class="cursor-pointer select-none border-2 border-white bg-transparent px-20 py-4 text-center text-3xl font-bold tracking-wide text-white transition-opacity active:opacity-70 sm:text-4xl" style="min-width:18rem">OK</button>
+          <button type="button" data-info-ok class="min-w-[18rem] cursor-pointer select-none border-2 border-white bg-transparent px-20 py-4 text-center text-3xl font-bold tracking-wide text-white transition-opacity active:opacity-70">OK</button>
         </div>
 
       </div>
