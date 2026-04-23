@@ -49,7 +49,7 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = 
-        `<!-- <navigation-header></navigation-header> -->
+        `<navigation-header></navigation-header>
         <div id=bg-2 class="w-full h-full bg-panorama-landschaft overflow-hidden bg-[length:auto_100%] bg-repeat-x">
             <div id=bg-1 class="w-full h-full bg-panorama relative overflow-hidden bg-[length:auto_100%] bg-repeat-x">
                 <div id="novel-hexes" class="absolute inset-0 w-full h-full">
