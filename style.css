@@ -321,7 +321,7 @@
 
 @source inline("[&::-webkit-slider-runnable-track]:h-[1.5cqw] [&::-webkit-slider-runnable-track]:bg-[#0a1622] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[5cqw] [&::-webkit-slider-thumb]:h-[5cqw] [&::-webkit-slider-thumb]:bg-[#0a1622] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:mt-[-1.5cqw] [&::-moz-range-track]:h-[1.5cqw] [&::-moz-range-track]:bg-[#0a1622] [&::-moz-range-thumb]:w-[5cqw] [&::-moz-range-thumb]:h-[5cqw] [&::-moz-range-thumb]:bg-[#0a1622] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:rounded-full");
 
-@source inline("h-[5cqw] h-[9cqw] h-[10cqw] h-[12cqw] h-[15cqw] h-[20cqw] h-[25cqw] h-[30cqw] h-[40cqw] h-[43cqw] h-[50cqw] h-[70cqw]");
+@source inline("h-[5cqw] h-[9cqw] h-[10cqw] h-[12cqw] h-[15cqw] h-[20cqw] h-[25cqw] h-[30cqw] h-[40cqw] h-[43cqw] h-[50cqw] h-[70cqw] h-[160cqw]");
 @source inline("w-[30cqw] w-[40cqw] w-[80cqw] w-[85cqw]");
 @source inline("text-[2cqw] text-[3cqw] text-[4cqw] text-[4.5cqw] text-[5cqw] text-[10cqw]");
 @source inline("p-[1cqw] p-[2cqw] pt-[]");

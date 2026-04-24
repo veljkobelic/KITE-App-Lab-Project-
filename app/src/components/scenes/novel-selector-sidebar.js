@@ -22,8 +22,8 @@ class NovelSelectorSidebar extends HTMLElement {
         // base structure
         this.innerHTML = `
             <div class="flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
-                <!-- <closing-header></closing-header> -->
-                <div class="w-full h-full p-[6cqw]">
+                <closing-header></closing-header>
+                <div class="w-full h-[160cqw] p-[6cqw]">
                     
                     <h1 class="select-none text-[4.8cqw] font-semibold text-center mt-[2cqw] mb-[8cqw] tracking-tight text-[#0b1a2d]">
                         NOVELS
@@ -31,9 +31,9 @@ class NovelSelectorSidebar extends HTMLElement {
                     
                     ${novelItemsHtml}
 
-                </div> 
+                </div>
+                <main-footer active-scene="novel-selector"></main-footer>
             </div>
-            <main-footer active-scene="novel-selector"></main-footer>
         `;
 
         this.addEventListeners();

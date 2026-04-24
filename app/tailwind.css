@@ -536,6 +536,9 @@
   .h-\[80\%\] {
     height: 80%;
   }
+  .h-\[160cqw\] {
+    height: 160cqw;
+  }
   .h-auto {
     height: auto;
   }

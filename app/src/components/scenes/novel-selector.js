@@ -52,20 +52,23 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = 
-        `<navigation-header></navigation-header>
-        <div id=bg-2 class="w-full h-full bg-panorama-landschaft overflow-hidden bg-[length:auto_100%] bg-repeat-x">
-            <div id=bg-1 class="w-full h-full bg-panorama relative overflow-hidden bg-[length:auto_100%] bg-repeat-x">
-                <div id="novel-hexes" class="absolute inset-0 w-full h-full">
-                    ${novelItemsHtml}
-                </div>
-                
-                <div id="bubble" class="absolute left-[8cqw] top-[67.1cqw] w-[84cqw] pointer-events-auto z-50">
-                </div>
+        `
+        <div class="flex flex-col">
+            <navigation-header></navigation-header>
+            <div id=bg-2 class="w-full h-[160cqw] bg-panorama-landschaft overflow-hidden bg-[length:auto_100%] bg-repeat-x">
+                <div id=bg-1 class="w-full h-full bg-panorama relative overflow-hidden bg-[length:auto_100%] bg-repeat-x">
+                    <div id="novel-hexes" class="absolute inset-0 w-full h-full">
+                        ${novelItemsHtml}
+                    </div>
+                    
+                    <div id="bubble" class="absolute left-[8cqw] top-[67.1cqw] w-[84cqw] pointer-events-auto z-50">
+                    </div>
 
-                ${infoHex}
+                    ${infoHex}
+                </div>
             </div>
-        </div>
-        <main-footer active-scene="novel-selector"><main-footer>`;
+            <main-footer active-scene="novel-selector"><main-footer>
+        </div>`;
 
         let hexes = this.querySelector('#novel-hexes').children;
         this.firstHexPos = 0;
