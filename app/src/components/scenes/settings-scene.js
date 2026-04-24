@@ -62,36 +62,40 @@ class SettingsScene extends HTMLElement{
                     Hinweis: Ist die Systemlautstärke auf 0 gestellt, oder der Stumm-Modus von iOS-Geräten aktiv, sind die Soundeffekte nicht hörbar.
                   </p>
 
+                  <div class="w-full h-[15cqw] grid grid-rows-1 grid-cols-1">
+                    <div class="col-start-1 row-start-1 w-full h-full flex items-center">
+                      <!-- Linkes Bild (klein) -->
+                      <img 
+                        draggable=false
+                        src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
+                        alt="Leise" 
+                        class="h-[5cqw] object-contain mx-[10cqw]"
+                      />
 
-                  <div class="w-full h-[15cqw] flex items-center">
-                    <!-- Linkes Bild (klein) -->
-                    <img 
-                      draggable=false
-                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                      alt="Leise" 
-                      class="h-[5cqw] object-contain mx-[10cqw]"
-                    />
+                      <!-- Das Elternelement definiert den Container-Typ -->
+                      <div class="[container-type:inline-size] w-full h-[5cqw]">
+                        
+                        <input 
+                          type="range"
+                          min="0" 
+                          max="100" 
+                          value="80"
+                          id="volume-slider"
+                          class="w-full h-full appearance-none slider"
+                        >
+                      </div>
 
-                  <!-- Das Elternelement definiert den Container-Typ -->
-                  <div class="[container-type:inline-size] w-full h-[5cqw]">
-                    
-                    <input 
-                      type="range"
-                      min="0" 
-                      max="100" 
-                      value="80"
-                      id="volume-slider"
-                      class="w-full h-full appearance-none slider"
-                    >
-                  </div>
+                      <!-- Rechtes Bild (groß) -->
+                      <img 
+                        draggable=false
+                        src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
+                        alt="Laut" 
+                        class="h-[10cqw] object-contain mx-[10cqw]"
+                      />
+                    </div>
 
-                    <!-- Rechtes Bild (groß) -->
-                    <img 
-                      draggable=false
-                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                      alt="Laut" 
-                      class="h-[10cqw] object-contain mx-[10cqw]"
-                    />
+                    <div id="slidebar-cover" class="col-start-1 row-start-1 w-full h-full z-10 bg-white/50 pointer-events-none"></div>
+
                   </div>
                 </div>
 
@@ -160,6 +164,7 @@ class SettingsScene extends HTMLElement{
     this.soundsSwitch = this.querySelector("#sound-switch");
     this.volumeSlider = this.querySelector("#volume-slider");
     this.typeSizeSlider = this.querySelector("#typeSize-slider");
+    this.slidebarCover = this.querySelector("#slidebar-cover");
 
     this.voiceOutputSwitch.src = "assets/Images/IconsAndLogos/Icon_Settings_Inactive.png";
     this.soundsSwitch.src = "assets/Images/IconsAndLogos/Icon_Settings_Active.png";
@@ -227,9 +232,17 @@ class SettingsScene extends HTMLElement{
   updateStyling() {
     this.voiceOutputSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings['voiceOutput'] ? "Active" : "Inactive"}.png`
     this.soundsSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings['soundsActive'] ? "Active" : "Inactive"}.png`
-    this.volumeSlider.value = this.settings["soundVolume"];
     this.typeSizeSlider.value = this.settings["typeSize"];
     console.log(this.querySelector("#example-text"));
+    if(this.settings["soundsActive"]) {
+      this.slidebarCover.classList.remove("bg-white/50");
+      this.slidebarCover.classList.add("pointer-events-none");
+    this.volumeSlider.value = this.settings["soundVolume"];
+    } else {
+      this.slidebarCover.classList.add("bg-white/50");
+      this.slidebarCover.classList.remove("pointer-events-none");
+    this.volumeSlider.value = 0;
+    }
   }
 }
 
