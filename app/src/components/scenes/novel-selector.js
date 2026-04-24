@@ -37,7 +37,9 @@ class NovelSelector extends HTMLElement {
     async loadNovels() {
         let response = await fetch("assets/json/novels.json");
         let data = await response.json();
-        this.novels = data['visualNovels'];
+        const allNovels = data['visualNovels'];
+        this.einstiegNovel = allNovels.find(novel => novel.name === "Einstieg");
+        this.novels = allNovels.filter(novel => novel.name !== "Einstieg");
     }
 
     renderHTML() {
@@ -46,7 +48,7 @@ class NovelSelector extends HTMLElement {
             return `${this.createHex(counter*hexXDiff, counter++%2==0 ? hexYEven : hexYOdd, novel)}`;
         }).join('');
 
-        const infoHex = this.createHex(infoHexPos.x, infoHexPos.y, this.getNovel("Einstieg"), true);
+        const infoHex = this.createHex(infoHexPos.x, infoHexPos.y, this.einstiegNovel, true);
 
         // base structure
         this.innerHTML = 
@@ -121,6 +123,7 @@ class NovelSelector extends HTMLElement {
     }
     
     getNovel = (novelName) => {
+        if (novelName === "Einstieg") return this.einstiegNovel;
         return this.novels.find(novel => novel.name === novelName);
     }
     
