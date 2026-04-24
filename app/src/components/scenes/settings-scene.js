@@ -1,5 +1,6 @@
-class SettingsScene extends HTMLElement{
+import { addDragScrolling } from "../../drag-scrolling.js";
 
+class SettingsScene extends HTMLElement{
 
   voiceOutputSwitch;
   soundsSwitch;
@@ -26,7 +27,7 @@ class SettingsScene extends HTMLElement{
           <div class="h-full w-full grid grid-rows-1 grid-cols-1">
             <div class="col-start-1 row-start-1 flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
               <back-header></back-header>
-              <div class="flex flex-col items-center overflow-x-hidden overflow-y-scroll no-scrollbar h-[80%] w-full px-[5%]">
+              <div id="scroll-container" class="flex flex-col items-center overflow-x-hidden overflow-y-scroll no-scrollbar h-[80%] w-full px-[5%]">
               
                 <img draggable=false class="h-[30cqw] object-cover" src="assets/Images/IconsAndLogos/Icon_Settings.png"/>
 
@@ -170,6 +171,8 @@ class SettingsScene extends HTMLElement{
     this.soundsSwitch.src = "assets/Images/IconsAndLogos/Icon_Settings_Active.png";
     
     this.setupListeners();
+    addDragScrolling(this.querySelector("#scroll-container"));
+
     this.updateStyling();
     this.querySelector("#example-text").style = `font-size: ${3+this.typeSizeSlider.value/50}cqw;`;
   

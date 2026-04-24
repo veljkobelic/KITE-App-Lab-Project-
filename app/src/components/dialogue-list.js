@@ -1,3 +1,5 @@
+import { addDragScrolling } from "../drag-scrolling.js";
+
 class DialogueList extends HTMLElement {
   
   constructor() {
@@ -12,7 +14,7 @@ class DialogueList extends HTMLElement {
     this.messageContainer = this.querySelector('.message-container');
     this.choiceContainer = this.querySelector('.choice-container');
 
-    this.initDragScroll();
+    addDragScrolling(this.scrollContainer);
   }
 
   renderMessageBox() {
@@ -135,36 +137,6 @@ class DialogueList extends HTMLElement {
         this.scrollContainer.scrollTop = this.scrollContainer.scrollHeight;
       });
     })
-  }
-
-  initDragScroll() {
-    const scrollBox = this.scrollContainer;
-    let isDown = false;
-    let startY;
-    let scrollTop;
-
-    scrollBox.addEventListener('mousedown', (e) => {
-      isDown = true;
-      scrollBox.classList.add('active');
-      startY = e.pageY - scrollBox.offsetTop;
-      scrollTop = scrollBox.scrollTop;
-    });
-
-    scrollBox.addEventListener('mouseleave', () => {
-      isDown = false;
-    });
-
-    scrollBox.addEventListener('mouseup', () => {
-      isDown = false;
-    });
-
-    scrollBox.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault(); 
-      const y = e.pageY - scrollBox.offsetTop;
-      const move = (y - startY) * 3;
-      scrollBox.scrollTop = scrollTop - move;
-    });
   }
 }
 
