@@ -1,4 +1,5 @@
 import '../headers/navigation-header.js';
+import '../footer.js'
 
 const viewportSize = 1000;
 
@@ -34,7 +35,7 @@ class NovelSelector extends HTMLElement {
     }
     
     async loadNovels() {
-        let response = await fetch("assets/novels.json");
+        let response = await fetch("assets/json/novels.json");
         let data = await response.json();
         this.novels = data['visualNovels'];
     }
@@ -61,7 +62,8 @@ class NovelSelector extends HTMLElement {
 
                 ${infoHex}
             </div>
-        </div>`;
+        </div>
+        <main-footer active-scene="novel-selector"><main-footer>`;
 
         let hexes = this.querySelector('#novel-hexes').children;
         this.firstHexPos = 0;

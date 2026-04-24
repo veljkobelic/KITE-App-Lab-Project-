@@ -75,6 +75,20 @@
   .animate-pop-in {
     animation: popInBounce 0.4s forwards;
   }
+
+  @keyframes swipeBlue {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  .animate-swipe-blue {
+    animation: swipeBlue 0.5s ease-in-out forwards;
+  }
+
+
   .bg-panorama {
     @apply bg-[url(assets/Images/FoundersBubble/Panorama.png)]
   }
@@ -92,12 +106,22 @@
   }
 }
 
+/* General */
+
+@source inline("cursor-default");
 @source inline("pointer-events-none pointer-events-auto");
-@source inline("select-none");
+@source inline("select-none outline-none");
+@source inline("invisible");
+@source inline("group");
 
+@source inline("relative absolute");
+@source inline("z-0 z-10 z-50");
+@source inline("origin-center origin-bottom");
+@source inline("inset-0");
 
-/* @source inline("start");
-@source inline("container"); */
+/* Element Positions */
+@source inline("bottom-0");
+@source inline("left-0");
 
 /* Element Sizes */
 
@@ -107,11 +131,14 @@
 @source inline("w-81 w-160 w-170 w-full");
 @source inline("max-w-[80%] max-w-[85%] max-w-[90%] max-w-md");
 @source inline("h-0 h-5 h-15 h-23 h-64 h-85 h-160 h-full h-screen h-auto h-[4.6%] h-[17%] h-[6cqw]");
+@source inline("h-0 h-5 h-15 h-23 h-48 h-64 h-85 h-160 h-1/2 h-full h-screen");
 @source inline("min-h-64 min-h-screen");
 
 @source inline("w-0 w-5 w-60 w-81 w-160 w-170 w-full");
 @source inline("w-[32.4%] w-[64%] w-[68%] w-[80%] w-[90%] w-[95%] w-[84cqw] w-[24cqw]");
 @source inline("max-w-[80%] max-w-md");
+@source inline("w-0 w-5 w-15 w-60 w-81 w-160 w-170 w-[1000px] w-full");
+@source inline("max-w-[80%] max-w-[90%] max-w-md");
 
 @source inline("p-3 p-4 p-5 p-6 p-8 p-15 md:p-5 md:p-6 md:px-6 lg:p-6");
 @source inline("px-4");
@@ -119,11 +146,22 @@
 @source inline("pl-16 pl-[6.4cqw]");
 @source inline("pb-10");
 @source inline("p-[2cqw] p-[5cqw] p-[3.2cqw] p-[6cqw] p-[12cqw]")
+@source inline("p-0 p-4 p-5 p-6 p-8 p-15");
+@source inline("px-[30px] px-15 px-60");
+@source inline("py-4 py-8");
+@source inline("pt-30");
+@source inline("pb-5");
+@source inline("pl-16");
 
 @source inline("border-2 border-5 border-[0.5cqw]");
 @source inline("border-b border-b-4 border-b-60 border-t border-b-[6cqw] border-b-[1.6cqw] border-b-[0.5cqw]");
 @source inline("border-l-20 border-l-transparent border-l-[2cqw]");
 @source inline("border-r-20 border-r-transparent border-r-[2cqw]");
+@source inline("border-none");
+@source inline("border-0 border-2 border-5");
+@source inline("border-b border-b-4 border-b-60 border-t border-white/10");
+@source inline("border-l-20 border-l-transparent");
+@source inline("border-r-20 border-r-transparent");
 @source inline("border-black border-white border-gray-300 border-[#0b1a2d]");
 @source inline("rounded-sm rounded-md rounded-lg rounded-xl rounded-2xl md:rounded-2xl rounded-[0.6cqw] rounded-[1.6cqw] rounded-[4cqw]");
 @source inline("rounded-br-sm rounded-bl-sm");
@@ -134,14 +172,32 @@
 @source inline("ml-2 ml-6 md:ml-8");
 @source inline("ml-auto mr-auto");
 @source inline("mx-auto");
+@source inline("mt-[5px] mt-5 mt-auto");
+@source inline("mb-8 mb-15 mb-20 mb-30");
+@source inline("ml-auto");
 
+@source inline("scale-95");
+@source inline("scale-100");
+@source inline("scale-x-0");
+@source inline("scale-x-100");
+
+@source inline("block");
+
+@source inline("box-border");
 
 /* Flexbox */
 @source inline("flex flex-1 flex-col items-center justify-center justify-start");
 @source inline("block");
 @source inline("gap-2.5 gap-4 gap-[1.6cqw] gap-[1-cqw] gap-[2.5cqw] gap-[1.3cqw]");
+@source inline("flex flex-1 flex-col");
+@source inline("items-center items-end");
+@source inline("justify-center justify-start justify-between");
+@source inline("grid");
+@source inline("col-start-1");
+@source inline("row-start-1");
+@source inline("gap-2.5 gap-3 gap-[15px] gap-4 gap-15");
 @source inline("self-start self-end self-center");
-
+@source inline("shrink-0");
 @source inline("overflow-y-auto");
 @source inline("overflow-x-hidden");
 @source inline("overflow-visible");
@@ -153,7 +209,8 @@
 
 
 /* Backgrounds */
-@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f]");
+@source inline("bg-transparent");
+@source inline("bg-blue-50/30 bg-cyan-700 bg-white bg-white/80 bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D]");
 @source inline("bg-cover");
 @source inline("bg-[length:100%_100%] bg-[length:auto_100%]");
 @source inline("bg-repeat-x");
@@ -161,6 +218,11 @@
 @source inline("bg-cover bg-contain");
 @source inline("bg-center");
 @source inline("bg-no-repeat");
+@source inline("opacity-50 opacity-70 opacity-100");
+@source inline("active:opacity-70");
+
+@source inline("hover:bg-white hover:bg-gray-100");
+
 @source inline("object-contain");
 
 /* Rendering */
@@ -173,6 +235,8 @@
 @source inline("text-center text-left");
 @source inline("text-base text-lg text-xl text-2xl text-3xl text-4xl text-5xl");
 @source inline("text-base text-2xl text-3xl md:text-3xl text-4xl text-5xl text-[2.4cqw] text-[3cqw] text-[3.6cqw] text-[4.8cqw]");
+@source inline("text-base text-lg text-xl text-2xl text-3xl text-4xl text-5xl text-[32px]");
+
 @source inline("text-white text-slate-800 text-gray-900 text-[#0b1a2d]");
 
 @source inline("font-sans");
@@ -186,13 +250,16 @@
 
 @source inline("select-none");
 
+/* Animations */
+
+@source inline("ease-out");
+@source inline("animate-breathe");
+
 /* Misc */
 
-@source inline("transition-colors transition-all transition-transform");
+@source inline("transition-colors transition-all transition-transform transition-opacity");
 
-@source inline("opacity-100");
-
-@source inline("duration-200 duration-200 duration-500");
+@source inline("duration-200 duration-500");
 
 @source inline("last:border-b-0");
 
@@ -202,16 +269,6 @@
 
 @source inline("rounded-2xl rounded-full");
 
-@source inline("hover:bg-gray-100");
-@source inline("hover:bg-white");
-@source inline("hover:text-[#0d264f]");
-@source inline("md:h-80");
-@source inline("md:w-80");
-@source inline("md:text-9xl");
-@source inline("shrink-0");
-@source inline("basis-1/2");
-@source inline("opacity-0");
-@source inline("translate-y-2");
 @source inline("overflow-hidden");
 @source inline("scroll-smooth");
 @source inline("mt-auto");

@@ -104,11 +104,6 @@ class DialogueList extends HTMLElement {
             const textSpan = choiceButton.querySelector('span');
             textSpan.classList.add('text-white');
 
-            requestAnimationFrame(() => {
-              fillLayer.classList.remove('scale-x-0');
-              fillLayer.classList.add('scale-x-100');
-            });
-
             await new Promise(r => setTimeout(r, 750));
             
             this.handleChoiceSelection(index, choiceObj.text);
