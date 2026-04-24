@@ -407,6 +407,9 @@
   .h-\[5cqw\] {
     height: 5cqw;
   }
+  .h-\[9cqw\] {
+    height: 9cqw;
+  }
   .h-\[10\%\] {
     height: 10%;
   }
@@ -758,6 +761,9 @@
   .bg-\[\#0f172a\] {
     background-color: #0f172a;
   }
+  .bg-\[\#132e59\] {
+    background-color: #132e59;
+  }
   .bg-\[\#393a39\] {
     background-color: #393a39;
   }
@@ -877,6 +883,9 @@
   }
   .text-left {
     text-align: left;
+  }
+  .align-\[0px\] {
+    vertical-align: 0px;
   }
   .font-sans {
     font-family: var(--font-sans);

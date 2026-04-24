@@ -26,13 +26,13 @@ class SettingsScene extends HTMLElement{
           <div class="h-full w-full grid grid-rows-1 grid-cols-1">
             <div class="col-start-1 row-start-1 flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
               <back-header></back-header>
-              <div class="flex flex-col items-center justify-center overflow-x-hidden overflow-y-scroll no-scrollbar h-[80%] w-full px-[5%]">
-                <!-- Viel Inhalt hier -->
+              <div class="flex flex-col items-center overflow-x-hidden overflow-y-scroll no-scrollbar h-[80%] w-full px-[5%]">
+              
                 <img draggable=false class="h-[30cqw] object-cover" src="assets/Images/IconsAndLogos/Icon_Settings.png"/>
+
                 <p class="font-semibold w-full text-center text-[5cqw] text-[#14305d] tracking-semibold mb-[5%]">
                   EINSTELLUNGEN
                 </p>
-
 
                 <div class="w-full h-[10cqw] bg-[#F5944E] rounded-[2cqw] p-[1cqw] font-semibold mb-[3cqw] flex items-center text-[4cqw] text-white text-white tracking-semibold">
                   Audio-Optionen
@@ -49,7 +49,6 @@ class SettingsScene extends HTMLElement{
                   </p>
                 </div>
                 
-                
                 <div class="w-full h-[70cqw] bg-white rounded-[2cqw] p-[2cqw] font-semibold mb-[5cqw]">
                   <div class="w-full h-[12cqw] flex flex-row">
                     <img draggable=false class="h-full object-cover scale-50" src="assets/Images/IconsAndLogos/Icon_Soundeffect.png"/>
@@ -77,10 +76,11 @@ class SettingsScene extends HTMLElement{
                   <div class="[container-type:inline-size] w-full h-[5cqw]">
                     
                     <input 
-                      type="range" 
+                      type="range"
                       min="0" 
                       max="100" 
                       value="80"
+                      id="volume-slider"
                       class="w-full h-full appearance-none slider"
                     >
                   </div>
@@ -93,7 +93,6 @@ class SettingsScene extends HTMLElement{
                       class="h-[10cqw] object-contain mx-[10cqw]"
                     />
                   </div>
-
                 </div>
 
                 <div class="w-full h-[10cqw] bg-[#F5944E] rounded-[2cqw] p-[1cqw] font-semibold mb-[3cqw] flex items-center text-[4cqw] text-white text-white tracking-semibold">
@@ -102,47 +101,42 @@ class SettingsScene extends HTMLElement{
                 
                 <div class="w-full h-[70cqw] bg-white rounded-[2cqw] p-[2cqw] font-semibold mb-[5cqw]">
                   <div class="w-full h-[12cqw] flex flex-row">
-                    <img draggable=false class="h-full object-cover scale-50" src="assets/Images/IconsAndLogos/Icon_Soundeffect.png"/>
-                    <p class="h-full flex items-center text-[#14305d] text-[5cqw]">Sounds aktivieren</p>
-                    <img draggable=false id="sound-switch" class="h-full object-cover ml-auto mr-[5%]" src="assets/Images/IconsAndLogos/Icon_Settings_Inactive.png"/>
+                    <img draggable=false class="h-full object-cover scale-50" src="assets/Images/IconsAndLogos/Icon_Typesize.png"/>
+                    <p class="h-full flex items-center text-[#14305d] text-[5cqw]">Schriftgröße anpassen</p>
                   </div>
-                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide">
-                    Hier kannst du Soundeffekte der gesammten App aktivieren und ihre Laudstärke steuern, unabhängig von der Vorleselautstärke
-                  </p>
-                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide">
-                    Hinweis: Ist die Systemlautstärke auf 0 gestellt, oder der Stumm-Modus von iOS-Geräten aktiv, sind die Soundeffekte nicht hörbar.
-                  </p>
-
 
                   <div class="w-full h-[15cqw] flex items-center">
-                    <!-- Linkes Bild (klein) -->
-                    <img 
-                      draggable=false
-                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                      alt="Leise" 
-                      class="h-[5cqw] object-contain mx-[10cqw]"
-                    />
+                  
+                    <div class="h-[5cqw] mx-[10cqw] text-[5cqw] flex items-center">A</div>
 
-                  <!-- Das Elternelement definiert den Container-Typ -->
-                  <div class="[container-type:inline-size] w-full h-[5cqw]">
+                    <div class="[container-type:inline-size] w-full h-[5cqw]">
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value="80"
+                        id="typeSize-slider"
+                        class="w-full h-full appearance-none slider"
+                      >
+                    </div>
                     
-                    <input 
-                      type="range" 
-                      min="0" 
-                      max="100" 
-                      value="80"
-                      class="w-full h-full appearance-none slider"
-                    >
+                    <div class="h-[5cqw] mx-[10cqw] text-[10cqw] flex items-center">A</div>
+
                   </div>
 
-                    <!-- Rechtes Bild (groß) -->
-                    <img 
-                      draggable=false
-                      src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" 
-                      alt="Laut" 
-                      class="h-[10cqw] object-contain mx-[10cqw]"
-                    />
+                  <div 
+                    id="example-text"
+                    class="w-full text-center tracking-wide font-medium mb-[3cqw]"
+                    >Beispieltext</div>
+                  
+                  <p class="w-full text-[#14305d] text-[3cqw] font-medium tracking-wide mb-[3cqw]">
+                    Mit dem Regler kannst du die Schriftgröße für die meisten Texte in der App anpassen. An dem Beispieltext kannst du sehen, wie groß die Texte angezeigt werden, sobald du bestätigst.
+                  </p>
+
+                  <div id="typeSize-button" class="font-medium w-full h-[9cqw] bg-[#132e59] flex items-center justify-center text-[3cqw] text-white ">
+                    SCHRIFTGRÖSSE FESTLEGEN
                   </div>
+
                 </div>
               </div>
               <main-footer></main-footer>
@@ -163,14 +157,16 @@ class SettingsScene extends HTMLElement{
     `;
 
     this.voiceOutputSwitch = this.querySelector("#voice-output-switch");
-    console.log(this.voiceOutputSwitch);
     this.soundsSwitch = this.querySelector("#sound-switch");
+    this.volumeSlider = this.querySelector("#volume-slider");
+    this.typeSizeSlider = this.querySelector("#typeSize-slider");
 
     this.voiceOutputSwitch.src = "assets/Images/IconsAndLogos/Icon_Settings_Inactive.png";
     this.soundsSwitch.src = "assets/Images/IconsAndLogos/Icon_Settings_Active.png";
-  
+    
     this.setupListeners();
     this.updateStyling();
+    this.querySelector("#example-text").style = `font-size: ${3+this.typeSizeSlider.value/50}cqw;`;
   
   }
 
@@ -187,8 +183,24 @@ class SettingsScene extends HTMLElement{
     this.soundsSwitch.addEventListener("click", (event) => {
       this.settings["soundsActive"] = !this.settings["soundsActive"];
       this.storeSettings();
+      this.setPopupText(this.settings["voiceOutput"] ? "Sämtliche Soundeffekte der App wurden aktiviert. Dies ist unabhängig von der Vorlesefunktion." : "Sämtliche Soundeffekte der App wurden deaktiviert. Dies ist unabhängig von der Vorlesefunktion.");
       this.showPopup();
     });
+
+    this.volumeSlider.oninput = () => {
+      this.settings["soundVolume"] = this.volumeSlider.value;
+      this.storeSettings();
+    };
+    this.typeSizeSlider.oninput = () => {
+    this.querySelector("#example-text").style = `font-size: ${3+this.typeSizeSlider.value/50}cqw;`;
+    };
+
+    this.querySelector("#typeSize-button").addEventListener("click", (event) => {
+      this.settings["typeSize"] = this.typeSizeSlider.value;
+      this.storeSettings();
+      this.setPopupText("Die Schriftgröße wurde angepasst");
+      this.showPopup();
+    })
   }
 
   setPopupText(message) {
@@ -215,6 +227,9 @@ class SettingsScene extends HTMLElement{
   updateStyling() {
     this.voiceOutputSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings['voiceOutput'] ? "Active" : "Inactive"}.png`
     this.soundsSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings['soundsActive'] ? "Active" : "Inactive"}.png`
+    this.volumeSlider.value = this.settings["soundVolume"];
+    this.typeSizeSlider.value = this.settings["typeSize"];
+    console.log(this.querySelector("#example-text"));
   }
 }
 
