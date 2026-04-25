@@ -20,7 +20,7 @@ class DialogueList extends HTMLElement {
   renderMessageBox() {
     this.innerHTML = `
       <div class="scroll-container no-scrollbar h-full w-full overflow-y-auto scroll-auto flex flex-col p-[2cqw]">
-        <div class="message-container mt-auto flex flex-col gap-[1.6cqw] shrink-0 select-none"></div>
+        <div class="message-container mt-auto flex flex-col gap-[1.6cqw] shrink-0"></div>
         <div class="choice-container flex flex-col gap-[1.3cqw] p-[2cqw] empty:hidden shrink-0"></div>
       </div>
     `;
@@ -82,7 +82,7 @@ class DialogueList extends HTMLElement {
         arrayOfChoices.forEach((choiceObj, index) => {
           const choiceButton = document.createElement('button');
 
-          choiceButton.className = "grid grid-cols-1 grid-rows-1 scale-95 animate-pop-in bg-white rounded-[1.6cqw] text-[3cqw] cursor-pointer hover:bg-gray-100 text-left";
+          choiceButton.className = "grid grid-cols-1 grid-rows-1 scale-95 animate-pop-in bg-white rounded-[1.6cqw] text-[3cqw] hover:bg-gray-100 text-left";
           choiceButton.innerHTML = `<span class="z-10 p-[2cqw] transition-colors duration-300 col-start-1 row-start-1">${choiceObj.text}</span>`;
 
           choiceButton.addEventListener('animationend', (e) => {

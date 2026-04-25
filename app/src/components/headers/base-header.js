@@ -2,7 +2,7 @@ export class BaseHeader extends HTMLElement {
   constructor() {
     super();
     // Shared Tailwind classes for buttons and images
-    this.btnClass = "bg-transparent border-none cursor-default flex outline-none transition-opacity active:opacity-70 select-none";
+    this.btnClass = "bg-transparent flex outline-none transition-opacity active:opacity-70";
     this.imgClass = "w-[6cqw] h-[6cqw] object-contain pointer-events-none";
   }
 
@@ -12,7 +12,7 @@ export class BaseHeader extends HTMLElement {
   }
 
   // Placeholder for specific content (to be overridden by subclasses)
-  getLeftContent() { return `<div class="w-1"></div>`; }
+  getLeftContent() { return `<div class="w-0"></div>`; }
 
   render() {
     this.classList.add("w-full", "h-[20cqw]");

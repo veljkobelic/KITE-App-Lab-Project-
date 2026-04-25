@@ -2,7 +2,7 @@ export class Footer extends HTMLElement {
   constructor() {
     super();
     // Shared Tailwind classes for buttons and icons
-    this.btnClass = "bg-transparent border-none flex flex-col items-center gap-[1.2cqw] outline-none transition-all duration-200 select-none opacity-70";
+    this.btnClass = "bg-transparent flex flex-col items-center gap-[1.2cqw] outline-none transition-all duration-200 opacity-70";
     this.imgClass = "w-[6cqw] h-[6cqw] object-contain pointer-events-none";
   }
 
@@ -37,7 +37,7 @@ export class Footer extends HTMLElement {
   render() {
     this.classList = "w-full h-[20cqw]"
     this.innerHTML = `
-      <footer class="w-full h-full bg-[#0B1A2D] flex items-center box-border border-t border-white/10">
+      <footer class="w-full h-full bg-[#0B1A2D] flex items-center box-border border-white/10">
         <div class="flex justify-between items-center w-full px-[3cqw]">
           
           <button id="foot-start" data-scene="novel-selector" class="${this.btnClass}">

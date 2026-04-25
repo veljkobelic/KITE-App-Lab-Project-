@@ -143,6 +143,9 @@ class SettingsScene extends HTMLElement{
                   </div>
 
                 </div>
+
+                <div class="text-center text-[#14305d] text-[3cqw] text-[2cqw] pb-[3cqw]">Version: 1.5.1</div>
+
               </div>
               <main-footer></main-footer>
             </div>
