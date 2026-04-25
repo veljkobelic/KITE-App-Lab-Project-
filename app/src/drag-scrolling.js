@@ -19,8 +19,7 @@ export function addDragScrolling(scrollBox) {
   });
 
   scrollBox.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault(); 
+    if (!isDown) return; 
     const y = e.pageY - scrollBox.offsetTop;
     const move = (y - startY);
     scrollBox.scrollTop = scrollTop - move;
