@@ -6,7 +6,7 @@ class NovelScene extends HTMLElement {
   constructor() {
     super();
     this.dialogueList = document.createElement("dialogue-list");
-    this.dialogueList.classList.add("h-1/2", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden");
+    this.dialogueList.classList.add("h-1/2", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden", "relative", "z-50");
   }
 
   novel = {};
@@ -30,12 +30,14 @@ class NovelScene extends HTMLElement {
     let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
-    const header = document.createElement("back-header");
-    this.prepend(header);
+    // const header = document.createElement("back-header");
+    // this.prepend(header);
 
     this.createBackground();
 
-    document.getElementById('#background').appendChild(this.dialogueList);
+    document.getElementById('background').appendChild(this.dialogueList);
+
+    this.renderInteractiveObjects();
 
     this.resolveCurrentEvent();
   }
@@ -46,8 +48,8 @@ class NovelScene extends HTMLElement {
     backgroundImage.src = 'assets/Images/Background/' + backgroundImageFileName;
     const background = document.createElement('div');
     background.style.backgroundImage = 'url(' + backgroundImage.src + ')';
-    background.id = '#background';
-    background.classList.add("pointer-events-auto", "bg-[length:100%_100%]", "bg-no-repeat", "bg-center", "flex-1", "w-full", "flex", "flex-col", "justify-start", "overflow-hidden");
+    background.id = 'background';
+    background.classList.add("pointer-events-auto", "bg-[length:100%_100%]", "bg-no-repeat", "bg-center", "flex-1", "w-full", "flex", "flex-col", "justify-start", "overflow-hidden", "relative", "z-0");
     this.appendChild(background);
   }
 
@@ -158,6 +160,66 @@ class NovelScene extends HTMLElement {
       }
     }
     return false;
+  }
+
+  renderInteractiveObjects() {
+    // 1. Prüfen, ob die Novel überhaupt Objekte definiert hat
+    if (!this.novel['interactiveObjects'] || this.novel['interactiveObjects'].length === 0) {
+      console.log("Novel has no interactive objects defined");
+      return; 
+    }
+
+    // 2. Einen Container erschaffen, der über dem Hintergrund, aber unter dem UI liegt
+    const objectContainer = document.createElement('div');
+    objectContainer.id = 'interactive-objects-layer';
+    // pointer-events-none ist wichtig, damit Klicks ins Leere an den Hintergrund durchgereicht werden
+    objectContainer.className = 'absolute inset-0 w-full h-full pointer-events-none z-10';
+
+    // 3. Jedes Objekt aus der JSON iterieren und rendern
+    this.novel['interactiveObjects'].forEach(objConfig => {
+      
+      const imgObj = document.createElement('img');
+      imgObj.id = `obj-${objConfig.id}`;
+      imgObj.src = objConfig.states[objConfig.currentState];
+      imgObj.draggable = false;
+      
+      // Das Objekt selbst muss wieder klickbar sein (pointer-events-auto)
+      imgObj.className = `${objConfig.classes} absolute pointer-events-auto transition-opacity duration-300`;
+      
+      // Die etablierte Mathematik: 1000er Pixelwerte in cqw umrechnen
+      imgObj.style.left = `${objConfig.x / 10}cqw`;
+      imgObj.style.top = `${objConfig.y / 10}cqw`;
+      imgObj.style.width = `${objConfig.width / 10}cqw`;
+      imgObj.style.height = `${objConfig.height / 10}cqw`;
+      
+      // Z-Index steuert, ob es hinter Charakteren (z.B. 10) oder im Vordergrund (z.B. 30) liegt
+      imgObj.style.zIndex = objConfig.zIndex;
+
+      // 4. Klick-Logik: Nur anbinden, wenn es mehr als einen Zustand gibt
+      const stateKeys = Object.keys(objConfig.states);
+      if (stateKeys.length > 1) {
+        imgObj.addEventListener('click', (e) => {
+          // Verhindert, dass der Klick auch den Hintergrund auslöst
+          e.stopPropagation(); 
+          
+          // State-Machine: Zum nächsten Zustand wechseln
+          const currentIndex = stateKeys.indexOf(objConfig.currentState);
+          const nextIndex = (currentIndex + 1) % stateKeys.length; // Springt am Ende wieder auf 0
+          
+          objConfig.currentState = stateKeys[nextIndex];
+          imgObj.src = objConfig.states[objConfig.currentState];
+          
+          // Optional: Event abfeuern, falls die Novel-Logik wissen muss, dass die Lampe an ist
+          console.log(`Objekt ${objConfig.id} wechselt zu Zustand: ${objConfig.currentState}`);
+        });
+      }
+
+      objectContainer.appendChild(imgObj);
+    });
+
+    // Den fertigen Container in den Hintergrund der Szene einhängen
+    const bgElement = this.querySelector('#background');
+    bgElement.appendChild(objectContainer);
   }
 
 }

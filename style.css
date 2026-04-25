@@ -224,6 +224,7 @@
 @source inline("hover:bg-white hover:bg-gray-100");
 
 @source inline("object-contain");
+@source inline("object-cover");
 
 /* Rendering */
 @source inline("isolate");
@@ -309,3 +310,4 @@
 @source inline("origin-left");
 @source inline("inset-0");
 @source inline("@container");
+@source inline("blur-1px");
