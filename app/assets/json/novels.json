@@ -799,6 +799,22 @@
             "description": "Du hast dich entschieden, ein Unternehmen zu gründen, und teilst das nun deinen Eltern mit.",
             "novelColor": "#25650e",
             "novelFrameColor": "#4c9a30",
+            "interactiveObjects": [
+                {
+                    "id": "wohnzimmer_lampe",
+                    "x": 0,
+                    "y": -175,
+                    "width": 1000,
+                    "height": 2000,
+                    "zIndex": 10,
+                    "classes": "object-cover blur-1px",
+                    "currentState": "off",
+                    "states": {
+                        "off": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_off.png",
+                        "on": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_on.png"
+                    }
+                }
+            ],
             "novelEvents": [
                 {
                     "id": "InitialCharacterJoinsEvent001",
