@@ -104,6 +104,25 @@
   .button-remember {
     @apply bg-[url(assets/Images/Buttons/Button_Remeber.png)]
   }
+
+  .button-forget {
+    @apply bg-[url(assets/Images/Buttons/Button_Forget.png)]
+  }
+
+  /* bookmark_70.png shape, filled with app orange; solid opacity */
+  .hex-remembered-bookmark {
+    @apply pointer-events-none absolute z-20 top-0 left-1/2 w-[5.5cqw] h-[5.5cqw] -translate-x-1/2;
+    opacity: 1;
+    background-color: #d04c03;
+    -webkit-mask-image: url(assets/Images/Buttons/bookmark_70.png);
+    mask-image: url(assets/Images/Buttons/bookmark_70.png);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center top;
+    mask-position: center top;
+  }
 }
 
 /* General */
@@ -286,6 +305,7 @@
 @source inline("overflow-hidden");
 @source inline("absolute");
 @source inline("top-1/2");
+@source inline("top-0 w-[5.5cqw] h-[5.5cqw]");
 @source inline("top-[67.1cqw]");
 @source inline("left-1/2");
 @source inline("left-[8cqw]");

@@ -1176,6 +1176,29 @@
   .button-remember {
     background-image: url(assets/Images/Buttons/Button_Remeber.png);
   }
+  .button-forget {
+    background-image: url(assets/Images/Buttons/Button_Forget.png);
+  }
+  .hex-remembered-bookmark {
+    pointer-events: none;
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 50%;
+    width: 5.5cqw;
+    height: 5.5cqw;
+    transform: translateX(-50%);
+    opacity: 1;
+    background-color: #d04c03;
+    -webkit-mask-image: url(assets/Images/Buttons/bookmark_70.png);
+    mask-image: url(assets/Images/Buttons/bookmark_70.png);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center top;
+    mask-position: center top;
+  }
 }
 @property --tw-translate-x {
   syntax: "*";
