@@ -826,6 +826,40 @@
                     "states": {
                         "default": "/app/assets/Images/EventAnimations/ElternInformieren/Eltern_Table.png"
                     }
+                },
+                {
+                    "id": "teekanne_blau",
+                    "x": 320,
+                    "y": 1330,
+                    "width": 360,
+                    "height": 360,
+                    "zIndex": 45,
+                    "classes": "pointer-events-auto",
+                    "currentState": "idle",
+                    "interaction": "sequence",
+                    "states": {
+                        "idle": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_1.png",
+                        "steaming_1": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_2.png",
+                        "steaming_2": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_3.png", 
+                        "steaming_3": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_4.png"  
+                    }
+                },
+                {
+                    "id": "tasse_gruen",
+                    "x": 620,
+                    "y": 1300,
+                    "width": 380,
+                    "height": 440,
+                    "zIndex": 45,
+                    "classes": "pointer-events-auto",
+                    "currentState": "idle",
+                    "interaction": "sequence",
+                    "states": {
+                        "idle": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G1.png",
+                        "steaming_1": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G2.png",
+                        "steaming_2": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G3.png",
+                        "steaming_3": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G4.png" 
+                    }
                 }
             ],
             "novelEvents": [
