@@ -810,8 +810,8 @@
                     "classes": "object-cover pointer-events-auto",
                     "currentState": "off",
                     "states": {
-                        "off": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_off.png",
-                        "on": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_on.png"
+                        "off": "assets/Images/EventAnimations/ElternInformieren/BG_parents_light_off.png",
+                        "on": "assets/Images/EventAnimations/ElternInformieren/BG_parents_light_on.png"
                     }
                 },
                 {
@@ -824,7 +824,7 @@
                     "classes": "object-fill pointer-events-none",
                     "currentState": "default",
                     "states": {
-                        "default": "/app/assets/Images/EventAnimations/ElternInformieren/Eltern_Table.png"
+                        "default": "assets/Images/EventAnimations/ElternInformieren/Eltern_Table.png"
                     }
                 },
                 {
@@ -838,10 +838,10 @@
                     "currentState": "idle",
                     "interaction": "sequence",
                     "states": {
-                        "idle": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_1.png",
-                        "steaming_1": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_2.png",
-                        "steaming_2": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_3.png", 
-                        "steaming_3": "/app/assets/Images/EventAnimations/ElternInformieren/Jug_4.png"  
+                        "idle": "assets/Images/EventAnimations/ElternInformieren/Jug_1.png",
+                        "steaming_1": "assets/Images/EventAnimations/ElternInformieren/Jug_2.png",
+                        "steaming_2": "assets/Images/EventAnimations/ElternInformieren/Jug_3.png", 
+                        "steaming_3": "assets/Images/EventAnimations/ElternInformieren/Jug_4.png"  
                     }
                 },
                 {
@@ -855,10 +855,10 @@
                     "currentState": "idle",
                     "interaction": "sequence",
                     "states": {
-                        "idle": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G1.png",
-                        "steaming_1": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G2.png",
-                        "steaming_2": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G3.png",
-                        "steaming_3": "/app/assets/Images/EventAnimations/ElternInformieren/Mug_G4.png" 
+                        "idle": "assets/Images/EventAnimations/ElternInformieren/Mug_G1.png",
+                        "steaming_1": "assets/Images/EventAnimations/ElternInformieren/Mug_G2.png",
+                        "steaming_2": "assets/Images/EventAnimations/ElternInformieren/Mug_G3.png",
+                        "steaming_3": "assets/Images/EventAnimations/ElternInformieren/Mug_G4.png" 
                     }
                 }
             ],
