@@ -197,19 +197,49 @@ class NovelScene extends HTMLElement {
 
       // 4. Klick-Logik: Nur anbinden, wenn es mehr als einen Zustand gibt
       const stateKeys = Object.keys(objConfig.states);
+      
       if (stateKeys.length > 1) {
-        imgObj.addEventListener('click', (e) => {
-          // Verhindert, dass der Klick auch den Hintergrund auslöst
+        
+        imgObj.addEventListener('click', async (e) => {
           e.stopPropagation(); 
           
-          // State-Machine: Zum nächsten Zustand wechseln
-          const currentIndex = stateKeys.indexOf(objConfig.currentState);
-          const nextIndex = (currentIndex + 1) % stateKeys.length; // Springt am Ende wieder auf 0
+          // Animations-Lock: Verhindert Flackern durch Spam-Klicks
+          if (imgObj.isAnimating) return;
+
+          if (objConfig.interaction === "sequence") {
+            
+            imgObj.isAnimating = true;
+
+            // Wir starten bei Index 1, da Index 0 das "idle" Bild ist, das wir schon sehen
+            for (let i = 1; i < stateKeys.length; i++) {
+              console.log("steaming...")
+              objConfig.currentState = stateKeys[i];
+              imgObj.src = objConfig.states[objConfig.currentState];
+              
+              // Delay: Pausiert die Schleife für 200 Millisekunden pro Bild
+              // (Passen Sie die 200 an, um die Animation schneller oder langsamer zu machen)
+              await new Promise(resolve => setTimeout(resolve, 400));
+            }
+
+            // Noch ein kurzes Delay auf dem letzten Frame, bevor es verschwindet
+            await new Promise(resolve => setTimeout(resolve, 400));
+
+            // Am Ende wieder zurück zum neutralen Anfangszustand (idle)
+            objConfig.currentState = stateKeys[0];
+            imgObj.src = objConfig.states[objConfig.currentState];
+
+            // Lock wieder aufheben
+            imgObj.isAnimating = false;
+
+          } else {
+            // STANDARD-TOGGLE LOGIK (z.B. für die Lampe)
+            const currentIndex = stateKeys.indexOf(objConfig.currentState);
+            const nextIndex = (currentIndex + 1) % stateKeys.length; 
+            
+            objConfig.currentState = stateKeys[nextIndex];
+            imgObj.src = objConfig.states[objConfig.currentState];
+          }
           
-          objConfig.currentState = stateKeys[nextIndex];
-          imgObj.src = objConfig.states[objConfig.currentState];
-          
-          // Optional: Event abfeuern, falls die Novel-Logik wissen muss, dass die Lampe an ist
           console.log(`Objekt ${objConfig.id} wechselt zu Zustand: ${objConfig.currentState}`);
         });
       }
