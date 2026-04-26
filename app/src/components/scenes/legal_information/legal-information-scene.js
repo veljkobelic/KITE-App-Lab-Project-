@@ -56,7 +56,7 @@ class LegalInformationScene extends HTMLElement {
             </div>
           </div>
 
-          <main-footer active-scene="novel-selector"></main-footer>
+          <main-footer></main-footer>
         </div>
       </div>
     `;
