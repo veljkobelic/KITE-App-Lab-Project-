@@ -18,8 +18,6 @@ class SceneManager extends HTMLElement {
   connectedCallback() {
     console.log("Added New Scene Manager");
 
-    this.classList.add("block", "h-full", "w-full", "min-h-0");
-
     this.addEventListener("sm-switch-scene", (event) => { this.switch_scene(event)});
     this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
     this.addEventListener("sm-back", () => { this.switch_to_last_scene() });
