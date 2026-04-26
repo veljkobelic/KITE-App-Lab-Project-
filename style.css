@@ -232,7 +232,7 @@
 /* Rendering */
 @source inline("isolate");
 @source inline("transform-gpu");
-@source inline("object-contain object-cover");
+@source inline("object-contain object-fill object-scale-down");
 
 
 /* Texts */
@@ -280,7 +280,6 @@
 @source inline("origin-left");
 @source inline("inset-0");
 @source inline("@container");
-@source inline("blur-1px");
 
 
 

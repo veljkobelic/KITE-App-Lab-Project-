@@ -807,11 +807,24 @@
                     "width": 1000,
                     "height": 2000,
                     "zIndex": 10,
-                    "classes": "object-cover blur-1px",
+                    "classes": "object-cover pointer-events-auto",
                     "currentState": "off",
                     "states": {
                         "off": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_off.png",
                         "on": "/app/assets/Images/EventAnimations/ElternInformieren/BG_parents_light_on.png"
+                    }
+                },
+                {
+                    "id": "tisch_vordergrund",
+                    "x": 0,
+                    "y": 1550,
+                    "width": 1000,
+                    "height": 600,
+                    "zIndex": 40,
+                    "classes": "object-fill pointer-events-none",
+                    "currentState": "default",
+                    "states": {
+                        "default": "/app/assets/Images/EventAnimations/ElternInformieren/Eltern_Table.png"
                     }
                 }
             ],

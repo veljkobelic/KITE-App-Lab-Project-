@@ -184,7 +184,7 @@ class NovelScene extends HTMLElement {
       imgObj.draggable = false;
       
       // Das Objekt selbst muss wieder klickbar sein (pointer-events-auto)
-      imgObj.className = `${objConfig.classes} absolute pointer-events-auto transition-opacity duration-300`;
+      imgObj.className = `${objConfig.classes} absolute transition-opacity duration-300`;
       
       // Die etablierte Mathematik: 1000er Pixelwerte in cqw umrechnen
       imgObj.style.left = `${objConfig.x / 10}cqw`;
