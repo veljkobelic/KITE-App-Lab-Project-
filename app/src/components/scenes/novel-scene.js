@@ -30,8 +30,8 @@ class NovelScene extends HTMLElement {
     let events = this.novel['novelEvents'];
     this.currentEvent = events[0];
 
-    // const header = document.createElement("back-header");
-    // this.prepend(header);
+    const header = document.createElement("back-header");
+    this.prepend(header);
 
     this.createBackground();
 
