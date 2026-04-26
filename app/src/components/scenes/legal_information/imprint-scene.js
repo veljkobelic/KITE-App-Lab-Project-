@@ -1,8 +1,7 @@
-// Impressum page: load imprint block from legal-content.json, elastic scroll.
+// Impressum page: load imprint block from legal-content.json, native scroll in shell.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
-  attachElasticScroll,
   escapeHtml,
   legalPageShell,
   renderLegalSections,
@@ -28,7 +27,6 @@ class ImprintScene extends HTMLElement {
     }
 
     this.innerHTML = legalPageShell(mainHtml); // no overlay on imprint
-    attachElasticScroll(this);
   }
 }
 

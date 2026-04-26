@@ -1,4 +1,4 @@
-// Datenschutz (privacy) page: JSON content, elastic scroll, info popup overlay.
+// Datenschutz (privacy) page: JSON content, native scroll in shell, info popup overlay.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
@@ -6,7 +6,6 @@ import {
   renderDataprivacyInfoPopup,
 } from "./dataprivacy-info-popup.js";
 import {
-  attachElasticScroll,
   escapeHtml,
   legalPageShell,
   renderDataprivacyToolbar,
@@ -38,7 +37,6 @@ class DataprivacyScene extends HTMLElement {
 
     // overlayHtml is appended outside the scroll transform (see legalPageShell)
     this.innerHTML = legalPageShell(mainHtml, overlayHtml);
-    attachElasticScroll(this);
     attachDataprivacyInfoPopup(this);
   }
 }

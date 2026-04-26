@@ -4,7 +4,7 @@ import { escapeHtml } from "./legal-shared.js";
 const DEFAULT_INFO_TEXT =
   "Mit diesem Button kannst du deine App zurücksetzen. Sämtliche Daten, welche durch dein Spielen entstanden sind, werden gelöscht.";
 
-// Modal markup; must be passed as legalPageShell(..., overlayHtml) so it sits outside the transformed scroll layer
+// Modal markup; must be passed as legalPageShell(..., overlayHtml) so it sits outside the scrollable <main>
 export function renderDataprivacyInfoPopup(toolbar) {
   if (!toolbar) return "";
   const body = escapeHtml(toolbar.infoText || DEFAULT_INFO_TEXT);

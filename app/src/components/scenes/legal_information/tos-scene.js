@@ -1,8 +1,7 @@
-// Terms of use page: load nutzungsbedingungen from legal-content.json, elastic scroll.
+// Terms of use page: load nutzungsbedingungen from legal-content.json, native scroll in shell.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
-  attachElasticScroll,
   escapeHtml,
   legalPageShell,
   renderLegalSections,
@@ -28,7 +27,6 @@ class TosScene extends HTMLElement {
     }
 
     this.innerHTML = legalPageShell(mainHtml); // no overlay
-    attachElasticScroll(this);
   }
 }
 

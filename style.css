@@ -32,6 +32,12 @@
       display: none;             /* Chrome, Safari und Opera */
   }
 
+  /* Legal sub-pages: momentum + edge bounce where the browser supports it; keep scroll inside the pane */
+  .legal-scroll-viewport {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
   @keyframes breathe {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.02); }
