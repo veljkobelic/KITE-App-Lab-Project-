@@ -188,7 +188,12 @@ class NovelScene extends HTMLElement {
       
       // Die etablierte Mathematik: 1000er Pixelwerte in cqw umrechnen
       imgObj.style.left = `${objConfig.x / 10}cqw`;
-      imgObj.style.top = `${objConfig.y / 10}cqw`;
+
+      if (typeof objConfig.y === 'number') {
+        console.log("y does not equal null");
+        imgObj.style.top = `${objConfig.y / 10}cqw`;
+      }
+      
       imgObj.style.width = `${objConfig.width / 10}cqw`;
       imgObj.style.height = `${objConfig.height / 10}cqw`;
       

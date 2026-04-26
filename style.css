@@ -146,6 +146,7 @@
 
 @source inline("top-[67.1cqw]");
 @source inline("left-[8cqw]");
+@source inline("bottom-0");
 
 /* Element Sizes */
 
@@ -182,7 +183,7 @@
 @source inline("mx-[10cqw] mx-auto");
 @source inline("mt-[0.5cqw] mt-[2cqw]");
 @source inline("mb-[5%] mb-[6%] mb-[8%] mb-[12%]");
-@source inline("mb-[2cqw] mb-[3cqw] mb-[3.2cqw] mb-[5cqw] mb-[8cqw] mb-[15cqw]");
+@source inline("mb-[2cqw] mb-[3cqw] mb-[3.2cqw] mb-[5cqw] mb-[8cqw] mb-[15cqw] mb-0");
 @source inline("mr-[5%]");
 
 @source inline("ml-auto mt-auto");

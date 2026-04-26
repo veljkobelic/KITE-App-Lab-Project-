@@ -199,6 +199,9 @@
   .top-\[67\.1cqw\] {
     top: 67.1cqw;
   }
+  .bottom-0 {
+    bottom: calc(var(--spacing) * 0);
+  }
   .left-\[8cqw\] {
     left: 8cqw;
   }
@@ -285,6 +288,9 @@
   }
   .mr-\[5\%\] {
     margin-right: 5%;
+  }
+  .mb-0 {
+    margin-bottom: calc(var(--spacing) * 0);
   }
   .mb-\[2cqw\] {
     margin-bottom: 2cqw;

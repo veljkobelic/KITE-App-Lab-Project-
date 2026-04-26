@@ -2191,6 +2191,50 @@
             "description": "Du bist in Kontakt mit einer Kundin gekommen. Nachdem geklärt wurde, dass deine angebotenen Leistungen zu den Anforderungen deines Gegenübers passen, geht es nun um die Honorarverhandlung.",
             "novelColor": "#11454a",
             "novelFrameColor": "#27727f",
+            "interactiveObjects": [
+                {
+                    "id": "vordergrund_leiste",
+                    "x": 0,
+                    "y": null,
+                    "width": 1000,
+                    "height": 115,
+                    "zIndex": 45,
+                    "currentState": "default",
+                    "classes": "object-fill bottom-0",
+                    "states": {
+                        "default": "assets/Images/EventAnimations/HonorarVerhandeln/Table_FG.png"
+                    }
+                },
+                {
+                    "id": "schraenkchen",
+                    "x": 650,
+                    "y": 1510,
+                    "width": 350,
+                    "height": 175,
+                    "zIndex": 40,
+                    "currentState": "default",
+                    "classes": "object-fill",
+                    "states": {
+                        "default": "assets/Images/EventAnimations/HonorarVerhandeln/DrawerCabinet.png"
+                    }
+                },
+                {
+                    "id": "blumen_vase",
+                    "x": 735,
+                    "y": 1170,
+                    "width": 230,
+                    "height": 380,
+                    "zIndex": 41,
+                    "interaction": "sequence",
+                    "currentState": "frame_1",
+                    "classes": "pointer-events-auto",
+                    "states": {
+                        "frame_1": "assets/Images/EventAnimations/HonorarVerhandeln/Vase_1@4x.png",
+                        "frame_2": "assets/Images/EventAnimations/HonorarVerhandeln/Vase_2@4x.png",
+                        "frame_3": "assets/Images/EventAnimations/HonorarVerhandeln/Vase_3@4x.png"
+                    }
+                }
+            ],
             "novelEvents": [
                 {
                     "id": "InitialCharacterJoinsEvent001",
