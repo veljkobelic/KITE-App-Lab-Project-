@@ -15,43 +15,41 @@ class LegalInformationScene extends HTMLElement {
           <back-header class="w-full shrink-0"></back-header>
 
           <div class="min-h-0 flex-1 w-full overflow-y-auto no-scrollbar">
-            <div class="flex w-full flex-col items-center gap-8 px-24 py-9 pb-48">
+            <div class="flex w-full flex-col items-center gap-[3.2cqw] px-[9.6cqw] py-[3.6cqw] pb-[19.2cqw]">
 
-              <div class="flex w-full flex-col items-center gap-4">
+              <div class="flex w-full flex-col items-center gap-[1.6cqw]">
                 <img
                   src="assets/Images/IconsAndLogos/Icon_Legal_Big.png"
                   alt=""
-                  width="240"
-                  height="240"
-                  class="h-64 w-64 object-contain pointer-events-none select-none"
+                  class="w-[25.6cqw] aspect-square object-contain pointer-events-none select-none"
                 />
-                <h1 class="select-none text-center text-5xl font-bold tracking-tight text-[#284673]">
+                <h1 class="select-none text-center text-[4.8cqw] font-bold tracking-tight text-[#284673]">
                   Rechtliche Informationen
                 </h1>
               </div>
 
-              <div class="flex w-full flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm mb-20 mt-20">
-                <div class="flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-xl bg-white">
+              <div class="flex w-full flex-col gap-[1.6cqw] rounded-[1.6cqw] border-[0.1cqw] border-gray-100 bg-white p-[3.2cqw] shadow-sm mb-[8cqw] mt-[8cqw]">
+                <div class="flex min-h-[20cqw] w-full items-center justify-center overflow-hidden rounded-[1.2cqw] bg-white">
                   <img
                     src="assets/Images/IconsAndLogos/Logo_Sponsor.png"
-                    class="max-h-120 w-full object-contain pointer-events-none select-none"
+                    class="max-h-[48cqw] w-full object-contain pointer-events-none select-none"
                   />
                 </div>
               </div>
 
-              <div class="flex w-full flex-col gap-10">
-                <button id="btn-impressum" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+              <div class="flex w-full flex-col gap-[4cqw]">
+                <button id="btn-impressum" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-[3.2cqw] text-center text-[3cqw] font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Impressum
                 </button>
-                <button id="btn-datenschutz" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+                <button id="btn-datenschutz" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-[3.2cqw] text-center text-[3cqw] font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Datenschutz
                 </button>
-                <button id="btn-nutzung" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-8 text-center text-3xl font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
+                <button id="btn-nutzung" type="button" class="w-full cursor-pointer select-none border-0 bg-[#142b52] py-[3.2cqw] text-center text-[3cqw] font-bold uppercase tracking-wide text-white shadow-sm transition-opacity active:opacity-70">
                   Nutzungsbedingungen
                 </button>
               </div>
 
-              <div class="w-full select-none pb-2 text-center text-3xl font-medium text-[#0b1a2d]/70">
+              <div class="w-full select-none pb-[0.8cqw] text-center text-[3cqw] font-medium text-[#0b1a2d]/70">
                 Version: 1.5.1
               </div>
 

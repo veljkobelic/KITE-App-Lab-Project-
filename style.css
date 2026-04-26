@@ -342,4 +342,13 @@
 @source inline("origin-bottom");
 @source inline("origin-left");
 @source inline("inset-0");
+
+/* Legal information scenes – cqw / container-relative spacing */
+@source inline("gap-[3.2cqw] gap-[4cqw]");
+@source inline("px-[9.6cqw] py-[3.6cqw] py-[4cqw] pb-[19.2cqw] p-[2.4cqw] pb-[0.8cqw] pt-[0.8cqw] px-[4cqw] px-[8cqw] py-[2.4cqw] py-[1.6cqw]");
+@source inline("w-[25.6cqw] w-[6cqw] max-w-[83.2cqw] min-w-[28.8cqw] min-h-[20cqw] max-h-[48cqw]");
+@source inline("rounded-[1.2cqw] border-[0.1cqw] border-[0.2cqw] border-t-[0.1cqw]");
+@source inline("mb-[1.6cqw] mb-[2.4cqw] mb-[4.8cqw] mb-[6cqw] mt-[5.6cqw] mt-[6cqw] mt-[8cqw] mt-[4.8cqw]");
+@source inline("text-[7.2cqw]");
+
 @source inline("@container");

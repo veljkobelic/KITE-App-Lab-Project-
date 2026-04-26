@@ -21,7 +21,7 @@ function isSafeHref(href) {
 // One paragraph: plain string or array of text / link segments
 function renderParagraphBlock(p) {
   if (typeof p === "string") {
-    return `<p class="mb-6 text-4xl leading-tight text-[#0b1a2d]">${escapeHtml(p)}</p>`;
+    return `<p class="mb-[2.4cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${escapeHtml(p)}</p>`;
   }
   if (!Array.isArray(p)) return "";
   
@@ -36,7 +36,7 @@ function renderParagraphBlock(p) {
     })
     .join("");
     
-  return `<p class="mb-6 text-4xl leading-tight text-[#0b1a2d]">${inner}</p>`;
+  return `<p class="mb-[2.4cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${inner}</p>`;
 }
 
 // Build HTML for all sections (heading, optional lines, optional paragraphs)
@@ -44,14 +44,14 @@ export function renderLegalSections(sections) {
   if (!sections || !sections.length) return "";
   return sections
     .map((section, index) => {
-      const top = index === 0 ? "" : " mt-14";
+      const top = index === 0 ? "" : " mt-[5.6cqw]";
       const heading = section.heading
-        ? `<h2 class="mb-8 text-4xl font-bold text-[#0b1a2d]${top}">${escapeHtml(section.heading)}</h2>`
+        ? `<h2 class="mb-[3.2cqw] text-[3.6cqw] font-bold text-[#0b1a2d]${top}">${escapeHtml(section.heading)}</h2>`
         : "";
       
       let body = "";
       if (section.lines && section.lines.length) {
-        body += `<p class="mb-8 text-4xl leading-tight text-[#0b1a2d]">${section.lines.map(escapeHtml).join("<br />")}</p>`;
+        body += `<p class="mb-[3.2cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${section.lines.map(escapeHtml).join("<br />")}</p>`;
       }
       if (section.paragraphs && section.paragraphs.length) {
         body += section.paragraphs.map(renderParagraphBlock).join("");
@@ -65,15 +65,15 @@ export function renderLegalSections(sections) {
 export function renderDataprivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
-    <div class="mb-15 mt-15 flex w-full flex-row items-center justify-between">
-      <div class="h-15 w-15 shrink-0"></div>
+    <div class="mb-[6cqw] mt-[6cqw] flex w-full flex-row items-center justify-between">
+      <div class="h-[6cqw] w-[6cqw] shrink-0"></div>
       
-      <button type="button" tabindex="-1" class="cursor-default select-none rounded border border-[#0b1a2d] bg-transparent px-10 py-6 text-center text-2xl font-bold uppercase tracking-wider text-[#0b1a2d]">
+      <button type="button" tabindex="-1" class="cursor-default select-none rounded border-[0.1cqw] border-[#0b1a2d] bg-transparent px-[4cqw] py-[2.4cqw] text-center text-[2.4cqw] font-bold uppercase tracking-wider text-[#0b1a2d]">
         ${escapeHtml(toolbar.resetLabel)}
       </button>
 
       <button type="button" data-info-open aria-label="Info" class="flex shrink-0 cursor-pointer items-center justify-center transition-opacity active:opacity-70">
-        <img src="assets/Images/Buttons/Info_Circle.png" alt="" class="h-15 w-15 object-contain pointer-events-none select-none" />
+        <img src="assets/Images/Buttons/Info_Circle.png" alt="" class="h-[6cqw] w-[6cqw] object-contain pointer-events-none select-none" />
       </button>
     </div>
   `;
@@ -88,7 +88,7 @@ export function legalPageShell(mainColumnHtml, overlayHtml = "") {
         <div class="relative z-10 flex min-h-0 w-full flex-1 flex-col">
           <back-header class="w-full shrink-0"></back-header>
           <main data-legal-viewport class="min-h-0 flex-1 overflow-hidden no-scrollbar select-none">
-            <div data-legal-content class="w-full text-left will-change-transform px-24 py-10 pb-48">
+            <div data-legal-content class="w-full text-left will-change-transform px-[9.6cqw] py-[4cqw] pb-[19.2cqw]">
               ${mainColumnHtml}
             </div>
           </main>

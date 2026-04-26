@@ -17,7 +17,7 @@ class DataprivacyScene extends HTMLElement {
   async connectedCallback() {
     // Fallback HTML if fetch fails or block missing
     let mainHtml =
-      '<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-3xl leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
+      '<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-[3cqw] leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
     let overlayHtml = "";
     // data.datenschutz: title, toolbar (reset + info), sections[]
@@ -29,7 +29,7 @@ class DataprivacyScene extends HTMLElement {
         const title = escapeHtml(block.title || "Datenschutz");
         const toolbar = renderDataprivacyToolbar(block.toolbar);
         const body = renderLegalSections(block.sections);
-        mainHtml = `<h1 class="mb-12 text-center text-5xl font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbar}${body}`;
+        mainHtml = `<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbar}${body}`;
         if (block.toolbar) overlayHtml = renderDataprivacyInfoPopup(block.toolbar);
       }
     } catch (_) {

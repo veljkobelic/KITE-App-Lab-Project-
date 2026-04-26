@@ -7,12 +7,6 @@ import "./scenes/legal_information/dataprivacy-scene.js";
 import "./scenes/legal_information/imprint-scene.js";
 import "./scenes/legal_information/tos-scene.js";
 
-// Fills the app frame so scenes can use flex + min-h-0 scroll areas and a bottom footer. 
-function prepareSceneElement(el) {
-  el.classList.add("block", "h-full", "min-h-0");
-  return el;
-}
-
 class SceneManager extends HTMLElement {
   
   constructor() {
@@ -29,7 +23,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clear_scene(event)});
     this.addEventListener("sm-back", () => { this.switch_to_last_scene() });
 
-    const startScene = prepareSceneElement(document.createElement("start-scene"));
+    const startScene = document.createElement("start-scene");
     this.appendChild(startScene);
     
     // Add initial scene to history (last item is always the current scene)
@@ -41,7 +35,7 @@ class SceneManager extends HTMLElement {
     console.log(`Registered switch_scene event: Switching to "${sceneName}"`);
 
     if (event.detail && typeof event.detail.scene === 'string') {
-      const newScene = prepareSceneElement(document.createElement(event.detail.scene));
+      const newScene = document.createElement(event.detail.scene);
       newScene.args = event.detail.args;
 
       // Push the new scene to the history stack
@@ -65,7 +59,7 @@ class SceneManager extends HTMLElement {
       
        // Create and load the previous scene
       const lastSceneData = this.sceneHistory[this.sceneHistory.length - 1]; 
-      const newScene = prepareSceneElement(document.createElement(lastSceneData.scene.toLowerCase()));
+      const newScene = document.createElement(lastSceneData.scene.toLowerCase());
       newScene.args = lastSceneData.args;
       this.replaceChildren(newScene);
       
