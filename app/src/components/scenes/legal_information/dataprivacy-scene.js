@@ -1,11 +1,9 @@
-// Datenschutz (privacy) page: JSON content, native scroll in shell, info popup overlay.
+// Datenschutz (privacy) page: JSON content; drag scroll + settings-style info popup.
 import "../../headers/back-header.js";
 import "../../footer.js";
+import { attachDataprivacyInfoPopup } from "./dataprivacy-info-popup.js";
 import {
-  attachDataprivacyInfoPopup,
-  renderDataprivacyInfoPopup,
-} from "./dataprivacy-info-popup.js";
-import {
+  attachLegalDragScroll,
   escapeHtml,
   legalPageShell,
   renderDataprivacyToolbar,
@@ -18,7 +16,7 @@ class DataprivacyScene extends HTMLElement {
     let mainHtml =
       '<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-[3cqw] leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
-    let overlayHtml = "";
+    let toolbar = null;
     // data.datenschutz: title, toolbar (reset + info), sections[]
     try {
       const res = await fetch("assets/json/legal-content.json");
@@ -26,18 +24,18 @@ class DataprivacyScene extends HTMLElement {
       const block = data.datenschutz;
       if (block) {
         const title = escapeHtml(block.title || "Datenschutz");
-        const toolbar = renderDataprivacyToolbar(block.toolbar);
+        const toolbarRow = renderDataprivacyToolbar(block.toolbar);
         const body = renderLegalSections(block.sections);
-        mainHtml = `<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbar}${body}`;
-        if (block.toolbar) overlayHtml = renderDataprivacyInfoPopup(block.toolbar);
+        mainHtml = `<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbarRow}${body}`;
+        toolbar = block.toolbar;
       }
     } catch (_) {
       // keep fallback
     }
 
-    // overlayHtml is appended outside the scroll transform (see legalPageShell)
-    this.innerHTML = legalPageShell(mainHtml, overlayHtml);
-    attachDataprivacyInfoPopup(this);
+    this.innerHTML = legalPageShell(mainHtml);
+    attachLegalDragScroll(this);
+    attachDataprivacyInfoPopup(this, toolbar);
   }
 }
 

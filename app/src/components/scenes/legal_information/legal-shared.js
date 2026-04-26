@@ -1,4 +1,6 @@
-// Shared helpers for legal sub-pages: safe HTML from JSON, layout shell, Datenschutz toolbar, native scroll.
+// Shared helpers for legal sub-pages: safe HTML from JSON, layout shell, Datenschutz toolbar, drag scroll.
+
+import { addDragScrolling } from "../../../drag-scrolling.js";
 
 // Link styling inside rendered legal paragraphs
 const MAIN_LINK_CLASS = "text-blue-700 underline break-words";
@@ -68,7 +70,7 @@ export function renderDataprivacyToolbar(toolbar) {
     <div class="mb-[6cqw] mt-[6cqw] flex w-full flex-row items-center justify-between">
       <div class="h-[6cqw] w-[6cqw] shrink-0"></div>
       
-      <button type="button" tabindex="-1" class="cursor-default select-none rounded border-[0.1cqw] border-[#0b1a2d] bg-transparent px-[4cqw] py-[2.4cqw] text-center text-[2.4cqw] font-bold uppercase tracking-wider text-[#0b1a2d]">
+      <button type="button" tabindex="-1" class="cursor-default select-none rounded border-[0.1cqw] border-[#0b1a2d] bg-transparent px-[4cqw] py-[3.2cqw] text-center text-[2.4cqw] font-bold uppercase tracking-wider text-[#0b1a2d]">
         ${escapeHtml(toolbar.resetLabel)}
       </button>
 
@@ -79,21 +81,27 @@ export function renderDataprivacyToolbar(toolbar) {
   `;
 }
 
-// Outer layout: backgrounds, back header, scroll column; optional overlay HTML after main (e.g. modal)
-export function legalPageShell(mainColumnHtml, overlayHtml = "") {
+// Outer layout: backgrounds, back header, scroll column, empty popup host (see dataprivacy-info-popup.js)
+export function legalPageShell(mainColumnHtml) {
   return `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
         <div class="pointer-events-none absolute inset-0 bg-bright bg-cover"></div>
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/40 to-transparent"></div>
         <div class="relative z-10 flex min-h-0 w-full flex-1 flex-col">
           <back-header class="w-full shrink-0"></back-header>
-          <main data-legal-viewport class="legal-scroll-viewport min-h-0 flex-1 overflow-y-auto overflow-x-hidden no-scrollbar">
+          <main id="legal-scroll-container" class="min-h-0 flex-1 w-full overflow-x-hidden overflow-y-scroll no-scrollbar">
             <div data-legal-content class="w-full text-left px-[9.6cqw] py-[4cqw] pb-[19.2cqw]">
               ${mainColumnHtml}
             </div>
           </main>
         </div>
-        ${overlayHtml}
+        <div id="legal-popup-container" class="pointer-events-none absolute inset-0 z-50"></div>
       </div>
     `;
+}
+
+/** Mouse drag-to-scroll on the legal main column (same helper as settings-scene). */
+export function attachLegalDragScroll(rootEl) {
+  const scrollBox = rootEl.querySelector("#legal-scroll-container");
+  if (scrollBox) addDragScrolling(scrollBox);
 }

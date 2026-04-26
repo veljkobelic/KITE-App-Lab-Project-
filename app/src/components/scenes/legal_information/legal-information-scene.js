@@ -1,7 +1,7 @@
 import "../../headers/back-header.js";
 import "../../footer.js";
 
-// Legal hub: entry point with links to Impressum, Datenschutz, Nutzungsbedingungen (native scroll).
+// Legal hub: entry point with links to Impressum, Datenschutz, Nutzungsbedingungen; footer inside z-10 column like settings.
 
 class LegalInformationScene extends HTMLElement {
   connectedCallback() {
@@ -55,9 +55,9 @@ class LegalInformationScene extends HTMLElement {
 
             </div>
           </div>
-        </div>
 
-        <main-footer active-scene="novel-selector"></main-footer>
+          <main-footer active-scene="novel-selector"></main-footer>
+        </div>
       </div>
     `;
 

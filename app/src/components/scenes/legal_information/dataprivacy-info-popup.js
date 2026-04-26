@@ -1,57 +1,57 @@
-import { escapeHtml } from "./legal-shared.js";
+// Datenschutz info popup: same layout/behavior as settings-scene.js popup (different copy).
 
-// Shown when toolbar.infoText is missing (German copy from product spec)
 const DEFAULT_INFO_TEXT =
   "Mit diesem Button kannst du deine App zurücksetzen. Sämtliche Daten, welche durch dein Spielen entstanden sind, werden gelöscht.";
 
-// Modal markup; must be passed as legalPageShell(..., overlayHtml) so it sits outside the scrollable <main>
-export function renderDataprivacyInfoPopup(toolbar) {
-  if (!toolbar) return "";
-  const body = escapeHtml(toolbar.infoText || DEFAULT_INFO_TEXT);
+/** @param {unknown} toolbar */
+function createDataprivacyInfoPopup(toolbar) {
+  if (!toolbar) return null;
 
-  return `
-    <div data-info-modal hidden aria-hidden="true" class="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center p-[2.4cqw] bg-white/80">
-
-      <div role="dialog" aria-modal="true" aria-labelledby="datenschutz-info-title" class="flex w-full max-w-[83.2cqw] flex-col rounded-[1.6cqw] bg-[#0B1A2D] px-[4cqw] py-[4cqw] text-white shadow-2xl">
-
-        <h2 id="datenschutz-info-title" class="mb-[1.6cqw] select-none text-center text-[3.6cqw] font-bold tracking-widest text-white">INFORMATION</h2>
-
-        <hr class="mb-[3.2cqw] border-0 border-t-[0.1cqw] border-white opacity-90" />
-
-        <p class="pt-[0.8cqw] select-none text-center text-[3cqw] leading-relaxed text-white">${body}</p>
-
-        <div class="mt-[4.8cqw] flex shrink-0 justify-center">
-          <button type="button" data-info-ok class="min-w-[28.8cqw] cursor-pointer select-none border-[0.2cqw] border-white bg-transparent px-[8cqw] py-[1.6cqw] text-center text-[3cqw] font-bold tracking-wide text-white transition-opacity active:opacity-70">OK</button>
-        </div>
-
+  const popup = document.createElement("div");
+  popup.className =
+    "col-start-1 row-start-1 w-full h-full bg-white/50 flex items-center justify-center";
+  popup.innerHTML = `
+      <div class="w-[85cqw] h-[43cqw] rounded-[2cqw] bg-[#132034] flex flex-col items-center">
+        <div class="w-[80cqw] text-white text-[5cqw] text-center p-[2cqw] border-b-[0.5cqw] mb-[5cqw]">INFORMATION</div>
+        <p id="popup-information-text" class="w-[80cqw] h-[40cqw] text-white text-[3cqw]"></p>
+        <div id="popup-button" class="w-[30cqw] h-[20cqw] border-[0.2cqw] flex items-center justify-center text-[3cqw] text-white mt-[2cqw] mb-[2cqw]">OK</div>
       </div>
-    </div>
-  `;
+    `;
+
+  const text = String((toolbar && toolbar.infoText) || DEFAULT_INFO_TEXT);
+  const textEl = popup.querySelector("#popup-information-text");
+  if (textEl) textEl.textContent = text;
+
+  return popup;
 }
 
-// Wire [data-info-open] (toolbar icon) and OK; backdrop clicks do not close (only OK)
-export function attachDataprivacyInfoPopup(rootEl) {
-  const modal = rootEl.querySelector("[data-info-modal]");
+/** Uses #legal-popup-container from legalPageShell (settings-style show/hide). */
+export function attachDataprivacyInfoPopup(rootEl, toolbar) {
+  const popup = createDataprivacyInfoPopup(toolbar);
+  if (!popup) return;
+
+  const popupContainer = rootEl.querySelector("#legal-popup-container");
+  if (!popupContainer) return;
+
+  const hidePopup = () => {
+    popupContainer.replaceChildren();
+    popupContainer.classList.add("pointer-events-none");
+  };
+
+  const showPopup = () => {
+    popupContainer.replaceChildren(popup);
+    popupContainer.classList.remove("pointer-events-none");
+  };
+
+  popup.querySelector("#popup-button")?.addEventListener("click", () => {
+    hidePopup();
+  });
+
   const openBtn = rootEl.querySelector("[data-info-open]");
-  const okBtn = rootEl.querySelector("[data-info-ok]");
-  if (!modal || !openBtn || !okBtn) return;
-
-  const close = () => {
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-  };
-
-  const open = () => {
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-  };
-
-  openBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    open();
-  });
-  okBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    close();
-  });
+  if (openBtn) {
+    openBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showPopup();
+    });
+  }
 }

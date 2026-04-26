@@ -1,7 +1,8 @@
-// Terms of use page: load nutzungsbedingungen from legal-content.json, native scroll in shell.
+// Terms of use page: load nutzungsbedingungen from legal-content.json; shell uses drag-scrolling.js on main.
 import "../../headers/back-header.js";
 import "../../footer.js";
 import {
+  attachLegalDragScroll,
   escapeHtml,
   legalPageShell,
   renderLegalSections,
@@ -27,6 +28,7 @@ class TosScene extends HTMLElement {
     }
 
     this.innerHTML = legalPageShell(mainHtml); // no overlay
+    attachLegalDragScroll(this);
   }
 }
 
