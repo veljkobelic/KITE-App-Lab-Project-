@@ -28,7 +28,7 @@ class StartScene extends HTMLElement {
       const sm = document.querySelector('scene-manager');
       if (sm) {
         try {
-          const response = await fetch("assets/novels.json");
+          const response = await fetch("assets/json/novels.json");
           const data = await response.json();
           const einstiegNovel = data.visualNovels.find(novel => novel.name === "Einstieg");
 
