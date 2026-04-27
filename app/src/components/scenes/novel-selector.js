@@ -179,7 +179,7 @@ class NovelSelector extends HTMLElement {
         const w = 29.6; // 296/10
         const h = 26.6; // 266/10
 
-        // Orange bookmark (bookmark_70): CSS mask in .hex-remembered-bookmark, not inside SVG
+        // Remembered marker: .hex-remembered-bookmark uses bookmark_sign.png (not inside SVG)
         const rememberedBookmark = (!isInfo && this.isRemembered(novel.name))
             ? '<div class="hex-remembered-bookmark" role="presentation"></div>'
             : '';
@@ -206,7 +206,7 @@ class NovelSelector extends HTMLElement {
         `;
     }
 
-    // Add or remove the orange bookmark for one hex (DOM matches createHex: after svg, before title)
+    // Add or remove the hex bookmark (DOM matches createHex: after svg, before title)
     refreshHexRememberBookmark = (novelName) => {
         const hex = this.querySelector(`#novel-hexes [data-id="${CSS.escape(novelName)}"]`);
         if (!hex) return;
