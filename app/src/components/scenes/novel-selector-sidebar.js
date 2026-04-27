@@ -6,14 +6,14 @@ class NovelSelectorSidebar extends HTMLElement {
 
         console.log("Added New Novel Selector Component");
 
-        let response = await fetch("assets/novels.json");
+        let response = await fetch("assets/json/novels.json");
         let data = await response.json();
         this.novels = data['visualNovels'].filter(novel => novel.name != "Einstieg");
 
         // HTML for the list
         const novelItemsHtml = this.novels.map(novel => `
-            <div data-id="${novel.name}" class="novel-item w-full text-center py-8 transition-colors border-b-4 border-[#0b1a2d]">
-                <span class="select-none text-5xl font-semibold text-gray-900 tracking-tight">
+            <div data-id="${novel.name}" class="novel-item w-full text-center py-[3.2cqw] transition-colors border-b-[0.5cqw] border-[#0b1a2d]">
+                <span class="text-[4.8cqw] font-semibold text-gray-900 tracking-tight">
                     ${novel.title}
                 </span>
             </div>
@@ -23,15 +23,16 @@ class NovelSelectorSidebar extends HTMLElement {
         this.innerHTML = `
             <div class="flex flex-col items-center justify-center h-full w-full bg-bright bg-cover">
                 <closing-header></closing-header>
-                <div class="w-full h-full p-15">
+                <div class="w-full h-[160cqw] p-[6cqw]">
                     
-                    <h1 class="select-none text-5xl font-semibold text-center mt-5 mb-20 tracking-tight text-[#0b1a2d]">
+                    <h1 class="text-[4.8cqw] font-semibold text-center mt-[2cqw] mb-[8cqw] tracking-tight text-[#0b1a2d]">
                         NOVELS
                     </h1>
                     
                     ${novelItemsHtml}
 
-                </div> 
+                </div>
+                <main-footer active-scene="novel-selector"></main-footer>
             </div>
         `;
 
