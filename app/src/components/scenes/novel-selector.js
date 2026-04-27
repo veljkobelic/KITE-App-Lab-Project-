@@ -20,6 +20,9 @@ const velocityDragFactor = 5;
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
 const hexSizeX = 306;
 
+/** Same storage approach as settings-scene: sessionStorage survives refresh in this tab. */
+const REMEMBERED_NOVELS_STORAGE_KEY = 'rememberedNovels';
+
 class NovelSelector extends HTMLElement {
     
     bg_pos = 0;
@@ -27,10 +30,35 @@ class NovelSelector extends HTMLElement {
     startX; scrollLeft;
     scrollingVelocity = 0;
 
-    // Session-only set of remembered novel names (lost on scene change / reload)
     rememberedNovels = new Set();
 
     isRemembered = (novelName) => this.rememberedNovels.has(novelName);
+
+    loadRememberedNovels() {
+        const raw = sessionStorage.getItem(REMEMBERED_NOVELS_STORAGE_KEY);
+        if (raw == null) {
+            return;
+        }
+        try {
+            const names = JSON.parse(raw);
+            if (!Array.isArray(names)) {
+                return;
+            }
+            const valid = new Set(this.novels.map((n) => n.name));
+            this.rememberedNovels = new Set(
+                names.filter((n) => typeof n === 'string' && valid.has(n)),
+            );
+        } catch {
+            /* ignore corrupt storage */
+        }
+    }
+
+    persistRememberedNovels() {
+        sessionStorage.setItem(
+            REMEMBERED_NOVELS_STORAGE_KEY,
+            JSON.stringify([...this.rememberedNovels]),
+        );
+    }
 
     toggleRemembered = (novelName) => {
         if (this.rememberedNovels.has(novelName)) {
@@ -38,10 +66,12 @@ class NovelSelector extends HTMLElement {
         } else {
             this.rememberedNovels.add(novelName);
         }
+        this.persistRememberedNovels();
     }
 
     async connectedCallback() {
         await this.loadNovels();
+        this.loadRememberedNovels();
         this.renderHTML();
         this.addEventListeners();
         this.moveElements();
@@ -65,20 +95,23 @@ class NovelSelector extends HTMLElement {
 
         // base structure
         this.innerHTML = 
-        `<navigation-header></navigation-header>
-        <div id=bg-2 class="w-full h-full bg-panorama-landschaft overflow-hidden bg-[length:auto_100%] bg-repeat-x">
-            <div id=bg-1 class="w-full h-full bg-panorama relative overflow-hidden bg-[length:auto_100%] bg-repeat-x">
-                <div id="novel-hexes" class="absolute inset-0 w-full h-full">
-                    ${novelItemsHtml}
-                </div>
-                
-                <div id="bubble" class="absolute left-[8cqw] top-[67.1cqw] w-[84cqw] pointer-events-auto z-50">
-                </div>
+        `
+        <div class="flex flex-col">
+            <navigation-header></navigation-header>
+            <div id=bg-2 class="w-full h-[160cqw] bg-panorama-landschaft overflow-hidden bg-[length:auto_100%] bg-repeat-x">
+                <div id=bg-1 class="w-full h-full bg-panorama relative overflow-hidden bg-[length:auto_100%] bg-repeat-x">
+                    <div id="novel-hexes" class="absolute inset-0 w-full h-full">
+                        ${novelItemsHtml}
+                    </div>
+                    
+                    <div id="bubble" class="absolute left-[8cqw] top-[67.1cqw] w-[84cqw] pointer-events-auto z-50">
+                    </div>
 
-                ${infoHex}
+                    ${infoHex}
+                </div>
             </div>
-        </div>
-        <main-footer active-scene="novel-selector"><main-footer>`;
+            <main-footer active-scene="novel-selector"><main-footer>
+        </div>`;
 
         let hexes = this.querySelector('#novel-hexes').children;
         this.firstHexPos = 0;
@@ -153,7 +186,7 @@ class NovelSelector extends HTMLElement {
 
         return `
             <div ${isInfo ? 'id="InfoHex"' : `data-id="${novel.name}"`}
-                class="absolute flex items-center justify-center cursor-pointer"
+                class="absolute flex items-center justify-center"
                 style="left: ${left}cqw; top: ${top}cqw; width: ${w}cqw; height: ${h}cqw;"
             >
                 <svg viewBox="0 0 296 266" class="absolute inset-0 w-full h-full z-0 overflow-visible">
@@ -234,14 +267,14 @@ class NovelSelector extends HTMLElement {
                     style = "background-color: ${novel.novelColor}"
                 >
                     <!-- Text-Inhalt -->
-                    <p class="text-[3cqw] p-[3.2cqw] font-semibold leading-normal mb-[3.2cqw] select-none text-center">
+                    <p class="text-[3cqw] p-[3.2cqw] font-semibold leading-normal mb-[3.2cqw] text-center">
                         ${novel.description}
                     </p>
 
                     <!-- Button-Leiste -->
                     <div class="flex gap-[2.5cqw] justify-center mb-[2cqw]">
                         
-                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-[6cqw] w-[24cqw] font-bold text-[2.4cqw] pl-[6.4cqw] flex items-center select-none"
+                        <div id="play-button" class="button-play bg-contain bg-no-repeat object-contain h-[6cqw] w-[24cqw] font-bold text-[2.4cqw] pl-[6.4cqw] flex items-center"
                             style="color:${novel.novelColor}"
                         >
                             SPIELEN
