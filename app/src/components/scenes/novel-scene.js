@@ -31,7 +31,7 @@ class NovelScene extends HTMLElement {
     this.currentEvent = events[0];
 
     const header = document.createElement("back-header");
-    header.addEventListener('click', (e) => {
+    header.addEventListener('sm-back', (e) => {
         e.preventDefault(); 
         e.stopPropagation();
         this.togglePauseMenu(true);
@@ -172,16 +172,16 @@ class NovelScene extends HTMLElement {
     this.classList.add('relative');
     this.pauseOverlay = document.createElement('div');
     
-    this.pauseOverlay.className = "absolute inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden flex-col items-center justify-center p-[2cqw] transition-opacity duration-300";
+    this.pauseOverlay.className = "absolute inset-0 bg-black/50 z-[100] hidden p-[4cqw] transition-opacity duration-300";
 
     const modal = document.createElement('div');
-    modal.className = "text-white rounded-[1.2cqw] p-[2.4cqw] w-[90%] flex flex-col gap-[2.4cqw] font-sans";
+    modal.className = "absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-white rounded-[3cqw] p-[6cqw] w-[80%] flex flex-col gap-[4cqw] font-sans";
     modal.style.backgroundColor = this.novel['novelColor'];
 
     // Titel
     const title = document.createElement('h2');
     title.innerText = "Was möchtest du tun?";
-    title.className = "text-[1.8cqw] font-bold mb-[0.8cqw]";
+    title.className = "text-[3cqw] mb-[1.6cqw]";
     modal.appendChild(title);
 
     // Die Beschreibungstexte
@@ -193,17 +193,18 @@ class NovelScene extends HTMLElement {
     ];
 
     const descContainer = document.createElement('div');
-    descContainer.className = "flex flex-col gap-[1.6cqw] text-[1.4cqw] leading-relaxed";
+    descContainer.className = "flex flex-col gap-[3cqw] text-[3cqw]";
     descriptions.forEach(desc => {
         const p = document.createElement('p');
-        p.innerHTML = `<span class="font-bold">${desc.label}</span>${desc.text}`;
+        p.className = "mb-[2.4cqw]";
+        p.innerHTML = `<span class="font-bold leading-relaxed">${desc.label}</span>${desc.text}`;
         descContainer.appendChild(p);
     });
     modal.appendChild(descContainer);
 
     // Das 2x2 Button-Grid
     const btnContainer = document.createElement('div');
-    btnContainer.className = "grid grid-cols-2 gap-[1.2cqw] mt-[1.6cqw]";
+    btnContainer.className = "grid grid-cols-2 gap-[2.5cqw] mt-[2cqw]";
 
     // Hilfsfunktion zur Generierung der Buttons (verhindert Code-Duplikation)
     const createBtn = (text, isPrimary, onClickAction) => {
@@ -212,26 +213,26 @@ class NovelScene extends HTMLElement {
         // isPrimary steuert das Design (Weißer Hintergrund vs. Transparenter Hintergrund mit Rand)
         if (isPrimary) {
             // Weißer Button mit farbigem Text
-            btn.className = "py-[1.2cqw] px-[0.8cqw] rounded-[0.4cqw] font-bold text-[1.2cqw] text-center uppercase border-[0.3cqw] bg-white";
+            btn.className = "py-[1.6cqw] px-[0.8cqw] rounded-[0.6cqw] font-bold text-[2.4cqw] text-center border-[0.3cqw] border-white bg-white";
             btn.style.color = this.novel['novelColor'];
         } else {
             // Transparenter Button mit weißem Rand und Text
-            btn.className = "py-[1.2cqw] px-[0.8cqw] rounded-[0.4cqw] font-bold text-[1.2cqw] text-center uppercase border-[0.3cqw] text-white border-white bg-transparent";
+            btn.className = "py-[1.6cqw] px-[0.8cqw] rounded-[0.6cqw] font-bold text-[2.4cqw] text-center border-[0.3cqw] text-white border-white bg-transparent";
         }
         btn.addEventListener('click', onClickAction);
         return btn;
     };
 
     // Routing und Logik der Buttons anbinden
-    btnContainer.appendChild(createBtn("Weiterspielen", true, () => this.togglePauseMenu(false)));
-    btnContainer.appendChild(createBtn("Pausieren", false, () => console.log("Logik für Pausieren fehlt noch")));
-    btnContainer.appendChild(createBtn("Abbrechen", false, () => 
+    btnContainer.appendChild(createBtn("WEITERSPIELEN", true, () => this.togglePauseMenu(false)));
+    btnContainer.appendChild(createBtn("PAUSIEREN", false, () => console.log("Logik für Pausieren fehlt noch")));
+    btnContainer.appendChild(createBtn("ABBRECHEN", false, () => 
       this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "novel-selector"
           },
           bubbles : true}))));
-    btnContainer.appendChild(createBtn("Abschließen", false, () => 
+    btnContainer.appendChild(createBtn("ABSCHLIEßEN", false, () => 
       this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "novel-selector"
@@ -249,11 +250,11 @@ class NovelScene extends HTMLElement {
     if (show) {
       // Menü anzeigen
       this.pauseOverlay.classList.remove('hidden');
-      this.pauseOverlay.classList.add('flex');
+      this.pauseOverlay.classList.add('block');
     } else {
       // Menü verstecken
       this.pauseOverlay.classList.add('hidden');
-      this.pauseOverlay.classList.remove('flex');
+      this.pauseOverlay.classList.remove('block');
     }
   }
 
