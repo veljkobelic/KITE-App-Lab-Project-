@@ -442,6 +442,9 @@
   .max-w-\[90\%\] {
     max-width: 90%;
   }
+  .max-w-none {
+    max-width: none;
+  }
   .flex-1 {
     flex: 1;
   }

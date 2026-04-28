@@ -158,7 +158,7 @@
 @source inline("w-0 w-full");
 @source inline("w-[32.4%] w-[64%] w-[68%] w-[80%] w-[90%]");
 @source inline("w-[6cqw] w-[24cqw] w-[30cqw] w-[40cqw] w-[80cqw] w-[84cqw] w-[85cqw]");
-@source inline("max-w-[90%]");
+@source inline("max-w-[90%] max-w-none");
 
 
 @source inline("p-[1cqw] p-[2cqw] pb-[3cqw] p-[3.2cqw] p-[5cqw] p-[6cqw] p-[12cqw]");
