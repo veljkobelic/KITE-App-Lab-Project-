@@ -192,13 +192,25 @@ class NovelScene extends HTMLElement {
     title.className = "text-[3cqw] mb-[1.6cqw]";
     modal.appendChild(title);
 
-    // Die Beschreibungstexte
+    // Prüfen, ob es sich um die Einstiegsnovel handelt
+    const isIntro = this.novel['disablePauseMenu'] === true;
+
+    // 2. Die Beschreibungen bedingt aufbauen
     const descriptions = [
-        { label: "Weiterspielen:", text: " Die Story fortsetzen." },
-        { label: "Pausieren:", text: " Später an dieser Stelle weitermachen." },
-        { label: "Abbrechen:", text: " Die Story ohne Speicherung abbrechen." },
-        { label: "Abschließen:", text: " Die Story hier beenden und als abgeschlossen werten." }
+        { label: "Weiterspielen:", text: " Die Story fortsetzen." }
     ];
+    
+    // Pausieren nur hinzufügen, wenn es NICHT das Intro ist
+    if (!isIntro) {
+        descriptions.push({ label: "Pausieren:", text: " Später an dieser Stelle weitermachen." });
+    }
+
+    descriptions.push({ label: "Abbrechen:", text: " Die Story ohne Speicherung abbrechen." });
+
+    // Abschließen nur hinzufügen, wenn es NICHT das Intro ist
+    if (!isIntro) {
+        descriptions.push({ label: "Abschließen:", text: " Die Story hier beenden und als abgeschlossen werten." });
+    }
 
     const descContainer = document.createElement('div');
     descContainer.className = "flex flex-col gap-[3cqw] text-[3cqw]";
@@ -231,21 +243,24 @@ class NovelScene extends HTMLElement {
         return btn;
     };
 
-    // Routing und Logik der Buttons anbinden
-    btnContainer.appendChild(createBtn("WEITERSPIELEN", true, () => this.togglePauseMenu(false)));
-    btnContainer.appendChild(createBtn("PAUSIEREN", false, () => console.log("Logik für Pausieren fehlt noch")));
-    btnContainer.appendChild(createBtn("ABBRECHEN", false, () => 
+    // 4. Die Buttons bedingt rendern
+    btnContainer.appendChild(createBtn("Weiterspielen", true, () => this.togglePauseMenu(false)));
+
+    if (!isIntro) {
+        btnContainer.appendChild(createBtn("Pausieren", false, () => console.log("Logik für Pausieren")));
+    }
+    
+    btnContainer.appendChild(createBtn("Abbrechen", false, () => 
       this.dispatchEvent(new CustomEvent("sm-switch-scene", {
-          detail: {
-            scene : "novel-selector"
-          },
+          detail: { scene : "novel-selector" },
           bubbles : true}))));
-    btnContainer.appendChild(createBtn("ABSCHLIEßEN", false, () => 
-      this.dispatchEvent(new CustomEvent("sm-switch-scene", {
-          detail: {
-            scene : "novel-selector"
-          },
-          bubbles : true}))));
+          
+    if (!isIntro) {
+        btnContainer.appendChild(createBtn("Abschließen", false, () => 
+          this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+              detail: { scene : "novel-selector" },
+              bubbles : true}))));
+    }
 
     modal.appendChild(btnContainer);
     this.pauseOverlay.appendChild(modal);
