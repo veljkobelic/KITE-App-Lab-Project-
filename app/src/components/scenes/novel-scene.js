@@ -45,6 +45,22 @@ class NovelScene extends HTMLElement {
 
     this.renderInteractiveObjects();
 
+    console.log("Test...")
+
+    if(this.novel['disablePauseMenu'] !== true) {
+      console.log("Novel is not the intro novel")
+      this.createContinueMenu();
+      this.toggleContinueMenu(false);
+
+      // For testing
+      const debugHasSavedState = true;
+
+      if (debugHasSavedState) {
+          this.toggleContinueMenu(true);
+      } else {
+          this.resolveCurrentEvent();
+      }
+    } else {
     this.resolveCurrentEvent();
   }
 
