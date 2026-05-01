@@ -8,4 +8,4 @@ This is a lightweight, web-based Visual Novel application. The project prioritiz
 - The app should work in every browser and on every mobile phone.
 - Use Tailwind CSS classes for all styling.
 - When adding new tailwind classes, ensure they are compatible with the `@source inline(...)` pattern used in the project's `style.css`.
-- Code Style: Use clean, readable JavaScript with simple English comments. (Using // instead of /*)
+- Code Style: Use clean, readable JavaScript and do not delete any comments in the code.

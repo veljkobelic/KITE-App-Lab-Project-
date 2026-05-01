@@ -107,15 +107,15 @@
     @apply bg-[url(assets/Images/Buttons/button_play.png)]
   }
 
-  .button-remember {
+  .button-bookmark {
     @apply bg-[url(assets/Images/Buttons/Button_Remeber.png)]
   }
 
-  .button-forget {
+  .button-unbookmark {
     @apply bg-[url(assets/Images/Buttons/Button_Forget.png)]
   }
 
-  .hex-remembered-bookmark {
+  .hex-bookmarked-marker {
     @apply pointer-events-none absolute z-20 top-[1cqw] left-1/2 w-[8cqw] h-[8cqw] translate-x-[calc(-50%+3.5cqw)] bg-contain bg-no-repeat bg-top bg-[url(assets/Images/FoundersBubble/bookmark_sign.png)];
   }
 }
@@ -178,7 +178,7 @@
 @source inline("py-2 py-3 py-4 py-5 py-6 py-7 py-8 py-9 py-10 py-12 py-14 py-20");
 @source inline("py-[1.6cqw] py-[2.4cqw] py-[3cqw] py-[3.2cqw] py-[3.6cqw] py-[4cqw]");
 @source inline("pt-2 pt-10 pt-30 pt-[0.8cqw] pt-[11cqw]");
-@source inline("pb-2 pb-4 pb-5 pb-8 pb-10 pb-15 pb-48 pb-[0.8cqw] pb-[2cqw] pb-[3cqw] pb-[19.2cqw]");
+@source inline("pb-2 pb-4 pb-5 pb-8 pb-10 pb-15 pb-48 pb-[0.8cqw] pb-[2cqw] pb-[3cqw] pb-[19.2cqw] pb-[24cqw]");
 @source inline("pl-16 pl-[6.4cqw]");
 
 @source inline("w-0 w-full");
