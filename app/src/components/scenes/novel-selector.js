@@ -1,6 +1,8 @@
 import '../headers/navigation-header.js';
 import '../footer.js'
 
+import { rememberedNovelStore } from '../../store.js';
+
 const viewportSize = 1000;
 
 const hexXDiff = 380;
@@ -20,9 +22,6 @@ const velocityDragFactor = 5;
 // This Variable does not influence the size of Hexagons, but is a representation of a Hexagons size for scrolling calculations
 const hexSizeX = 306;
 
-/** Same storage approach as settings-scene: sessionStorage survives refresh in this tab. */
-const REMEMBERED_NOVELS_STORAGE_KEY = 'rememberedNovels';
-
 class NovelSelector extends HTMLElement {
     
     bg_pos = 0;
@@ -34,44 +33,13 @@ class NovelSelector extends HTMLElement {
 
     isRemembered = (novelName) => this.rememberedNovels.has(novelName);
 
-    loadRememberedNovels() {
-        const raw = sessionStorage.getItem(REMEMBERED_NOVELS_STORAGE_KEY);
-        if (raw == null) {
-            return;
-        }
-        try {
-            const names = JSON.parse(raw);
-            if (!Array.isArray(names)) {
-                return;
-            }
-            const valid = new Set(this.novels.map((n) => n.name));
-            this.rememberedNovels = new Set(
-                names.filter((n) => typeof n === 'string' && valid.has(n)),
-            );
-        } catch {
-            /* ignore corrupt storage */
-        }
-    }
-
-    persistRememberedNovels() {
-        sessionStorage.setItem(
-            REMEMBERED_NOVELS_STORAGE_KEY,
-            JSON.stringify([...this.rememberedNovels]),
-        );
-    }
-
     toggleRemembered = (novelName) => {
-        if (this.rememberedNovels.has(novelName)) {
-            this.rememberedNovels.delete(novelName);
-        } else {
-            this.rememberedNovels.add(novelName);
-        }
-        this.persistRememberedNovels();
+        rememberedNovelStore.toggle(this.rememberedNovels, novelName);
     }
 
     async connectedCallback() {
         await this.loadNovels();
-        this.loadRememberedNovels();
+        this.rememberedNovels = rememberedNovelStore.load(this.novels.map((n) => n.name));
         this.renderHTML();
         this.addEventListeners();
         this.moveElements();
