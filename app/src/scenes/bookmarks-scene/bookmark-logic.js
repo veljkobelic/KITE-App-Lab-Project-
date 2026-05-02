@@ -1,4 +1,4 @@
-import { bookmarkedNovelStore } from "../../store.js";
+import { bookmarkedNovelStore } from "../../services/store-service.js";
 
 // Bookmark hex width and height in cqw
 export const BOOKMARK_HEX_W_CQW = 29.6;

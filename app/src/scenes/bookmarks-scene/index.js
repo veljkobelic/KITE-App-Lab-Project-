@@ -1,5 +1,5 @@
-import "../../headers/back-header.js";
-import "../../footer.js";
+import "../../shared-components/headers/back-header.js";
+import "../../shared-components/footer.js";
 import {
   BOOKMARK_HEX_W_CQW,
   BOOKMARK_HEX_H_CQW,
