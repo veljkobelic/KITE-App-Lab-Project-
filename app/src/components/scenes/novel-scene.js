@@ -1,4 +1,5 @@
 import "../dialogue-list.js"
+import "../character-box.js"
 import "../headers/back-header.js"
 
 class NovelScene extends HTMLElement {
@@ -6,7 +7,8 @@ class NovelScene extends HTMLElement {
   constructor() {
     super();
     this.dialogueList = document.createElement("dialogue-list");
-    this.dialogueList.classList.add("h-1/2", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden");
+    this.dialogueList.classList.add("h-[84cqw]", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden");
+
   }
 
   novel = {};
@@ -21,7 +23,7 @@ class NovelScene extends HTMLElement {
     //Event Setup
     this.addEventListener("user-confirmation", (event) => { this.userConfirmation(event)});
 
-    this.classList.add("flex", "flex-col", "items-center", "justify-center", "h-full", "bg-blue-50/30", "font-sans", "overflow-hidden");
+    this.classList.add("flex", "flex-col", "items-center", "justify-center", "w-full", "h-full", "bg-blue-50/30", "font-sans", "overflow-hidden");
 
     console.log(this.dialogueList);
 
@@ -35,7 +37,7 @@ class NovelScene extends HTMLElement {
 
     this.createBackground();
 
-    document.getElementById('#background').appendChild(this.dialogueList);
+    document.getElementById('background').appendChild(this.dialogueList);
 
     this.resolveCurrentEvent();
   }
@@ -46,12 +48,14 @@ class NovelScene extends HTMLElement {
     backgroundImage.src = 'assets/Images/Background/' + backgroundImageFileName;
     const background = document.createElement('div');
     background.style.backgroundImage = 'url(' + backgroundImage.src + ')';
-    background.id = '#background';
-    background.classList.add("pointer-events-auto", "bg-[length:100%_100%]", "bg-no-repeat", "bg-center", "flex-1", "w-full", "flex", "flex-col", "justify-start", "overflow-hidden");
+    background.id = 'background';
+    background.classList.add("pointer-events-auto", "bg-[length:100%_100%]", "bg-no-repeat", "bg-center", "flex-1", "w-full", "flex", "flex-col", "items-center", "overflow-hidden");
     this.appendChild(background);
   }
 
   async resolveCurrentEvent() {
+    let character = this.querySelector(`#character-${this.currentEvent['character']}`)
+    if(character && this.currentEvent['expressionType'] != 0) character.updateCharacterExpression(this.currentEvent['expressionType']);
     switch(this.currentEvent['eventType']) {
       case 1: //Set Background Event
 
@@ -60,6 +64,7 @@ class NovelScene extends HTMLElement {
 
       case 2: //Character Join Event
         console.log("Character Join Event");
+        this.addCharacter();
         break;
       case 3: //Character Exit Event
 
@@ -158,6 +163,14 @@ class NovelScene extends HTMLElement {
       }
     }
     return false;
+  }
+
+  addCharacter(event) {
+    if(this.currentEvent['eventType'] != 2) throw "Invalid Event Type"
+    const character = document.createElement("character-box");
+    character.id = `character-${this.currentEvent['character']}`;
+    this.querySelector('#background').appendChild(character);
+    character.characterJoins(this.novel['name']);
   }
 
 }
