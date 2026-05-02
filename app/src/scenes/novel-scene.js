@@ -61,6 +61,8 @@ class NovelScene extends HTMLElement {
   }
 
   async resolveCurrentEvent() {
+    let allCharacters = this.querySelectorAll('character-box');
+    allCharacters.forEach(c => c.stopSpeaking());
     let character = this.querySelector(`#character-${this.currentEvent['character']}`)
     if(character && this.currentEvent['expressionType'] != 0) character.updateCharacterExpression(this.currentEvent['expressionType']);
     switch(this.currentEvent['eventType']) {
@@ -79,6 +81,7 @@ class NovelScene extends HTMLElement {
         break;
 
       case 4: //Show Message Event
+        try {character.startSpeaking();} catch {}
         await this.dialogueList.showMessage(this.currentEvent['text'], false,  this.currentEvent['character']);
         break;
       case 5: //Add Choice Event
