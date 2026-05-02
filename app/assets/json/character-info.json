@@ -1,0 +1,67 @@
+{
+  "characters": [
+    {
+      "id": 2,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 5,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 6,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 7,
+      "name": "Vater",
+      "positionX": 38,
+      "positionY": 73,
+      "glasses" : true
+    },
+    {
+      "id": 8,
+      "name": "Mutter",
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 9,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 10,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 11,
+      "name": null,
+      "positionX": 10,
+      "positionY": 100,
+      "glasses" : false
+    },
+    {
+      "id": 12,
+      "name": null,
+      "positionX": 0,
+      "positionY": 75,
+      "glasses" : false
+    }
+  ]
+}

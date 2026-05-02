@@ -1,19 +1,139 @@
 const skinSprites = ['a','b','c','d'];
 const headSpriteCount = 2;
+const baseImagePath = 'assets/Images/Character';
+const expressionMap = {
+    0 : "Amazed",
+    1 : "Critical",
+    2 : "Defeated",
+    3 : "Dissatisfied",
+    4 : "Laughing",
+    5 : "Neutral",
+    6 : "Neutral_Relaxed",
+    7 : "Proud",
+    8 : "Questioning",
+    9 : "Rejecting",
+    10 : "Scared",
+    11 : "Smiling",
+    12 : "Smiling_Big"
+  }
 
 class CharacterBox extends HTMLElement {
   
+  characterInfo;
+  novelName;
+  eyebrowType; //The Type of character Eyebrows. Can be either "Fine" or "Strong"
 
-  novel;
+  hairSpriteId = 0;
+  clothesSpriteId = 0;
+  headSpriteId = 0;
+  skinSpriteId = "";
 
   connectedCallback() {
     this.classList.add("absolute", "w-[75cqw]", "grid", "z-30");
-    this.style.top = `${100}cqw`;
-    this.style.left = `${10}cqw`
+  }
+
+  /**
+   * 
+   * @param {String} imageType
+   * @param {} id
+   * @param {boolean} speaking only for FaceImages
+   * @returns the Full path of the requested resource
+   */
+  getImagePath(imageType, id, speaking) {
+    console.log(`ImageRequest ${imageType} | ${this.hairSpriteId}`);
+    switch (imageType) {
+      case "Clothes":
+        return `${baseImagePath}/ClothesImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Clothes_${this.clothesSpriteId}.png`;
+      case "Eyes":
+        return `${baseImagePath}/EyesImages/${id}.png`;
+      case "Face":
+        return `${baseImagePath}/FaceImages/${expressionMap[id]}/${this.eyebrowType}_${expressionMap[id]}${speaking ? "_Speaking" : ""}.png`;
+      case "Glasses":
+        return `${baseImagePath}/GlassesImages/Glasses.png`;
+      case "Hair":
+        return `${baseImagePath}/HairImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hair_${this.hairSpriteId}.png`;
+      case "Hands":
+        throw "NotYetImplemented"
+      case "Head":
+        return `${baseImagePath}/HeadImages/${this.novelName === "Einstieg" ? "Einstieg_Head_1" : `Head_${this.headSpriteId}/Head_${this.headSpriteId}_${this.skinSpriteId}`}.png`;
+    }
+  }
+
+  async characterJoins(novelName, characterId) {
+    await this.loadCharacterInfo(characterId);
+    this.novelName = novelName;
+
+    this.setCharacterPosition();
+    await this.generateIds();
+
+    await this.addImages();
+    this.animationBlink();
+  }
+
+  async loadCharacterInfo(characterId) {
+    let response = await fetch("assets/json/character-info.json");
+    let data = await response.json();
+    this.characterInfo = data["characters"].filter(c => c.id == characterId)[0];
+  }
+
+  setCharacterPosition() {
+    this.style.left = `${this.characterInfo["positionX"]}cqw`;
+    this.style.top = `${this.characterInfo["positionY"]}cqw`;
   }
   
-  blinkAnimationOrder = {0:"Eyes_Open", 1:"Eyes_Half_Open", 2:"Eyes_Closed", 3:"Eyes_Half_Open", 4:"Eyes_Open", frames:5, currentFrame:0};
+  async generateIds() {
+    console.log("generateIds");
+    // HairSpriteId
+    for(let i = 1; true; i++) {
+      this.hairSpriteId = i;
+      const response = await fetch(this.getImagePath("Hair"), {method : 'HEAD'});
+      if(!response.ok) {
+        this.hairSpriteId = Math.ceil(Math.random() * (i-1));
+        break;
+      }
+    }
 
+    // ClothesSpriteId
+    for(let i = 1; true; i++) {
+      this.clothesSpriteId = i;
+      const response = await fetch(this.getImagePath("Clothes"), { method: 'HEAD' });
+      if(!response.ok) {
+        this.clothesSpriteId = Math.ceil(Math.random() * (i-1));
+        break;
+      }
+    }
+
+
+    this.skinSpriteId = skinSprites[Math.floor(Math.random() * skinSprites.length)];
+    this.headSpriteId = Math.ceil(Math.random() * headSpriteCount);
+    this.eyebrowType = Math.random() > 0.5 ? "Fine" : "Strong";
+  }
+
+  addImages(novelName) {
+    console.log("addImages");
+    let paths = []
+    paths.push(['ImgHead', this.getImagePath("Head")]);
+    paths.push(['ImgHair', this.getImagePath("Hair")]);
+    paths.push(['ImgClothes', this.getImagePath("Clothes")]);
+    paths.push(['ImgFace', this.getImagePath("Face", 5, false)]);
+    paths.push(['ImgEyes', this.getImagePath("Eyes", "Eyes_Open")]);
+    if(this.characterInfo["glasses"]) paths.push(['ImgGlasses', this.getImagePath("Glasses")])
+
+    for(let i = 0; i < paths.length; i++) {
+      let img = document.createElement("img");
+      img.id = paths[i][0];
+      img.src = paths[i][1];
+      img.className = "col-start-1 row-start-1 object-scale-down";
+      this.appendChild(img);
+    }
+  }
+  
+  /////
+  // Blinking mechanics
+  /////
+
+  
+  blinkAnimationOrder = {0:"Eyes_Open", 1:"Eyes_Half_Open", 2:"Eyes_Closed", 3:"Eyes_Half_Open", 4:"Eyes_Open", frames:5, currentFrame:0};
   animationBlink = () => {
     
     console.log("Starting Animation");
@@ -28,6 +148,10 @@ class CharacterBox extends HTMLElement {
 
     setTimeout(() => requestAnimationFrame(this.animationBlink), 5000);
   }
+
+  /////
+  // Speaking mechanics
+  /////
 
   speaking = false;
   speakAnimationFrame = 0;
@@ -46,95 +170,23 @@ class CharacterBox extends HTMLElement {
     const face = this.querySelector("#ImgFace");
 
     const animate = () => {
-      face.src = `assets/Images/Character/FaceImages/${this.expressionMap[this.currentExpression]}/${this.eyebrowId}_${this.expressionMap[this.currentExpression]}${this.speakAnimationFrame == 0 ? "" : "_Speaking"}.png`;
+      face.src = this.getImagePath("Face", this.currentExpression, this.speakAnimationFrame ? true : false);
       this.speakAnimationFrame = (++this.speakAnimationFrame) % 2;
       if(this.speaking) setTimeout(() => requestAnimationFrame(animate), 100);
     }
 
     requestAnimationFrame(animate);
-
   }
 
-  async characterJoins(novelName) {
-    await this.generateIds(novelName);
-    await this.addImages(novelName);
-    this.animationBlink();
-  }
 
-  expressionMap = {
-    0 : "Amazed",
-    1 : "Critical",
-    2 : "Defeated",
-    3 : "Dissatisfied",
-    4 : "Laughing",
-    5 : "Neutral",
-    6 : "Neutral_Relaxed",
-    7 : "Proud",
-    8 : "Questioning",
-    9 : "Rejecting",
-    10 : "Scared",
-    11 : "Smiling",
-    12 : "Smiling_Big"
-  }
 
   currentExpression = 0
 
   updateCharacterExpression(expressionId) {
     this.currentExpression = expressionId;
     const face = this.querySelector('#ImgFace');
-    face.src = `assets/Images/Character/FaceImages/${this.expressionMap[this.currentExpression]}/${this.eyebrowId}_${this.expressionMap[expressionId]}.png`
+    face.src = this.getImagePath("Hair", this.currentExpression, false);
   }
-
-  skinSpriteId = "";
-  headSpriteId = 0;
-  clothesSpriteId = 0;
-  hairSpriteId = 0;
-  eyebrowId;
-
-  async generateIds(novelName) {
-    console.log("generateIds")
-    for(let i = 1; true; i++) {
-      const response = await fetch(`assets/Images/Character/HairImages/${novelName}/${novelName}_Hair_${i}.png`, { method: 'HEAD' });
-      if(!response.ok) {
-        this.hairSpriteId = Math.ceil(Math.random() * (i-1));
-        break;
-      }
-    }
-    console.log(this.hairSpriteId);
-    for(let i = 1; true; i++) {
-      const response = await fetch(`assets/Images/Character/ClothesImages/${novelName}/${novelName}_Clothes_${i}.png`, { method: 'HEAD' });
-      if(!response.ok) {
-        this.clothesSpriteId = Math.ceil(Math.random() * (i-1));
-        break;
-      }
-    }
-    console.log(this.clothesSpriteId);
-    this.skinSpriteId = skinSprites[Math.floor(Math.random() * skinSprites.length)];
-    this.headSpriteId = Math.ceil(Math.random() * headSpriteCount);
-    this.eyebrowId = Math.random() > 0.5 ? "Fine" : "Strong";
-
-    
-    
-  }
-
-  addImages(novelName) {
-    console.log("addItems")
-    let paths = []
-    paths.push(['ImgHead', `assets/Images/Character/HeadImages/${novelName == 'Einstieg' ? "Einstieg_Head_1" : `Head_${this.headSpriteId}/Head_${this.headSpriteId}_${this.skinSpriteId}`}.png`]);
-    paths.push(['ImgClothes', `assets/Images/Character/ClothesImages/${novelName}/${novelName}_Clothes_${this.clothesSpriteId}.png`]);
-    paths.push(['ImgHair', `assets/Images/Character/HairImages/${novelName}/${novelName}_Hair_${this.hairSpriteId}.png`]);
-    paths.push(['ImgFace', `assets/Images/Character/FaceImages/Neutral/Fine_Neutral.png`]);
-    paths.push(['ImgEyes', `assets/Images/Character/EyesImages/Eyes_Open.png`]);
-
-    for(let i = 0; i < paths.length; i++) {
-      let img = document.createElement("img");
-      img.id = paths[i][0];
-      img.src = paths[i][1];
-      img.className = "col-start-1 row-start-1 object-scale-down";
-      this.appendChild(img);
-    }
-  }
-
 }
 
 customElements.define("character-box", CharacterBox);

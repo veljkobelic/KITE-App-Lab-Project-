@@ -186,7 +186,7 @@ class NovelScene extends HTMLElement {
     const objectContainer = document.createElement('div');
     objectContainer.id = 'interactive-objects-layer';
     // pointer-events-none ist wichtig, damit Klicks ins Leere an den Hintergrund durchgereicht werden
-    objectContainer.className = 'absolute inset-0 w-full h-full pointer-events-none z-10';
+    objectContainer.className = 'absolute inset-0 w-full h-full pointer-events-none';
 
     // 3. Jedes Objekt aus der JSON iterieren und rendern
     this.novel['interactiveObjects'].forEach(objConfig => {
@@ -271,12 +271,12 @@ class NovelScene extends HTMLElement {
   }
 
 
-  addCharacter(event) {
+  addCharacter() {
     if(this.currentEvent['eventType'] != 2) throw "Invalid Event Type"
     const character = document.createElement("character-box");
     character.id = `character-${this.currentEvent['character']}`;
     this.querySelector('#background').appendChild(character);
-    character.characterJoins(this.novel['name']);
+    character.characterJoins(this.novel['name'], this.currentEvent['character']);
   }
 
 

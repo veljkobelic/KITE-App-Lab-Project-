@@ -992,9 +992,16 @@
             "novelEvents": [
                 {
                     "id": "InitialCharacterJoinsEvent001",
-                    "nextId": "Anfang",
+                    "nextId": "InitialCharacterJoinsEvent002",
                     "eventType": 2,
                     "character": 7,
+                    "expressionType": 10
+                },
+                {
+                    "id": "InitialCharacterJoinsEvent002",
+                    "nextId": "Anfang",
+                    "eventType": 2,
+                    "character": 8,
                     "expressionType": 10
                 },
                 {
@@ -2517,7 +2524,7 @@
                     "y": null,
                     "width": 1000,
                     "height": 115,
-                    "zIndex": 45,
+                    "zIndex": 40,
                     "currentState": "default",
                     "classes": "object-fill bottom-0",
                     "states": {
@@ -2530,7 +2537,7 @@
                     "y": 1510,
                     "width": 350,
                     "height": 175,
-                    "zIndex": 40,
+                    "zIndex": 20,
                     "currentState": "default",
                     "classes": "object-fill",
                     "states": {
@@ -2543,7 +2550,7 @@
                     "y": 1200,
                     "width": 200,
                     "height": 340,
-                    "zIndex": 41,
+                    "zIndex": 21,
                     "interaction": "sequence",
                     "currentState": "frame_1",
                     "classes": "pointer-events-auto",
