@@ -1,4 +1,8 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
+
+/* Discover utility classes used in markup and vanilla JS templates */
+@source "./app/index.html";
+@source "./app/src/**/*.js";
 
 @layer utilities {
   .spa-main-style {
@@ -17,19 +21,24 @@
 
   .bg-blue-ud {
     @apply bg-[url(assets/Images/SceneBase/Background_Blue_upside_down.png)]
-  } 
-  
+  }
+
   .bg-bright {
     @apply bg-[url(assets/Images/SceneBase/Background_Bright.png)]
   }
 
   /* Verbirgt die visuelle Repräsentation, erhält aber den Touch-/Maus-Scroll-Vektor */
   .no-scrollbar {
-      -ms-overflow-style: none;  /* Internet Explorer und Legacy Edge */
-      scrollbar-width: none;     /* Firefox (W3C Standard) */
+      -ms-overflow-style: none;
+      scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
-      display: none;             /* Chrome, Safari und Opera */
+      display: none;
+  }
+
+  .legal-scroll-viewport {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
   }
 
   @keyframes breathe {
@@ -76,19 +85,6 @@
     animation: popInBounce 0.4s forwards;
   }
 
-  @keyframes swipeBlue {
-    0% {
-      width: 0;
-    }
-    100% {
-      width: 100%;
-    }
-  }
-  .animate-swipe-blue {
-    animation: swipeBlue 0.5s ease-in-out forwards;
-  }
-
-
   .bg-panorama {
     @apply bg-[url(assets/Images/FoundersBubble/Panorama.png)]
   }
@@ -104,8 +100,15 @@
   .button-remember {
     @apply bg-[url(assets/Images/Buttons/Button_Remeber.png)]
   }
-}
 
+  .button-forget {
+    @apply bg-[url(assets/Images/Buttons/Button_Forget.png)]
+  }
+
+  .hex-remembered-bookmark {
+    @apply pointer-events-none absolute z-20 top-[1cqw] left-1/2 w-[8cqw] h-[8cqw] translate-x-[calc(-50%+3.5cqw)] bg-contain bg-no-repeat bg-top bg-[url(assets/Images/FoundersBubble/bookmark_sign.png)];
+  }
+}
 
 @utility slider {
   @apply [&::-webkit-slider-runnable-track]:h-[1.5cqw];
@@ -116,7 +119,7 @@
   @apply [&::-webkit-slider-thumb]:bg-[#0a1622];
   @apply [&::-webkit-slider-thumb]:rounded-full;
   @apply [&::-webkit-slider-thumb]:mt-[-1.5cqw];
-  
+
   @apply [&::-moz-range-track]:h-[1.5cqw];
   @apply [&::-moz-range-track]:bg-[#0a1622];
   @apply [&::-moz-range-thumb]:w-[5cqw];
@@ -125,155 +128,3 @@
   @apply [&::-moz-range-thumb]:border-none;
   @apply [&::-moz-range-thumb]:rounded-full;
 }
-@source inline("slider [&::-webkit-slider-runnable-track]:h-[1.5cqw] [&::-webkit-slider-runnable-track]:bg-[#0a1622] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-[5cqw] [&::-webkit-slider-thumb]:h-[5cqw] [&::-webkit-slider-thumb]:bg-[#0a1622] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:mt-[-1.5cqw] [&::-moz-range-track]:h-[1.5cqw] [&::-moz-range-track]:bg-[#0a1622] [&::-moz-range-thumb]:w-[5cqw] [&::-moz-range-thumb]:h-[5cqw] [&::-moz-range-thumb]:bg-[#0a1622] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:rounded-full");
-
-
-
-/* General */
-
-@source inline("@container");
-@source inline("pointer-events-none pointer-events-auto");
-@source inline("select-none outline-none");
-@source inline("invisible");
-
-@source inline("relative absolute");
-@source inline("z-0 z-10 z-50");
-@source inline("origin-bottom");
-@source inline("inset-0");
-@source inline("appearance-none");
-
-/* Element Positions*/
-
-@source inline("top-[67.1cqw]");
-@source inline("left-[8cqw]");
-
-/* Element Sizes */
-
-@source inline("h-0 h-1/2 h-full h-screen");
-@source inline("h-[4.6%] h-[17%] h-[80%]");
-@source inline("h-[5cqw] h-[6cqw] h-[9cqw] h-[10cqw] h-[12cqw] h-[15cqw] h-[20cqw] h-[30cqw] h-[32cqw] h-[40cqw] h-[43cqw] h-[50cqw] h-[64cqw] h-[70cqw] h-[84cqw] h-[160cqw]");
-
-
-@source inline("w-0 w-full");
-@source inline("w-[32.4%] w-[64%] w-[68%] w-[80%] w-[90%]");
-@source inline("w-[6cqw] w-[24cqw] w-[30cqw] w-[40cqw] w-[60cqw] w-[75cqw] w-[80cqw] w-[84cqw] w-[85cqw]");
-@source inline("max-w-[90%]");
-
-
-@source inline("p-[1cqw] p-[2cqw] pb-[3cqw] p-[3.2cqw] p-[5cqw] p-[6cqw] p-[12cqw]");
-@source inline("px-[3cqw] px-[5%]");
-@source inline("py-[3.2cqw]");
-@source inline("pt-[11cqw]");
-@source inline("pb-[2cqw]");
-@source inline("pl-[6.4cqw]");
-
-@source inline("border-[0.5cqw]  border-[0.2cqw]");
-@source inline("border-b-[0.5cqw] border-b-[1.6cqw] border-b-[6cqw]");
-
-@source inline("border-l-transparent border-l-[2cqw]");
-
-@source inline("border-r-transparent border-r-[2cqw]");
-
-@source inline("border-white border-white/10");
-@source inline("border-[#0b1a2d]");
-
-@source inline("rounded-[0.6cqw] rounded-[1.6cqw] rounded-[2cqw] rounded-[4cqw]");
-
-@source inline("mx-[10cqw]");
-@source inline("mt-[0.5cqw] mt-[2cqw]");
-@source inline("mb-[5%] mb-[6%] mb-[8%] mb-[12%]");
-@source inline("mb-[2cqw] mb-[3cqw] mb-[3.2cqw] mb-[5cqw] mb-[8cqw] mb-[15cqw]");
-@source inline("mr-[5%]");
-
-@source inline("ml-auto mt-auto");
-
-@source inline("scale-50 scale-95");
-
-@source inline("box-border");
-
-/* Flexbox */
-@source inline("flex flex-1 flex-col flex-row items-center items-end justify-center justify-start justify-between");
-@source inline("self-start self-end self-center");
-
-@source inline("gap-[1-cqw] gap-[1.2cqw] gap-[1.3cqw] gap-[1.5cqw] gap-[1.6cqw] gap-[2.5cqw] gap-[6cqw]");
-
-
-@source inline("shrink-0");
-@source inline("overflow-y-auto overflow-y-scroll");
-@source inline("overflow-x-hidden");
-@source inline("overflow-visible");
-
-/* Grid */
-
-@source inline("grid col-start-1 row-start-1");
-@source inline("grid-rows-1 grid-cols-1");
-
-@source inline("place-self-center");
-
-
-
-/* Backgrounds */
-@source inline("bg-transparent");
-@source inline("bg-blue-50/30 bg-white bg-white/50");
-@source inline("bg-[#0e7f90] bg-[#393a39] bg-[#0c447f] bg-[#0B1A2D] bg-[#132034] bg-[#F5944E] bg-[#0f172a] bg-[#132e59]");
-@source inline("bg-[length:100%_100%] bg-[length:auto_100%]");
-@source inline("bg-no-repeat bg-repeat-x");
-@source inline("bg-cover bg-contain");
-@source inline("bg-center");
-
-@source inline("opacity-50 opacity-70 opacity-100");
-@source inline("active:opacity-70");
-
-@source inline("hover:bg-gray-100");
-
-@source inline("object-contain object-cover");
-
-
-/* Texts */
-
-@source inline("text-center text-left");
-@source inline("text-[2cqw] text-[2.4cqw] text-[3cqw] text-[3.2cqw] text-[3.6cqw] text-[4cqw] text-[4.5cqw] text-[4.8cqw] text-[5cqw] text-[10cqw]");
-
-@source inline("text-white text-gray-900 text-[#0b1a2d]");
-@source inline("text-[#14305d]");
-
-@source inline("font-sans");
-@source inline("font-medium font-semibold font-bold");
-
-@source inline("leading-relaxed leading-normal");
-
-@source inline("tracking-tight tracking-wide");
-
-/* Animations */
-
-@source inline("animate-breathe");
-
-/* Misc */
-
-@source inline("transition-colors transition-all transition-opacity");
-
-@source inline("duration-200");
-
-@source inline("empty:hidden");
-
-@source inline("rounded-2xl rounded-full");
-
-@source inline("overflow-hidden");
-
-@source inline("aspect-square");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@source inline("object-scale-down w-150")
