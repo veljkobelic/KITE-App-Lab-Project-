@@ -403,9 +403,6 @@
   .h-\[80\%\] {
     height: 80%;
   }
-  .h-\[84cqw\] {
-    height: 84cqw;
-  }
   .h-\[160cqw\] {
     height: 160cqw;
   }
@@ -749,9 +746,6 @@
   }
   .object-fill {
     object-fit: fill;
-  }
-  .object-scale-down {
-    object-fit: scale-down;
   }
   .p-\[1cqw\] {
     padding: 1cqw;

@@ -2,19 +2,19 @@ const skinSprites = ['a','b','c','d'];
 const headSpriteCount = 2;
 const baseImagePath = 'assets/Images/Character';
 const expressionMap = {
-    0 : "Amazed",
-    1 : "Critical",
-    2 : "Defeated",
-    3 : "Dissatisfied",
-    4 : "Laughing",
-    5 : "Neutral",
-    6 : "Neutral_Relaxed",
-    7 : "Proud",
-    8 : "Questioning",
-    9 : "Rejecting",
-    10 : "Scared",
-    11 : "Smiling",
-    12 : "Smiling_Big"
+    4 : "Amazed",
+    6 : "Critical",
+    1 : "Defeated",
+    2 : "Dissatisfied",
+    8 : "Laughing",
+    11 : "Neutral",
+    10 : "Neutral_Relaxed",
+    12 : "Proud",
+    5 : "Questioning",
+    3 : "Rejecting",
+    0 : "Scared",
+    9 : "Smiling",
+    7 : "Smiling_Big"
   }
 
 class CharacterBox extends HTMLElement {
@@ -29,7 +29,7 @@ class CharacterBox extends HTMLElement {
   skinSpriteId = "";
 
   connectedCallback() {
-    this.classList.add("absolute", "w-[75cqw]", "grid", "z-30");
+    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30");
   }
 
   /**
@@ -53,7 +53,7 @@ class CharacterBox extends HTMLElement {
       case "Hair":
         return `${baseImagePath}/HairImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hair_${this.hairSpriteId}.png`;
       case "Hands":
-        throw "NotYetImplemented"
+        return `${baseImagePath}/HandsImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hands_${this.skinSpriteId}.png`
       case "Head":
         return `${baseImagePath}/HeadImages/${this.novelName === "Einstieg" ? "Einstieg_Head_1" : `Head_${this.headSpriteId}/Head_${this.headSpriteId}_${this.skinSpriteId}`}.png`;
     }
@@ -109,7 +109,7 @@ class CharacterBox extends HTMLElement {
     this.eyebrowType = Math.random() > 0.5 ? "Fine" : "Strong";
   }
 
-  addImages(novelName) {
+  async addImages(novelName) {
     console.log("addImages");
     let paths = []
     paths.push(['ImgHead', this.getImagePath("Head")]);
@@ -117,13 +117,19 @@ class CharacterBox extends HTMLElement {
     paths.push(['ImgClothes', this.getImagePath("Clothes")]);
     paths.push(['ImgFace', this.getImagePath("Face", 5, false)]);
     paths.push(['ImgEyes', this.getImagePath("Eyes", "Eyes_Open")]);
-    if(this.characterInfo["glasses"]) paths.push(['ImgGlasses', this.getImagePath("Glasses")])
+    if(this.characterInfo["glasses"]) paths.push(['ImgGlasses', this.getImagePath("Glasses")]);
+
+    //Hands
+    const handsResponse = await fetch(this.getImagePath('Hands'), { method: 'HEAD'})
+    if(handsResponse.ok) {
+      paths.push(['ImgHands', this.getImagePath("Hands")]);
+    }
 
     for(let i = 0; i < paths.length; i++) {
       let img = document.createElement("img");
       img.id = paths[i][0];
       img.src = paths[i][1];
-      img.className = "col-start-1 row-start-1 object-scale-down";
+      img.className = "h-full w-full col-start-1 row-start-1 object-contain";
       this.appendChild(img);
     }
   }
