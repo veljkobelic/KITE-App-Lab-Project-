@@ -126,6 +126,7 @@ class LinksScene extends HTMLElement {
     addDragScrolling(this.querySelector("#scroll-container"));
 
     const footer = document.createElement("main-footer");
+    footer.setAttribute("active-scene", "links-scene");
     this.appendChild(footer);
   }
 }
