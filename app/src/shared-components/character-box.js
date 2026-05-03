@@ -44,6 +44,8 @@ class CharacterBox extends HTMLElement {
     switch (imageType) {
       case "Clothes":
         return `${baseImagePath}/ClothesImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Clothes_${this.clothesSpriteId}.png`;
+      case "Headset":
+        return `${baseImagePath}/ClothesImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Headset.png`;
       case "Eyes":
         return `${baseImagePath}/EyesImages/${id}.png`;
       case "Face":
@@ -53,7 +55,7 @@ class CharacterBox extends HTMLElement {
       case "Hair":
         return `${baseImagePath}/HairImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hair_${this.hairSpriteId}.png`;
       case "Hands":
-        return `${baseImagePath}/HandsImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hands_${this.skinSpriteId}.png`
+        return `${baseImagePath}/HandsImages/${this.novelName}/${this.characterInfo["name"] ? `${this.characterInfo["name"]}/${this.characterInfo["name"]}` : this.novelName}_Hands_${this.skinSpriteId}.png`;
       case "Head":
         return `${baseImagePath}/HeadImages/${this.novelName === "Einstieg" ? "Einstieg_Head_1" : `Head_${this.headSpriteId}/Head_${this.headSpriteId}_${this.skinSpriteId}`}.png`;
     }
@@ -118,6 +120,7 @@ class CharacterBox extends HTMLElement {
     paths.push(['ImgFace', this.getImagePath("Face", 5, false)]);
     paths.push(['ImgEyes', this.getImagePath("Eyes", "Eyes_Open")]);
     if(this.characterInfo["glasses"]) paths.push(['ImgGlasses', this.getImagePath("Glasses")]);
+    if(this.characterInfo["headset"]) paths.push(['ImgHeadset', this.getImagePath("Headset")]);
 
     //Hands
     const handsResponse = await fetch(this.getImagePath('Hands'), { method: 'HEAD'})
