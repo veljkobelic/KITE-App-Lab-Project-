@@ -32,6 +32,10 @@ class CharacterBox extends HTMLElement {
     this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30");
   }
 
+  disconnectedCallback() {
+    this.stopBlinking();
+  }
+
   /**
    * 
    * @param {String} imageType
@@ -69,7 +73,7 @@ class CharacterBox extends HTMLElement {
     await this.generateIds();
 
     await this.addImages();
-    this.animationBlink();
+    this.startBlinking();
   }
 
   async loadCharacterInfo(characterId) {
@@ -141,6 +145,15 @@ class CharacterBox extends HTMLElement {
   // Blinking mechanics
   /////
 
+  blinking = false;
+  startBlinking() {
+    this.blinking = true;
+    this.animationBlink();
+  }
+
+  stopBlinking() {
+    this.blinking = false;
+  }
   
   blinkAnimationOrder = {0:"Eyes_Open", 1:"Eyes_Half_Open", 2:"Eyes_Closed", 3:"Eyes_Half_Open", 4:"Eyes_Open", frames:5, currentFrame:0};
   animationBlink = () => {
@@ -155,7 +168,7 @@ class CharacterBox extends HTMLElement {
     }
     requestAnimationFrame(animate);
 
-    setTimeout(() => requestAnimationFrame(this.animationBlink), 5000);
+    if(this.blinking) setTimeout(() => requestAnimationFrame(this.animationBlink), Math.random() * 5000 + 500);
   }
 
   /////
@@ -179,9 +192,13 @@ class CharacterBox extends HTMLElement {
     const face = this.querySelector("#ImgFace");
 
     const animate = () => {
-      face.src = this.getImagePath("Face", this.currentExpression, this.speakAnimationFrame ? true : false);
-      this.speakAnimationFrame = (++this.speakAnimationFrame) % 2;
-      if(this.speaking) setTimeout(() => requestAnimationFrame(animate), 100);
+      if(this.speaking) {
+        face.src = this.getImagePath("Face", this.currentExpression, this.speakAnimationFrame ? true : false);
+        this.speakAnimationFrame = (++this.speakAnimationFrame) % 2;
+        setTimeout(() => requestAnimationFrame(animate), 300);
+      } else {
+        face.src = this.getImagePath("Face", this.currentExpression, false);
+      }
     }
 
     requestAnimationFrame(animate);
