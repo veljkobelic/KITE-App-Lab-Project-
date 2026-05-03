@@ -29,7 +29,7 @@ class CharacterBox extends HTMLElement {
   skinSpriteId = "";
 
   connectedCallback() {
-    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30");
+    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30", "origin-[50%_20%]");
   }
 
   disconnectedCallback() {
@@ -85,6 +85,7 @@ class CharacterBox extends HTMLElement {
   setCharacterPosition() {
     this.style.left = `${this.characterInfo["positionX"]}cqw`;
     this.style.top = `${this.characterInfo["positionY"]}cqw`;
+    this.style.rotate = "0deg";
   }
   
   async generateIds() {
@@ -141,6 +142,21 @@ class CharacterBox extends HTMLElement {
     }
   }
   
+  currentExpression = 0
+
+  updateCharacterExpression(expressionId) {
+    this.currentExpression = expressionId;
+    const face = this.querySelector('#ImgFace');
+    face.src = this.getImagePath("Hair", this.currentExpression, false);
+
+    // Play animations based on new Expression
+    switch(expressionId) {
+      case 0: this.animationScared(); break;
+      case 4: this.animationAmazed(); break;
+      case 5: this.animationQuestioning(); break;
+    }
+  }
+  
   /////
   // Blinking mechanics
   /////
@@ -157,12 +173,10 @@ class CharacterBox extends HTMLElement {
   
   blinkAnimationOrder = {0:"Eyes_Open", 1:"Eyes_Half_Open", 2:"Eyes_Closed", 3:"Eyes_Half_Open", 4:"Eyes_Open", frames:5, currentFrame:0};
   animationBlink = () => {
-    
-    console.log("Starting Animation");
+    console.log("Starting Animation Blink");
     const eyes = this.querySelector("#ImgEyes");
 
     const animate = () => {
-      console.log("Playing frame " + this.blinkAnimationOrder['currentFrame']);
       eyes.src = `assets/Images/Character/EyesImages/${this.blinkAnimationOrder[this.blinkAnimationOrder['currentFrame']++]}.png`
       setTimeout(() => this.blinkAnimationOrder['currentFrame'] < this.blinkAnimationOrder['frames'] ? (requestAnimationFrame(animate)) : this.blinkAnimationOrder['currentFrame'] = 0, 100);
     }
@@ -188,7 +202,7 @@ class CharacterBox extends HTMLElement {
   }
 
   animationSpeak = () => {
-
+    console.log("Starting animation Speak");
     const face = this.querySelector("#ImgFace");
 
     const animate = () => {
@@ -204,14 +218,76 @@ class CharacterBox extends HTMLElement {
     requestAnimationFrame(animate);
   }
 
+  /////
+  //  Animation : Scared
+  /////
 
+  animationScared = () => {
+    console.log("Starting animation Scared");
+    const maxRad = 10;
+    const duration = 100;
+    const speedFactor = 0.2;
+    const radDecreaseFactor = 1.03
+    let frame = 0;
 
-  currentExpression = 0
+    const animate = () => {
+      this.style.left = `${this.characterInfo["positionX"] - maxRad * Math.cos(speedFactor * frame)/Math.pow(radDecreaseFactor, frame)}cqw`;
+      this.style.top = `${this.characterInfo["positionY"] + maxRad * Math.sin(speedFactor * frame)/Math.pow(radDecreaseFactor, frame)}cqw`;
+      console.log(`Animation scared: frame ${frame} | left: ${this.style.left} | top : ${this.style.top}`);
+      
+      
+      if((++frame) <= duration) {requestAnimationFrame(animate)}
+      else {
+        this.setCharacterPosition();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
 
-  updateCharacterExpression(expressionId) {
-    this.currentExpression = expressionId;
-    const face = this.querySelector('#ImgFace');
-    face.src = this.getImagePath("Hair", this.currentExpression, false);
+  /////
+  //  Animation : Amazed
+  /////
+
+  animationAmazed = () => {
+    console.log("Starting animation Amazed");
+    const maxUp = 20;
+    const speedFactor = 1.7;
+    let frame = 0;
+
+    const animate = () => {
+      console.log("Amazed animation frame " + frame);
+      this.style.top = `${this.characterInfo["positionY"] - maxUp + Math.abs(maxUp - frame*speedFactor)}cqw`;
+      
+      
+      if((++frame) <= 2*maxUp/speedFactor) {requestAnimationFrame(animate)}
+      else {
+        this.setCharacterPosition();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  /////
+  //  Animation : Questioning
+  /////
+
+  animationQuestioning = () => {
+    console.log("Starting animation Questioning");
+    const maxRotate = 5;
+    const speedFactor = 0.15;
+    let frame = 0;
+
+    const animate = () => {
+      console.log("Questioning animation frame " + frame);
+      this.style.rotate = `${maxRotate - Math.abs(maxRotate - frame*speedFactor)}deg`;
+      
+      
+      if((++frame) <= 2*maxRotate/speedFactor) {requestAnimationFrame(animate)}
+      else {
+        this.setCharacterPosition();
+      }
+    }
+    requestAnimationFrame(animate);
   }
 }
 
