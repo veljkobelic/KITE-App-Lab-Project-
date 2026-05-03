@@ -23,7 +23,6 @@
     --leading-tight: 1.25;
     --leading-normal: 1.5;
     --leading-relaxed: 1.625;
-    --drop-shadow-xl: 0 9px 7px rgb(0 0 0 / 0.1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -230,6 +229,9 @@
   .mx-\[10cqw\] {
     margin-inline: 10cqw;
   }
+  .mx-auto {
+    margin-inline: auto;
+  }
   .slider {
     &::-webkit-slider-runnable-track {
       height: 1.5cqw;
@@ -283,6 +285,9 @@
   }
   .mt-\[2cqw\] {
     margin-top: 2cqw;
+  }
+  .mt-\[4cqw\] {
+    margin-top: 4cqw;
   }
   .mt-\[5\.6cqw\] {
     margin-top: 5.6cqw;
@@ -766,6 +771,9 @@
   .px-\[5\%\] {
     padding-inline: 5%;
   }
+  .px-\[6cqw\] {
+    padding-inline: 6cqw;
+  }
   .px-\[9\.6cqw\] {
     padding-inline: 9.6cqw;
   }
@@ -792,6 +800,9 @@
   }
   .pb-\[19\.2cqw\] {
     padding-bottom: 19.2cqw;
+  }
+  .pb-\[24cqw\] {
+    padding-bottom: 24cqw;
   }
   .pl-\[6\.4cqw\] {
     padding-left: 6.4cqw;

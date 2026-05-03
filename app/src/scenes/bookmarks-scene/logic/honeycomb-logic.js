@@ -1,5 +1,3 @@
-import { bookmarkedNovelStore } from "../../services/store-service.js";
-
 // Bookmark hex width and height in cqw
 export const BOOKMARK_HEX_W_CQW = 29.6;
 export const BOOKMARK_HEX_H_CQW = 26.6;
@@ -81,16 +79,4 @@ export function buildBookmarkHoneycombModel(novels) {
     boxWidth: honeycombBoxWidth(colCount),
     boxHeight: honeycombBoxHeight(columns),
   };
-}
-
-// Load the catalogue and return the novels that appear in bookmarks (excludes „Einstieg“)
-export async function fetchBookmarkedSelectableNovels() {
-  const response = await fetch("assets/json/novels.json");
-  const data = await response.json();
-  const allNovels = data["visualNovels"];
-  const selectableNovels = allNovels.filter((n) => n.name !== "Einstieg");
-  const validNames = selectableNovels.map((n) => n.name);
-
-  const bookmarkedNames = bookmarkedNovelStore.load(validNames);
-  return selectableNovels.filter((n) => bookmarkedNames.has(n.name));
 }
