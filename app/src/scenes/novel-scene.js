@@ -73,7 +73,7 @@ class NovelScene extends HTMLElement {
 
       case 2: //Character Join Event
         console.log("Character Join Event");
-        this.addCharacter();
+        await this.addCharacter();
         break;
       case 3: //Character Exit Event
 
@@ -271,12 +271,12 @@ class NovelScene extends HTMLElement {
   }
 
 
-  addCharacter() {
+  async addCharacter() {
     if(this.currentEvent['eventType'] != 2) throw "Invalid Event Type"
     const character = document.createElement("character-box");
     character.id = `character-${this.currentEvent['character']}`;
     this.querySelector('#background').appendChild(character);
-    character.characterJoins(this.novel['name'], this.currentEvent['character']);
+    await character.characterJoins(this.novel['name'], this.currentEvent['character']);
   }
 
 

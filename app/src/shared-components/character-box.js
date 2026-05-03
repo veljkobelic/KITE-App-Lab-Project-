@@ -147,7 +147,7 @@ class CharacterBox extends HTMLElement {
   updateCharacterExpression(expressionId) {
     this.currentExpression = expressionId;
     const face = this.querySelector('#ImgFace');
-    face.src = this.getImagePath("Hair", this.currentExpression, false);
+    face.src = this.getImagePath("Face", this.currentExpression, false);
 
     // Play animations based on new Expression
     switch(expressionId) {
