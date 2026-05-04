@@ -191,9 +191,12 @@ class CharacterBox extends HTMLElement {
 
   speaking = false;
   speakAnimationFrame = 0;
+  speakingId;
 
   startSpeaking() {
+    if(this.speaking == true) throw "Already speaking"
     this.speaking = true;
+    this.speakingId = crypto.randomUUID();
     this.animationSpeak();
   }
 
@@ -204,9 +207,10 @@ class CharacterBox extends HTMLElement {
   animationSpeak = () => {
     console.log("Starting animation Speak");
     const face = this.querySelector("#ImgFace");
+    const id = this.speakingId;
 
     const animate = () => {
-      if(this.speaking) {
+      if(this.speaking && this.speakingId == id) {
         face.src = this.getImagePath("Face", this.currentExpression, this.speakAnimationFrame ? true : false);
         this.speakAnimationFrame = (++this.speakAnimationFrame) % 2;
         setTimeout(() => requestAnimationFrame(animate), 300);
@@ -217,6 +221,8 @@ class CharacterBox extends HTMLElement {
 
     requestAnimationFrame(animate);
   }
+
+
 
   /////
   //  Animation : Scared

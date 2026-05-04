@@ -77,9 +77,10 @@ class NovelScene extends HTMLElement {
   }
 
   async resolveCurrentEvent() {
-    let allCharacters = this.querySelectorAll('character-box');
-    allCharacters.forEach(c => c.stopSpeaking());
+    let allCharacters = Array.from(this.querySelectorAll('character-box'));
+    console.log(allCharacters);
     let character = this.querySelector(`#character-${this.currentEvent['character']}`)
+    allCharacters.filter(c => c != character || this.currentEvent['eventType'] != 4).forEach(c => c.stopSpeaking());
     if(character) character.updateCharacterExpression(this.currentEvent['expressionType']);
     switch(this.currentEvent['eventType']) {
       case 1: //Set Background Event
