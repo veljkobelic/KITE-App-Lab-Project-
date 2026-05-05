@@ -87,24 +87,24 @@ export class AboutKiteScene extends HTMLElement {
   // Build the HTML for the main column
   buildMainColumnHtml(novel) {
     return `
-      <div class="flex w-full justify-center pb-[2cqw] pt-[2cqw]">
+      <div class="flex w-full justify-center pb-[4cqw] pt-[4cqw]">
         ${this.buildHexHtml(novel)}
       </div>
-      <h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#213a60]">
-        KITE – kurz erklärt
-      </h1>
+      <p class="mb-[3.2cqw] text-[3.6cqw] font-semibold text-[#0b1a2d]">
+        KITE - kurz erklärt
+      </p>
       ${renderDocumentSections(AboutKiteScene.sections)}
-      <div class="mt-[8cqw] flex w-full max-w-full flex-col gap-[3.2cqw]">
+      <div class="mt-[8cqw] flex w-full max-w-full flex-col items-center gap-[3.2cqw]">
         <button type="button" data-about-nav="novel-selector"
-          class="w-full cursor-pointer rounded-[0.6cqw] border-[0.15cqw] border-transparent bg-[#0B1A2D] py-[3.6cqw] text-center text-[2.6cqw] font-bold uppercase tracking-wider text-white transition-opacity active:opacity-80">
+          class="w-[62cqw] max-w-full cursor-pointer rounded border-[0.1cqw] border-transparent bg-[#0B1A2D] px-[1.8cqw] py-[3.2cqw] text-center text-[3.2cqw] font-bold uppercase tracking-wider text-white transition-opacity active:opacity-80">
           ZUR NOVEL-AUSWAHL
         </button>
         <button type="button" data-about-nav="einstieg"
-          class="w-full cursor-pointer rounded-[0.6cqw] border-[0.15cqw] border-[#0B1A2D] bg-white py-[3.6cqw] text-center text-[2.6cqw] font-bold uppercase tracking-wider text-[#0B1A2D] transition-opacity active:opacity-80">
+          class="w-[62cqw] max-w-full cursor-pointer rounded border-[0.1cqw] border-[#0B1A2D] bg-transparent px-[1.8cqw] py-[3.2cqw] text-center text-[3.2cqw] font-bold uppercase tracking-wider text-[#0B1A2D] transition-opacity active:opacity-80">
           ZUR EINSTIEGSNOVEL
         </button>
         <button type="button" data-about-nav="knowledge"
-          class="w-full cursor-pointer rounded-[0.6cqw] border-[0.15cqw] border-[#0B1A2D] bg-white py-[3.6cqw] text-center text-[2.6cqw] font-bold uppercase tracking-wider text-[#0B1A2D] transition-opacity active:opacity-80">
+          class="w-[62cqw] max-w-full cursor-pointer rounded border-[0.1cqw] border-[#0B1A2D] bg-transparent px-[1.8cqw] py-[3.2cqw] text-center text-[3.2cqw] font-bold uppercase tracking-wider text-[#0B1A2D] transition-opacity active:opacity-80">
           ZUR WISSENSBASIS
         </button>
       </div>

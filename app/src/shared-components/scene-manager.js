@@ -55,10 +55,23 @@ class SceneManager extends HTMLElement {
   switchToLastScene() {
     if (this.sceneHistory.length > 1) {
       // Remove current scene from the stack
-      this.sceneHistory.pop(); 
-      
-       // Create and load the previous scene
-      const lastSceneData = this.sceneHistory[this.sceneHistory.length - 1]; 
+      this.sceneHistory.pop();
+
+      // Special-case: if a scene was opened from about-kite via a path
+      // that inserted novel-selector in between, "Zurück" should still
+      // return to about-kite-scene.
+      const previousScene = this.sceneHistory[this.sceneHistory.length - 1];
+      const beforePreviousScene = this.sceneHistory[this.sceneHistory.length - 2];
+      if (
+        this.sceneHistory.length > 1 &&
+        previousScene?.scene === "novel-selector" &&
+        beforePreviousScene?.scene === "about-kite-scene"
+      ) {
+        this.sceneHistory.pop();
+      }
+
+      // Create and load the previous scene
+      const lastSceneData = this.sceneHistory[this.sceneHistory.length - 1];
       const newScene = document.createElement(lastSceneData.scene.toLowerCase());
       newScene.args = lastSceneData.args;
       this.replaceChildren(newScene);
