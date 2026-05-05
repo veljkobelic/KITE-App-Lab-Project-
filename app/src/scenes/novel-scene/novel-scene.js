@@ -1,10 +1,10 @@
 
-import "../../shared-components/dialogue-list.js";
-import "../../shared-components/character-box.js";
+import "./components/dialogue-list/dialogue-list.js";
+import {CharacterBox} from "./components/character-box/character-box.js";
 import "../../shared-components/headers/back-header.js";
 import "../../shared-components/headers/base-header.js";
 import "./components/continue-pop-up.js"
-import "./components/pause-pop-up.js";
+import"./components/pause-pop-up.js";
 
 class NovelScene extends HTMLElement {
   
@@ -78,9 +78,8 @@ class NovelScene extends HTMLElement {
 
   async resolveCurrentEvent() {
     let allCharacters = Array.from(this.querySelectorAll('character-box'));
-    console.log(allCharacters);
     let character = this.querySelector(`#character-${this.currentEvent['character']}`)
-    allCharacters.filter(c => c != character || this.currentEvent['eventType'] != 4).forEach(c => c.stopSpeaking());
+    allCharacters.filter(c => c != character || this.currentEvent['eventType'] != 4).forEach(c => c.setSpeakingState(false));
     if(character) character.updateCharacterExpression(this.currentEvent['expressionType']);
     switch(this.currentEvent['eventType']) {
       case 1: //Set Background Event
@@ -98,7 +97,7 @@ class NovelScene extends HTMLElement {
         break;
 
       case 4: //Show Message Event
-        try {character.startSpeaking();} catch {}
+        if(character) character.setSpeakingState(true);
         await this.dialogueList.showMessage(this.currentEvent['text'], false,  this.currentEvent['character']);
         break;
       case 5: //Add Choice Event
@@ -290,10 +289,12 @@ class NovelScene extends HTMLElement {
 
   async addCharacter() {
     if(this.currentEvent['eventType'] != 2) throw "Invalid Event Type"
-    const character = document.createElement("character-box");
-    character.id = `character-${this.currentEvent['character']}`;
+    // const character = document.createElement("character-box");
+    // character.id = `character-${this.currentEvent['character']}`;
+    // this.querySelector('#background').appendChild(character);
+    // await character.characterJoins(this.novel['name'], this.currentEvent['character']);
+    const character = await CharacterBox.create(this.novel['name'], this.currentEvent['character']);
     this.querySelector('#background').appendChild(character);
-    await character.characterJoins(this.novel['name'], this.currentEvent['character']);
   }
 
 
