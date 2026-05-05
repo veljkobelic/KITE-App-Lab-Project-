@@ -1,4 +1,6 @@
-export function animationBlink(animationStatus, eyesElement) {
+import { pathFinding } from "../path-finding-service.js";
+
+export function animationBlink(animationStatus, eyesElement, characterInfo) {
   const blinkAnimationOrder = {
     0:"Eyes_Open",
     1:"Eyes_Half_Open",
@@ -10,7 +12,7 @@ export function animationBlink(animationStatus, eyesElement) {
   };
 
   function animate() {
-    eyesElement.src = `assets/Images/Character/EyesImages/${blinkAnimationOrder[blinkAnimationOrder['currentFrame']++]}.png`
+    eyesElement.src = pathFinding(characterInfo, "Eyes", blinkAnimationOrder[blinkAnimationOrder['currentFrame']++]);
     if(blinkAnimationOrder['currentFrame'] < blinkAnimationOrder['frames']) {
       setTimeout(() => requestAnimationFrame(animate), 100);
     } else {

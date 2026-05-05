@@ -1,7 +1,7 @@
 import { pathFinding } from "./path-finding-service.js";
 
 import { animationBlink } from "./animations/animation-blink.js";
-import { animationSpeak } from "./animations/animationSpeak.js";
+import { animationSpeak } from "./animations/animation-speak.js";
 import { animationScared } from "./animations/animation-scared.js";
 import { animationAmazed } from "./animations/animation-amazed.js";
 import { animationQuestioning } from "./animations/animation-questioning.js";
@@ -41,7 +41,7 @@ export class AnimationHandler {
   setBlinkingState(value) {
     this.animationStatus["blinking"] = value;
     console.log(this.eyesElement);
-    if (value) animationBlink(this.animationStatus, this.eyesElement);
+    if (value) animationBlink(this.animationStatus, this.eyesElement, this.characterBox.characterInfo);
   }
 
   setSpeakingState(value) {
