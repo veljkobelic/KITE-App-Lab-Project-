@@ -14,13 +14,16 @@ class KnowledgeScene extends HTMLElement {
     this.categoryElements = [];
   }
 
-  connectedCallback() {
+  async connectedCallback() {
     const knowledgeSceneContainer = document.createElement("knowledge-scene-container");
     this.appendChild(knowledgeSceneContainer)
-    this.mainScrollContainer = document.querySelector("#main-scroll-container");
+    this.mainScrollContainer = knowledgeSceneContainer.querySelector("#main-scroll-container");
 
     this.buildSearchBar();
-    this.buildAccordionList();
+    await this.buildAccordionList();
+    console.log("Scene Args empfangen:", this.args);
+    const savedState = readJson(STORAGE_KEYS.knowledgeUIState, null);
+    console.log("Gefundener State im Storage:", savedState);
 
     if (this.args && this.args.restoreState) {
         this.restoreState(); 
