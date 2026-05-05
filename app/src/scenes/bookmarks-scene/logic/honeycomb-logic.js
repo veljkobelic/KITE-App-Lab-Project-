@@ -1,9 +1,10 @@
 // Bookmark hex width and height in cqw
 export const BOOKMARK_HEX_W_CQW = 29.6;
 export const BOOKMARK_HEX_H_CQW = 26.6;
+const BOOKMARK_HEX_GAP_CQW = 1.2;
 
-const COL_STEP_CQW = BOOKMARK_HEX_W_CQW * 0.82; // This is the horizontal step between neighbouring columns
-const ROW_STEP_CQW = BOOKMARK_HEX_H_CQW * 1; // This is the vertical step between neighbouring rows in one column
+const COL_STEP_CQW = BOOKMARK_HEX_W_CQW * 0.82 + BOOKMARK_HEX_GAP_CQW; // Horizontal step between neighbouring columns
+const ROW_STEP_CQW = BOOKMARK_HEX_H_CQW + BOOKMARK_HEX_GAP_CQW; // Vertical step between neighbouring rows in one column
 const MID_STAGGER_CQW = ROW_STEP_CQW * 0.5; // This is the stagger for the odd columns
 
 // Count the number of columns for the bookmark honeycomb

@@ -28,8 +28,6 @@ function createAbsoluteBookmarkHexMarkup(novel, leftCqw, topCqw) {
           <path
             d="M 96.5,0 L 209.5,0 Q 229.5,0 239.5,17.3 L 296,115.7 Q 306,133 296,150.3 L 239.5,248.7 Q 229.5,266 209.5,266 L 96.5,266 Q 76.5,266 66.5,248.7 L 10,150.3 Q 0,133 10,115.7 L 66.5,17.3 Q 76.5,0 96.5,0 Z"
             fill="${novel.novelColor}"
-            stroke="${novel.novelFrameColor}"
-            stroke-width="12"
           />
         </svg>
 
