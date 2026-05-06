@@ -1,3 +1,5 @@
+import { addDragScrolling } from "../../../services/drag-scrolling.js";
+
 export class KnowledgeSceneContainer extends HTMLElement {
 
     constructor() {
@@ -28,6 +30,8 @@ export class KnowledgeSceneContainer extends HTMLElement {
         this.mainScrollContainer = document.createElement('div');
         this.mainScrollContainer.id = "main-scroll-container";
         this.mainScrollContainer.className = "flex-1 overflow-y-auto overflow-x-hidden flex flex-col items-center w-full pb-[10cqw] px-[6cqw] no-scrollbar";
+        addDragScrolling(this.mainScrollContainer);
+
 
         this.buildTopSection();
 
