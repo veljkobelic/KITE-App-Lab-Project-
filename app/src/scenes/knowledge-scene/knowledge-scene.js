@@ -1,7 +1,5 @@
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/footer.js"; 
-import { readJson, writeJson, remove, STORAGE_KEYS } from "../../services/store-service.js";
 import { KnowledgeSceneContainer } from "./components/knowledge-scene-container.js";
+import { restoreState, readState, writeState } from "./logic/restore-logic.js";
 
 class KnowledgeScene extends HTMLElement {
   
@@ -21,15 +19,9 @@ class KnowledgeScene extends HTMLElement {
 
     this.buildSearchBar();
     await this.buildAccordionList();
-    console.log("Scene Args empfangen:", this.args);
-    const savedState = readJson(STORAGE_KEYS.knowledgeUIState, null);
-    console.log("Gefundener State im Storage:", savedState);
 
-    if (this.args && this.args.restoreState) {
-        this.restoreState(); 
-    } else {
-        remove(STORAGE_KEYS.knowledgeUIState);
-    }
+    // Reading the state to load the opened dropdowns
+    readState(this.args, this.categoryElements);
   }
 
   // When switching to the cards scene the UI state should be saved when turning back again to the knowledge scene
@@ -42,30 +34,7 @@ class KnowledgeScene extends HTMLElement {
     };
 
     // Save UI state to storage
-    writeJson(STORAGE_KEYS.knowledgeUIState, state);
-  }
-
-  // Load the left off state before the scene was switched
-  restoreState() {
-    // Fallback
-    const state = readJson(STORAGE_KEYS.knowledgeUIState, null);
-    if (!state) return;
-
-    // Check if dropdowns where open
-    if(state.openCategories) {
-        this.categoryElements.forEach((catWrapper, index) => {
-            const shouldBeOpen = state.openCategories[index];
-            if (shouldBeOpen) {
-                const catBtn = catWrapper.firstElementChild;
-                const chevron = catBtn.querySelector('img');
-                const cardsWrapper = catWrapper.lastElementChild;
-
-                cardsWrapper.classList.remove('hidden');
-                cardsWrapper.classList.add('flex');
-                if (chevron) chevron.src = "assets/Images/DropDown/Arrow_Down.png";
-            }
-        });
-    }
+    writeState(state);
   }
 
   // --- UI AUFBAU ---
