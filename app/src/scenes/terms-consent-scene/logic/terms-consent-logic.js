@@ -1,5 +1,8 @@
 export const LEGAL_CONSENT_STORAGE_KEY = "kite-legal-consent";
 
+/** Set to `true` to always open the terms screen first (ignores cached consent). */
+export const DEBUG_ALWAYS_SHOW_TERMS_CONSENT = true;
+
 /** Short hint when a row is expanded — full legal texts live in „Rechtliche Informationen“. */
 const ACCORDION_ROWS = [
   {

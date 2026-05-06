@@ -5,7 +5,10 @@ import "../scenes/novel-selector.js";
 import "../scenes/novel-selector-sidebar.js";
 import "../scenes/bookmarks-scene/index.js";
 import "../scenes/terms-consent-scene/index.js";
-import { hasLegalConsentCached } from "../scenes/terms-consent-scene/logic/terms-consent-logic.js";
+import {
+  DEBUG_ALWAYS_SHOW_TERMS_CONSENT,
+  hasLegalConsentCached,
+} from "../scenes/terms-consent-scene/logic/terms-consent-logic.js";
 import "../scenes/legal_information/legal-information-scene.js";
 import "../scenes/legal_information/dataprivacy-scene.js";
 import "../scenes/legal_information/imprint-scene.js";
@@ -25,7 +28,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clearScene(event)});
     this.addEventListener("sm-back", () => { this.switchToLastScene() });
 
-    if (hasLegalConsentCached()) {
+    if (hasLegalConsentCached() && !DEBUG_ALWAYS_SHOW_TERMS_CONSENT) {
       const startScene = document.createElement("start-scene");
       this.appendChild(startScene);
       this.sceneHistory.push({ scene: "start-scene", args: null });
