@@ -25,7 +25,7 @@ class CardScene extends HTMLElement {
         this.detailTitle.innerText = this.args.title;
 
         this.detailText = document.createElement('p');
-        this.detailText.className = "text-[#14305d] text-[3cqw] leading-[4cqw] whitespace-pre-wrap"; // whitespace-pre-wrap respektiert Zeilenumbrüche im Text
+        this.detailText.className = "text-[#14305d] text-[3.3cqw] leading-[5cqw] whitespace-pre-wrap"; // whitespace-pre-wrap respektiert Zeilenumbrüche im Text
 
         if (this.args.sourceUrl) {
             // Wir suchen das Wort "(Quelle)" im Text und ersetzen es durch einen echten HTML-Link
