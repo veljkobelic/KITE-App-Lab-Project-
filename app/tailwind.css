@@ -933,6 +933,9 @@
   .text-\[3\.2cqw\] {
     font-size: 3.2cqw;
   }
+  .text-\[3\.3cqw\] {
+    font-size: 3.3cqw;
+  }
   .text-\[3\.5cqw\] {
     font-size: 3.5cqw;
   }
@@ -967,10 +970,6 @@
   .leading-\[4\.5cqw\] {
     --tw-leading: 4.5cqw;
     line-height: 4.5cqw;
-  }
-  .leading-\[4cqw\] {
-    --tw-leading: 4cqw;
-    line-height: 4cqw;
   }
   .leading-\[5cqw\] {
     --tw-leading: 5cqw;
