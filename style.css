@@ -63,6 +63,7 @@
     animation: swipeBlue 0.5s ease-in-out forwards;
   }
 
+
   @keyframes popInBounce {
     0% {
       opacity: 0;
@@ -70,7 +71,7 @@
     }
     45% {
       opacity: 1;
-      transform: scale(1.01);
+      transform: scale(1.01);  
     }
     75% {
       transform: scaleX(0.7) scaleY(1);
@@ -96,15 +97,15 @@
     @apply bg-[url(assets/Images/Buttons/button_play.png)]
   }
 
-  .button-remember {
+  .button-bookmark {
     @apply bg-[url(assets/Images/Buttons/Button_Remeber.png)]
   }
 
-  .button-forget {
+  .button-unbookmark {
     @apply bg-[url(assets/Images/Buttons/Button_Forget.png)]
   }
 
-  .hex-remembered-bookmark {
+  .hex-bookmarked-marker {
     @apply pointer-events-none absolute z-20 top-[1cqw] left-1/2 w-[8cqw] h-[8cqw] translate-x-[calc(-50%+3.5cqw)] bg-contain bg-no-repeat bg-top bg-[url(assets/Images/FoundersBubble/bookmark_sign.png)];
   }
 }
