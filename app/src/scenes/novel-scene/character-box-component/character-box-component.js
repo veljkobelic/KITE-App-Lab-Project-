@@ -1,7 +1,7 @@
-import { pathFinding } from "./services/path-finding-service.js";
-import { characterInfoLoader } from "./services/character-info-loader-service.js";
-import { addElements } from "./services/add-elements-service.js";
-import { AnimationHandler } from "./services/animation-handler.js";
+import { pathFinding } from "./path-finding-service.js";
+import { characterInfoLoader } from "./character-info-loader-service.js";
+import { addElements } from "./add-elements-service.js";
+import { AnimationHandler } from "./animation-handler/animation-handler.js";
 
 export class CharacterBox extends HTMLElement {
   

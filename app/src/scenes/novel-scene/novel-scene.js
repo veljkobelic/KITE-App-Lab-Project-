@@ -1,10 +1,10 @@
 
-import "./components/dialogue-list/dialogue-list.js";
-import {CharacterBox} from "./components/character-box/character-box.js";
+import "./dialogue-list-component/dialogue-list-component.js";
+import {CharacterBox} from "./character-box-component/character-box-component.js";
 import "../../shared-components/headers/back-header.js";
 import "../../shared-components/headers/base-header.js";
-import "./components/continue-pop-up.js"
-import"./components/pause-pop-up.js";
+import "./continue-pop-up-component.js"
+import"./pause-pop-up-component.js";
 
 class NovelScene extends HTMLElement {
   
