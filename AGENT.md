@@ -9,3 +9,5 @@ This is a lightweight, web-based Visual Novel application. The project prioritiz
 - Use Tailwind CSS classes for all styling.
 - After adding new Tailwind classes in JS or `app/index.html`, rebuild CSS: `npx @tailwindcss/cli -i ./style.css -o ./app/tailwind.css`. Utilities are scanned from `./app/index.html` and `./app/src/**/*.js` (`@source` in root `style.css`).
 - Code Style: Use clean, readable JavaScript with simple English comments. (Using // instead of /*)
+
+## Folder structure
