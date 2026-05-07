@@ -1,10 +1,10 @@
 import { pathFinding } from "../path-finding-service.js";
 
-import { animationBlink } from "../animations/animation-blink.js";
-import { animationSpeak } from "../animations/animation-speak.js";
-import { animationScared } from "../animations/animation-scared.js";
-import { animationAmazed } from "../animations/animation-amazed.js";
-import { animationQuestioning } from "../animations/animation-questioning.js";
+import { animationBlink } from "./animation-blink-service.js";
+import { animationSpeak } from "./animation-speak-service.js";
+import { animationScared } from "./animation-scared-service.js";
+import { animationAmazed } from "./animation-amazed-service.js";
+import { animationQuestioning } from "./animation-questioning-service.js";
 
 export class AnimationHandler {
 

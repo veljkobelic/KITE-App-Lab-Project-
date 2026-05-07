@@ -18,17 +18,13 @@ export class CharacterBox extends HTMLElement {
     return newCharacterBox
   }
 
-  connectedCallback() {
-    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30", "origin-[50%_20%]");
-    this.setCharacterPosition();
-  }
-
   disconnectedCallback() {
     this.animationHandler.setBlinkingState(false);
   }
 
   async load() {
     console.log("Load");
+    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30", "origin-[50%_20%]");
     this.id = `character-${this.characterId}`
     this.characterInfo = await characterInfoLoader(this.novelName, this.characterId);
     console.log(this.characterInfo);
@@ -36,6 +32,8 @@ export class CharacterBox extends HTMLElement {
     await addElements(this, this.characterInfo);
 
     this.animationHandler = new AnimationHandler(this);
+    this.setCharacterPosition();
+    console.log("Loaded");
   }
 
   setCharacterPosition() {
