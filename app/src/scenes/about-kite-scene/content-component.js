@@ -3,6 +3,7 @@ import {
   renderDocumentSections,
 } from "../../shared-components/document-page-shared.js";
 
+// The sections for the About Kite content component
 const ABOUT_KITE_SECTIONS = [
   {
     heading: "Was ist KITE?",
@@ -60,6 +61,7 @@ const ABOUT_KITE_SECTIONS = [
   },
 ];
 
+// Build the HTML for the hexagon
 function buildAboutKiteHexHtml(novel) {
   const fill = novel.novelColor ?? "#aa1c02";
   const stroke = novel.novelFrameColor ?? "#d04c03";
@@ -81,6 +83,7 @@ function buildAboutKiteHexHtml(novel) {
   `;
 }
 
+// Build the HTML for the content component
 export function buildAboutKiteContentComponent(einstiegNovel) {
   return `
     <div class="flex w-full justify-center pb-[4cqw] pt-[4cqw]">
@@ -107,6 +110,7 @@ export function buildAboutKiteContentComponent(einstiegNovel) {
   `;
 }
 
+// Wire the about kite content navigation
 export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
   hostEl.querySelector('[data-about-nav="novel-selector"]')?.addEventListener(
     "click",
@@ -121,6 +125,7 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
     },
   );
 
+  // Wire the einstieg button
   hostEl.querySelector('[data-about-nav="einstieg"]')?.addEventListener(
     "click",
     () => {
@@ -137,6 +142,7 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
     },
   );
 
+  // Wire the knowledge button
   hostEl.querySelector('[data-about-nav="knowledge"]')?.addEventListener(
     "click",
     () => {

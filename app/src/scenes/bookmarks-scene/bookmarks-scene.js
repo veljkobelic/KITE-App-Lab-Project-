@@ -4,6 +4,8 @@ import { bookmarkedNovelStore } from "../../services/store-service.js";
 import { initHoneycombComponent } from "./honeycomb-component.js";
 
 class BookmarksScene extends HTMLElement {
+
+  // Fetch the bookmarked selectable novels
   async fetchBookmarkedSelectableNovels() {
     const response = await fetch("assets/json/novels.json");
     const data = await response.json();
@@ -49,6 +51,7 @@ class BookmarksScene extends HTMLElement {
       </div>
     `;
 
+    // Fetch the bookmarked selectable novels and initialize the honeycomb component
     const novelsToShow = await this.fetchBookmarkedSelectableNovels();
     initHoneycombComponent(this, novelsToShow);
   }

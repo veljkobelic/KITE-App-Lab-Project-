@@ -9,6 +9,8 @@ import {
 } from "./content-component.js";
 
 export class AboutKiteScene extends HTMLElement {
+
+  // Fetch the Einstieg Novel
   async fetchEinstiegNovel() {
     const defaultEinstieg = {
       title: "Mehr zu KITE",
@@ -17,6 +19,7 @@ export class AboutKiteScene extends HTMLElement {
       name: "Einstieg",
     };
 
+    // Load the Einstieg Novel
     let novel = { ...defaultEinstieg };
     try {
       const res = await fetch("assets/json/novels.json");
@@ -29,6 +32,7 @@ export class AboutKiteScene extends HTMLElement {
     return novel;
   }
 
+  // Initialize the About Kite Scene
   async connectedCallback() {
     this.classList.add(
       "flex",
@@ -39,6 +43,7 @@ export class AboutKiteScene extends HTMLElement {
       "overflow-hidden",
     );
 
+    // Fetch the Einstieg Novel and initialize the content component
     const einstiegNovel = await this.fetchEinstiegNovel();
     this.innerHTML = documentPageShell(
       buildAboutKiteContentComponent(einstiegNovel),
