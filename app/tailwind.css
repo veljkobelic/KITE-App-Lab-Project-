@@ -1,4 +1,4 @@
-/*! tailwindcss v4.2.4 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v4.2.2 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -25,7 +25,6 @@
     --leading-snug: 1.375;
     --leading-normal: 1.5;
     --leading-relaxed: 1.625;
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -597,6 +596,9 @@
   .gap-\[3\.2cqw\] {
     gap: 3.2cqw;
   }
+  .gap-\[4\.5cqw\] {
+    gap: 4.5cqw;
+  }
   .gap-\[4cqw\] {
     gap: 4cqw;
   }
@@ -671,6 +673,10 @@
     border-style: var(--tw-border-style);
     border-width: 0.5cqw;
   }
+  .border-\[1\.5px\] {
+    border-style: var(--tw-border-style);
+    border-width: 1.5px;
+  }
   .border-r-\[2cqw\] {
     border-right-style: var(--tw-border-style);
     border-right-width: 2cqw;
@@ -689,6 +695,9 @@
   }
   .border-\[\#0b1a2d\] {
     border-color: #0b1a2d;
+  }
+  .border-\[\#14305d\] {
+    border-color: #14305d;
   }
   .border-gray-100 {
     border-color: var(--color-gray-100);
@@ -837,8 +846,14 @@
   .px-\[6cqw\] {
     padding-inline: 6cqw;
   }
+  .px-\[8cqw\] {
+    padding-inline: 8cqw;
+  }
   .px-\[9\.6cqw\] {
     padding-inline: 9.6cqw;
+  }
+  .py-\[0\.2cqw\] {
+    padding-block: 0.2cqw;
   }
   .py-\[1\.6cqw\] {
     padding-block: 1.6cqw;
@@ -891,6 +906,9 @@
   .text-\[2\.6cqw\] {
     font-size: 2.6cqw;
   }
+  .text-\[2\.7cqw\] {
+    font-size: 2.7cqw;
+  }
   .text-\[2\.8cqw\] {
     font-size: 2.8cqw;
   }
@@ -905,6 +923,9 @@
   }
   .text-\[3cqw\] {
     font-size: 3cqw;
+  }
+  .text-\[4\.5cqw\] {
+    font-size: 4.5cqw;
   }
   .text-\[4\.8cqw\] {
     font-size: 4.8cqw;
@@ -924,6 +945,14 @@
   .leading-\[1\.55\] {
     --tw-leading: 1.55;
     line-height: 1.55;
+  }
+  .leading-\[5\.5cqw\] {
+    --tw-leading: 5.5cqw;
+    line-height: 5.5cqw;
+  }
+  .leading-\[6cqw\] {
+    --tw-leading: 6cqw;
+    line-height: 6cqw;
   }
   .leading-normal {
     --tw-leading: var(--leading-normal);
@@ -968,6 +997,9 @@
   .break-words {
     overflow-wrap: break-word;
   }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
   .text-\[\#0b1a2d\] {
     color: #0b1a2d;
   }
@@ -994,6 +1026,9 @@
   }
   .uppercase {
     text-transform: uppercase;
+  }
+  .italic {
+    font-style: italic;
   }
   .underline {
     text-decoration-line: underline;
