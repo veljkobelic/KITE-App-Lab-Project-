@@ -8,6 +8,7 @@ import "../scenes/legal_information/legal-information-scene.js";
 import "../scenes/legal_information/dataprivacy-scene.js";
 import "../scenes/legal_information/imprint-scene.js";
 import "../scenes/legal_information/tos-scene.js";
+import "../scenes/completion-scene/completion-scene.js";
 
 class SceneManager extends HTMLElement {
   
