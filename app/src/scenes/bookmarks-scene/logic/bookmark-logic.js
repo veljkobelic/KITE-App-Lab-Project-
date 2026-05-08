@@ -4,11 +4,11 @@ import {
   BOOKMARK_HEX_H_CQW,
   buildBookmarkHoneycombModel,
 } from "./honeycomb-logic.js";
+import { fetchFromJson } from "../../../services/fetch-service.js";
 
 // Load the catalogue and return the novels that appear in bookmarks (excludes „Einstieg“)
 export async function fetchBookmarkedSelectableNovels() {
-  const response = await fetch("assets/json/novels.json");
-  const data = await response.json();
+  const data = await fetchFromJson("assets/json/novels.json");
   const allNovels = data["visualNovels"];
   const selectableNovels = allNovels.filter((n) => n.name !== "Einstieg");
   const validNames = selectableNovels.map((n) => n.name);

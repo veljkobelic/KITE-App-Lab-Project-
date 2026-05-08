@@ -7,6 +7,7 @@ import {
   legalPageShell,
   renderLegalSections,
 } from "./legal-shared.js";
+import { fetchFromJson } from "../../services/fetch-service.js";
 
 class TosScene extends HTMLElement {
   async connectedCallback() {
@@ -15,8 +16,7 @@ class TosScene extends HTMLElement {
 
     // data.nutzungsbedingungen: title + sections[]
     try {
-      const res = await fetch("assets/json/legal-content.json");
-      const data = await res.json();
+      const data = await fetchFromJson("assets/json/legal-content.json");
       const block = data.nutzungsbedingungen;
       if (block) {
         const title = escapeHtml(block.title || "Nutzungsbedingungen");

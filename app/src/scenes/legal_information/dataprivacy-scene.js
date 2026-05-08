@@ -9,6 +9,7 @@ import {
   renderDataprivacyToolbar,
   renderLegalSections,
 } from "./legal-shared.js";
+import { fetchFromJson } from "../../services/fetch-service.js";
 
 class DataprivacyScene extends HTMLElement {
   async connectedCallback() {
@@ -19,8 +20,7 @@ class DataprivacyScene extends HTMLElement {
     let toolbar = null;
     // data.datenschutz: title, toolbar (reset + info), sections[]
     try {
-      const res = await fetch("assets/json/legal-content.json");
-      const data = await res.json();
+      const data = await fetchFromJson("assets/json/legal-content.json");
       const block = data.datenschutz;
       if (block) {
         const title = escapeHtml(block.title || "Datenschutz");

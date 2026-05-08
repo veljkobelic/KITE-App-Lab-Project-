@@ -7,6 +7,7 @@ import {
   legalPageShell,
   renderLegalSections,
 } from "./legal-shared.js";
+import { fetchFromJson } from "../../services/fetch-service.js";
 
 class ImprintScene extends HTMLElement {
   async connectedCallback() {
@@ -15,8 +16,7 @@ class ImprintScene extends HTMLElement {
 
     // data.impressum: title + sections[]
     try {
-      const res = await fetch("assets/json/legal-content.json");
-      const data = await res.json();
+      const data = await fetchFromJson("assets/json/legal-content.json");
       const block = data.impressum;
       if (block) {
         const title = escapeHtml(block.title || "Impressum");
