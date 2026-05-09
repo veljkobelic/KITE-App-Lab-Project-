@@ -1,6 +1,6 @@
 import { pathFinding } from "./path-finding-service.js";
 
-export const addElements = (CharacterBox, characterInfo) => {
+export async function addElements(CharacterBox, characterInfo) {
   console.log("addElements");
   let paths = []
   paths.push(['ImgHead', pathFinding(characterInfo, "Head")]);
@@ -12,7 +12,7 @@ export const addElements = (CharacterBox, characterInfo) => {
   if(characterInfo["headset"]) paths.push(['ImgHeadset', pathFinding(characterInfo, "Headset")]);
   
   //Hands
-  const handsResponse = fetch(pathFinding(characterInfo, 'Hands'), { method: 'HEAD'})
+  const handsResponse = await fetch(pathFinding(characterInfo, 'Hands'), { method: 'HEAD'})
   if(handsResponse.ok) {
     paths.push(['ImgHands', pathFinding(characterInfo, "Hands")]);
   }

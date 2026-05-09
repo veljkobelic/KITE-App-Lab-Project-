@@ -11,6 +11,7 @@ export class CharacterBox extends HTMLElement {
   animationHandler;
 
   static async create(novelName, characterId) {
+    console.log("Creating CharacterBox");
     const newCharacterBox = document.createElement('character-box');
     newCharacterBox.novelName = novelName;
     newCharacterBox.characterId = characterId;

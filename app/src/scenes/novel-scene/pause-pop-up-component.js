@@ -1,8 +1,14 @@
-class PausePopUp extends HTMLElement {
+export class PausePopUp extends HTMLElement {
   
   constructor() {
     super();
-  } 
+  }
+
+  static create(novel) {
+    const pausePopUp = document.createElement('pause-pop-up');
+    pausePopUp.novel = novel;
+    return pausePopUp;
+  }
 
   connectedCallback() {
     if (this.novel) {
