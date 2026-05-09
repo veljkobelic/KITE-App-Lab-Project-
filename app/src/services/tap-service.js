@@ -31,3 +31,18 @@ export function addOpenOnTapOnly(target, onTap, moveThresholdPx = TAP_MOVE_THRES
         window.addEventListener('pointercancel', onEnd, true);
     });
 }
+
+// Binds a click event to an anchor element that opens a new window in a new tab
+export function bindTapOnlyExternalLink(anchorEl, url) {
+    const open = () => {
+        window.open(url, "_blank", "noopener,noreferrer");
+    };
+    anchorEl.addEventListener("click", (e) => e.preventDefault());
+    anchorEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+        }
+    });
+    addOpenOnTapOnly(anchorEl, open);
+}
