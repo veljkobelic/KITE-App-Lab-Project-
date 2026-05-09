@@ -2,11 +2,15 @@ import "../scenes/start-scene.js";
 import "../scenes/settings-scene.js";
 import "../scenes/novel-scene/novel-scene.js";
 import "../scenes/novel-selector.js";
+import "../scenes/links-scene/links-scene.js";
 import "../scenes/novel-selector-sidebar.js";
+import "../scenes/bookmarks-scene/index.js";
 import "../scenes/legal_information/legal-information-scene.js";
 import "../scenes/legal_information/dataprivacy-scene.js";
 import "../scenes/legal_information/imprint-scene.js";
 import "../scenes/legal_information/tos-scene.js";
+import "../scenes/completion-scene/completion-scene.js";
+import "../scenes/knowledge-scene/knowledge-scene.js";
 
 class SceneManager extends HTMLElement {
   
