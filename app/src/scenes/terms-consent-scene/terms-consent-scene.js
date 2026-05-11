@@ -36,7 +36,7 @@ export class TermsConsentScene extends HTMLElement {
   // Persist that the user agreed to the terms
   static saveLegalConsent() {
     try {
-      localStorage.setItem(LEGAL_CONSENT_STORAGE_KEY, JSON.stringify({ v: 1 }));
+      localStorage.setItem(LEGAL_CONSENT_STORAGE_KEY, "accepted");
     } catch (_) {
       // ignore quota / private mode
     }
