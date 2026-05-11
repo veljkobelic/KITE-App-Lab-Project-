@@ -5,49 +5,48 @@ export class MessageContainer extends HTMLElement {
   }
 
   addMessage(text, isUser = false, characterId) {
-      return new Promise((resolve) => {
-        const messageBox = document.createElement('div');
-        const baseClasses = "leading-relaxed text-white p-[2cqw] rounded-[1.6cqw] text-[3cqw] text-left grid origin-bottom animate-pop-in";
+    return new Promise((resolve) => {
+      const messageBox = document.createElement('div');
+      const baseClasses = "leading-relaxed text-white p-[2cqw] rounded-[1.6cqw] text-[3cqw] text-left grid origin-bottom animate-pop-in";
 
-        if(isUser || characterId == 1) {
-          console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[90%] self-end bg-[#0c447f]`;
-        } else if(characterId >= 5 && characterId <= 12) {
-          console.log("ID -> " + characterId);
-          messageBox.className = `${baseClasses} max-w-[90%] self-start bg-[#393a39]`;
-        } else {
-          messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
-        }
+      if(isUser || characterId == 1) {
+        console.log("ID -> " + characterId);
+        messageBox.className = `${baseClasses} max-w-[90%] self-end bg-[#0c447f]`;
+      } else if(characterId >= 5 && characterId <= 12) {
+        console.log("ID -> " + characterId);
+        messageBox.className = `${baseClasses} max-w-[90%] self-start bg-[#393a39]`;
+      } else {
+        messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
+      }
 
-        const invisibleBox = document.createElement('span');
-        invisibleBox.className = "invisible col-start-1 row-start-1";
-        invisibleBox.textContent = text;
+      const invisibleBox = document.createElement('span');
+      invisibleBox.className = "invisible col-start-1 row-start-1";
+      invisibleBox.textContent = text;
 
-        const typewriterBox = document.createElement('span');
-        typewriterBox.className = "col-start-1 row-start-1";
-        typewriterBox.textContent = '';
+      const typewriterBox = document.createElement('span');
+      typewriterBox.className = "col-start-1 row-start-1";
+      typewriterBox.textContent = '';
 
-        messageBox.appendChild(invisibleBox);
-        messageBox.appendChild(typewriterBox);
-        this.appendChild(messageBox);
+      messageBox.appendChild(invisibleBox);
+      messageBox.appendChild(typewriterBox);
+      this.appendChild(messageBox);
 
-        requestAnimationFrame(() => {
-            this.dispatchEvent(new CustomEvent("scroll-to-bottom", {bubbles: true}));
+      requestAnimationFrame(() => {
+        this.dispatchEvent(new CustomEvent("scroll-to-bottom", {bubbles: true}));
 
-            let charIndex = 0;
-            const typeInterval = setInterval(async () => {
-            if (charIndex < text.length) {
-              typewriterBox.textContent += text.charAt(charIndex);
-              charIndex++;
-            } else {
-              clearInterval(typeInterval);
-              await new Promise(r => setTimeout(r, 750));
-              resolve();
-            }
-          }, 21);
-        });
-      })
+        let charIndex = 0;
+        const typeInterval = setInterval(async () => {
+          if (charIndex < text.length) {
+            typewriterBox.textContent += text.charAt(charIndex);
+            charIndex++;
+          } else {
+            clearInterval(typeInterval);
+            await new Promise(r => setTimeout(r, 750));
+            resolve();
+          }
+        }, 21);
+      });
+    })
   }
-
 }
 customElements.define("message-container", MessageContainer);

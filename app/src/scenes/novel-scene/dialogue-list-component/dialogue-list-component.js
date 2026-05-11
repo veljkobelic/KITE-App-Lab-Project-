@@ -60,6 +60,4 @@ export class DialogueList extends HTMLElement {
     })
   }
 }
-
-
 customElements.define("dialogue-list", DialogueList);
