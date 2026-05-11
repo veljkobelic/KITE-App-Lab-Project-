@@ -1,9 +1,24 @@
-// Shared helpers for legal sub-pages: safe HTML from JSON, layout shell, Datenschutz toolbar, drag scroll.
+// Used by legal sub-scenes and terms-consent-scene (accordion bodies).
+import { addDragScrolling } from "./drag-scrolling.js";
 
-import { addDragScrolling } from "../../services/drag-scrolling.js";
+const LEGAL_JSON_URL = "assets/json/legal-content.json";
 
-// Link styling inside rendered legal paragraphs
-const MAIN_LINK_CLASS = "text-blue-700 underline break-words";
+// Variant styles for the legal content
+const VARIANT_STYLES = {
+  document: {
+    heading: (top) =>
+      `mb-[3.2cqw] text-[3.6cqw] font-bold text-[#0b1a2d]${top}`,
+    linesBlock: "mb-[3.2cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]",
+    paragraph: "mb-[2.4cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]",
+    link: "text-blue-700 underline break-words",
+  },
+  consentAccordion: {
+    heading: (top) => `mb-[2cqw] text-[3cqw] font-bold text-white${top}`,
+    linesBlock: "mb-[2cqw] text-[2.85cqw] leading-snug text-white/90",
+    paragraph: "mb-[2cqw] text-[2.85cqw] leading-snug text-white/90",
+    link: "text-sky-200 underline break-words",
+  },
+};
 
 // Escape text for safe insertion into HTML
 export function escapeHtml(text) {
@@ -20,50 +35,58 @@ function isSafeHref(href) {
   return h.startsWith("https://") || h.startsWith("http://");
 }
 
+function getVariantStyles(variant) {
+  return VARIANT_STYLES[variant] || VARIANT_STYLES.document;
+}
+
 // One paragraph: plain string or array of text / link segments
-function renderParagraphBlock(p) {
+function renderParagraphBlock(p, variant) {
+  const { paragraph: pClass, link: linkClass } = getVariantStyles(variant);
   if (typeof p === "string") {
-    return `<p class="mb-[2.4cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${escapeHtml(p)}</p>`;
+    return `<p class="${pClass}">${escapeHtml(p)}</p>`;
   }
   if (!Array.isArray(p)) return "";
-  
+
+  // Render the paragraph block
   const inner = p
     .map((seg) => {
       if (typeof seg === "string") return escapeHtml(seg);
       if (seg && seg.type === "text" && seg.text != null) return escapeHtml(seg.text);
       if (seg && seg.type === "link" && seg.text && seg.href && isSafeHref(seg.href)) {
-        return `<a href="${escapeHtml(seg.href)}" class="${MAIN_LINK_CLASS}" rel="noopener noreferrer">${escapeHtml(seg.text)}</a>`;
+        return `<a href="${escapeHtml(seg.href)}" class="${linkClass}" rel="noopener noreferrer">${escapeHtml(seg.text)}</a>`;
       }
       return "";
     })
     .join("");
-    
-  return `<p class="mb-[2.4cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${inner}</p>`;
+
+  return `<p class="${pClass}">${inner}</p>`;
 }
 
-// Build HTML for all sections (heading, optional lines, optional paragraphs)
-export function renderLegalSections(sections) {
+// Render the legal sections
+export function renderLegalSections(sections, options = {}) {
+  const variant = options.variant === "consentAccordion" ? "consentAccordion" : "document";
+  const styles = getVariantStyles(variant);
   if (!sections || !sections.length) return "";
   return sections
     .map((section, index) => {
-      const top = index === 0 ? "" : " mt-[5.6cqw]";
+      const top = index === 0 ? "" : variant === "consentAccordion" ? " mt-[4cqw]" : " mt-[5.6cqw]";
       const heading = section.heading
-        ? `<h2 class="mb-[3.2cqw] text-[3.6cqw] font-bold text-[#0b1a2d]${top}">${escapeHtml(section.heading)}</h2>`
+        ? `<h2 class="${styles.heading(top)}">${escapeHtml(section.heading)}</h2>`
         : "";
-      
+
       let body = "";
       if (section.lines && section.lines.length) {
-        body += `<p class="mb-[3.2cqw] text-[3.6cqw] leading-tight text-[#0b1a2d]">${section.lines.map(escapeHtml).join("<br />")}</p>`;
+        body += `<p class="${styles.linesBlock}">${section.lines.map(escapeHtml).join("<br />")}</p>`;
       }
       if (section.paragraphs && section.paragraphs.length) {
-        body += section.paragraphs.map(renderParagraphBlock).join("");
+        body += section.paragraphs.map((p) => renderParagraphBlock(p, variant)).join("");
       }
       return heading + body;
     })
     .join("");
 }
 
-// Datenschutz-only row: reset label (visual) + info button (opens popup)
+// Render the dataprivacy toolbar
 export function renderDataprivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
@@ -81,7 +104,7 @@ export function renderDataprivacyToolbar(toolbar) {
   `;
 }
 
-// Outer layout: backgrounds, back header, scroll column, empty popup host (see dataprivacy-info-popup.js)
+// Render the legal page shell
 export function legalPageShell(mainColumnHtml) {
   return `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
@@ -100,8 +123,19 @@ export function legalPageShell(mainColumnHtml) {
     `;
 }
 
-/** Mouse drag-to-scroll on the legal main column (same helper as settings-scene). */
+// Attach the legal drag scroll to the legal main column
 export function attachLegalDragScroll(rootEl) {
   const scrollBox = rootEl.querySelector("#legal-scroll-container");
   if (scrollBox) addDragScrolling(scrollBox);
+}
+
+// Fetch the legal content
+export async function fetchLegalContent() {
+  try {
+    const res = await fetch(LEGAL_JSON_URL);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
 }

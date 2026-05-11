@@ -6,7 +6,7 @@ import {
   escapeHtml,
   legalPageShell,
   renderLegalSections,
-} from "./legal-shared.js";
+} from "../../services/legal-content-service.js";
 
 class ImprintScene extends HTMLElement {
   async connectedCallback() {
