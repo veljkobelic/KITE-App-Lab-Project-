@@ -7,8 +7,8 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-sky-200: oklch(90.1% 0.058 230.902);
     --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-sky-200: oklch(90.1% 0.058 230.902);
     --color-blue-50: oklch(97% 0.014 254.604);
     --color-blue-700: oklch(48.8% 0.243 264.376);
     --color-gray-50: oklch(98.5% 0.002 247.839);
@@ -507,11 +507,11 @@
   .w-\[3\.4cqw\] {
     width: 3.4cqw;
   }
-  .w-\[5cqw\] {
-    width: 5cqw;
-  }
   .w-\[5\.8cqw\] {
     width: 5.8cqw;
+  }
+  .w-\[5cqw\] {
+    width: 5cqw;
   }
   .w-\[6cqw\] {
     width: 6cqw;
@@ -1221,11 +1221,11 @@
   .text-gray-900 {
     color: var(--color-gray-900);
   }
-  .text-sky-200 {
-    color: var(--color-sky-200);
-  }
   .text-red-500 {
     color: var(--color-red-500);
+  }
+  .text-sky-200 {
+    color: var(--color-sky-200);
   }
   .text-white {
     color: var(--color-white);
@@ -1245,16 +1245,16 @@
   .underline {
     text-decoration-line: underline;
   }
+  .placeholder-gray-400 {
+    &::placeholder {
+      color: var(--color-gray-400);
+    }
+  }
   .opacity-0 {
     opacity: 0%;
   }
   .opacity-40 {
     opacity: 40%;
-  }
-  .placeholder-gray-400 {
-    &::placeholder {
-      color: var(--color-gray-400);
-    }
   }
   .opacity-70 {
     opacity: 70%;
