@@ -133,7 +133,7 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
         new CustomEvent("sm-switch-scene", {
           detail: {
             scene: "novel-scene",
-            args: { novel: einstiegNovel, needBaseHeader: true },
+            args: { novel: einstiegNovel, needBaseHeader: false},
           },
           bubbles: true,
           composed: true,
@@ -148,7 +148,7 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
     () => {
       hostEl.dispatchEvent(
         new CustomEvent("sm-switch-scene", {
-          detail: { scene: "knowledge" },
+          detail: { scene: "knowledge-scene" },
           bubbles: true,
           composed: true,
         }),
