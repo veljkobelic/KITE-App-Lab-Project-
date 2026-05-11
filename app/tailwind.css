@@ -1205,11 +1205,6 @@
       }
     }
   }
-  .\[\&_summary\:\:-webkit-details-marker\]\:hidden {
-    & summary::-webkit-details-marker {
-      display: none;
-    }
-  }
   .peer-checked\:\[\&_svg\]\:opacity-100 {
     &:is(:where(.peer):checked ~ *) {
       & svg {
@@ -1217,8 +1212,8 @@
       }
     }
   }
-  .\[\&\:\:-moz-list-bullet\]\:hidden {
-    &::-moz-list-bullet {
+  .\[\&\:\:-webkit-details-marker\]\:hidden {
+    &::-webkit-details-marker {
       display: none;
     }
   }

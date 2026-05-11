@@ -24,7 +24,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clearScene(event)});
     this.addEventListener("sm-back", () => { this.switchToLastScene() });
 
-    if (TermsConsentScene.hasLegalConsentCached() && !TermsConsentScene.DEBUG_ALWAYS_SHOW_TERMS_CONSENT) {
+    if (TermsConsentScene.hasLegalConsentCached()) {
       const startScene = document.createElement("start-scene");
       this.appendChild(startScene);
       this.sceneHistory.push({ scene: "start-scene", args: null });
