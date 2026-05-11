@@ -18,20 +18,25 @@ const FALLBACK_BODY =
 // Build the accordion item HTML
 function buildAccordionItem(label, bodyHtml) {
   return `
-    <details data-terms-acc class="w-full border-b border-white/25 [&_summary::-webkit-details-marker]:hidden">
+    <details data-terms-acc class="group w-full [&_summary::-webkit-details-marker]:hidden">
       <summary
         class="flex w-full cursor-pointer select-none list-none items-center justify-between gap-[3cqw] py-[3.2cqw] pr-[0.5cqw] text-left text-[3.2cqw] font-medium text-white outline-none [&::-moz-list-bullet]:hidden"
       >
         <span>${escapeHtml(label)}</span>
-        <span
-          data-terms-chevron
-          class="inline-block shrink-0 text-[4cqw] leading-none text-white transition-transform duration-200"
-          style="transform:rotate(0deg)"
+        <img
+          src="assets/Images/DropDown/Arrow_Right.png"
+          alt=""
           aria-hidden="true"
-          >›</span
-        >
+          class="pointer-events-none shrink-0 h-[6cqw] w-[6cqw] object-contain group-open:hidden"
+        />
+        <img
+          src="assets/Images/DropDown/Arrow_Down.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none hidden shrink-0 h-[6cqw] w-[6cqw] object-contain group-open:block"
+        />
       </summary>
-      <div class="pb-[3.6cqw] pt-[0.6cqw] max-h-[52cqw] overflow-y-auto no-scrollbar legal-scroll-viewport">
+      <div class="pb-[3.6cqw] pt-[0.6cqw]">
         ${bodyHtml}
       </div>
     </details>
@@ -44,20 +49,6 @@ function blockBodyHtml(block) {
   return renderLegalSections(block.sections, { variant: "consentAccordion" });
 }
 
-// Attach the chevron sync to the accordion
-function attachChevronSync(root) {
-  root.querySelectorAll("details[data-terms-acc]").forEach((detail) => {
-    const chevron = detail.querySelector("[data-terms-chevron]");
-    if (!chevron) return;
-
-    const sync = () => {
-      chevron.style.transform = detail.open ? "rotate(90deg)" : "rotate(0deg)";
-    };
-    detail.addEventListener("toggle", sync);
-    sync();
-  });
-}
-
 // Build accordion HTML from legal-content.json
 export async function buildTermsAccordionHtml() {
   const data = await fetchLegalContent();
@@ -67,9 +58,8 @@ export async function buildTermsAccordionHtml() {
   }).join("");
 }
 
-// Render the accordion into the given slot and wire chevron rotation
+// Render the accordion into the given slot
 export async function mountTermsAccordion(slotEl) {
   if (!slotEl) return;
   slotEl.innerHTML = await buildTermsAccordionHtml();
-  attachChevronSync(slotEl);
 }

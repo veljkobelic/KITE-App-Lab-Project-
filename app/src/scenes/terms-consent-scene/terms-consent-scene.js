@@ -1,4 +1,5 @@
 import { mountTermsAccordion } from "./term-accordion-component.js";
+import { addDragScrolling } from "../../services/drag-scrolling.js";
 
 export class TermsConsentScene extends HTMLElement {
 
@@ -29,12 +30,14 @@ export class TermsConsentScene extends HTMLElement {
     this.innerHTML = this.buildMarkup();
 
     // Get the accordion slot, checkboxes and continue button
+    this.scrollContainer = this.querySelector("#terms-scroll-container");
     this.accSlot = this.querySelector("#terms-acc-root");
     this.cbTos = this.querySelector("#terms-cb-tos");
     this.cbPrivacy = this.querySelector("#terms-cb-privacy");
     this.btn = this.querySelector("#terms-continue-btn");
     if (!this.accSlot || !this.cbTos || !this.cbPrivacy || !this.btn) return;
 
+    if (this.scrollContainer) addDragScrolling(this.scrollContainer);
     await mountTermsAccordion(this.accSlot);
     this.wireCheckboxes();
     this.wireContinueButton();
@@ -43,20 +46,20 @@ export class TermsConsentScene extends HTMLElement {
   // Static markup for the consent screen (logo, accordion slot, checkboxes, WEITER)
   buildMarkup() {
     return `
-      <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-blue-ud bg-cover font-sans text-white">
-        <div class="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto px-[6cqw] py-[6cqw] no-scrollbar">
+      <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-blue bg-cover bg-top font-sans text-white">
+        <div id="terms-scroll-container" class="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto px-[6cqw] py-[6cqw] no-scrollbar">
 
-          <div class="flex w-full shrink-0 justify-center pb-[8cqw]">
+          <div class="flex w-full shrink-0 justify-center pt-[18cqw] pb-[6cqw]">
             <img
               src="assets/Images/IconsAndLogos/Logo_Kite_Lettering_White.png"
               alt="kite"
-              class="pointer-events-none w-[70%] max-w-[280px] object-contain select-none"
+              class="pointer-events-none w-[24%] max-w-[100px] object-contain select-none"
             />
           </div>
 
           <div id="terms-acc-root" class="flex w-full shrink-0 flex-col pb-[8cqw]"></div>
 
-          <div class="flex w-full shrink-0 flex-col gap-[4.8cqw] pb-[10cqw]">
+          <div class="flex w-full shrink-0 flex-col gap-[4.8cqw] pb-[1cqw]">
             <label class="flex w-full cursor-pointer items-start gap-[3.2cqw] text-[3cqw] leading-snug">
               <input type="checkbox" id="terms-cb-tos" class="peer sr-only mt-[0.25cqw] shrink-0" />
               <span
@@ -101,12 +104,12 @@ export class TermsConsentScene extends HTMLElement {
             </label>
           </div>
 
-          <div class="mt-auto flex w-full shrink-0 flex-col items-center pb-[4cqw]">
+          <div class="flex w-full shrink-0 flex-col items-center pt-[4.8cqw] pb-[4cqw]">
             <button
               id="terms-continue-btn"
               type="button"
               disabled
-              class="flex h-[11.2cqw] w-[72%] max-w-[320px] shrink-0 items-center justify-center rounded-[0.6cqw] border-[0.5cqw] border-white bg-transparent text-[3cqw] font-normal uppercase tracking-wide text-white opacity-40 pointer-events-none cursor-not-allowed transition-opacity enabled:active:opacity-70"
+              class="flex h-[10cqw] w-[40%] max-w-[200px] shrink-0 items-center justify-center rounded-[0.6cqw] border-[0.5cqw] border-white bg-transparent text-[3cqw] font-normal uppercase tracking-wide text-white opacity-40 pointer-events-none cursor-not-allowed transition-opacity enabled:active:opacity-70"
             >
               WEITER
             </button>
