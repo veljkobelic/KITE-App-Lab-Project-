@@ -12,6 +12,7 @@ import "../scenes/legal_information/tos-scene.js";
 import "../scenes/about-kite-scene/about-kite-scene.js";
 import "../scenes/completion-scene/completion-scene.js";
 import "../scenes/knowledge-scene/knowledge-scene.js";
+import "../scenes/archive-scene/archive-scene.js";
 
 class SceneManager extends HTMLElement {
   
@@ -27,7 +28,7 @@ class SceneManager extends HTMLElement {
     this.addEventListener("sm-clear-scene", (event) => { this.clearScene(event)});
     this.addEventListener("sm-back", () => { this.switchToLastScene() });
 
-    const startScene = document.createElement("start-scene");
+    const startScene = document.createElement("archive-scene");
     this.appendChild(startScene);
     
     // Add initial scene to history (last item is always the current scene)
