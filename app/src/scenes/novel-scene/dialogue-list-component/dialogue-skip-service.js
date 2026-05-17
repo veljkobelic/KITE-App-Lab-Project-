@@ -19,25 +19,37 @@ export function runTypewriterAnimation(messageContainer, { text, typewriterBox, 
     onBeforeStart?.();
 
     let charIndex = 0;
+    // Set the interval for the typewriter animation
     animation.typeInterval = setInterval(() => {
+
+      // If the character index is less than the text length, add the character to the typewriter box
       if (charIndex < text.length) {
         typewriterBox.textContent += text.charAt(charIndex);
         charIndex++;
       } else {
+
+        // Clear the interval when the text is complete
         clearInterval(animation.typeInterval);
         animation.typeInterval = null;
         typewriterBox.textContent = text;
+
+        // Set the post delay timeout
         animation.postDelayTimeout = setTimeout(() => {
           if (animation.done) return;
           animation.done = true;
+
+          // If the animation is the active animation, delete it from the active animations map
           if (activeAnimations.get(messageContainer) === animation) {
             activeAnimations.delete(messageContainer);
           }
+
+          // Resolve the promise after the post delay timeout
           resolve();
         }, POST_TYPING_DELAY_MS);
       }
     }, TYPEWRITER_INTERVAL_MS);
 
+    // Set the animation in the active animations map
     activeAnimations.set(messageContainer, animation);
   });
 }
