@@ -1,4 +1,4 @@
-import { addDialogChoice, newNovelInfo, setCompletedFlag } from "../../services/progress-tracking-service.js";
+import { addDialogChoice, newNovelInfo, setCompletedFlag } from "../../shared-services/progress-tracking-service.js";
 
 export class EventResolver extends HTMLElement {
 

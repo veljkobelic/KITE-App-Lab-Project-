@@ -1,5 +1,5 @@
-import { addDragScrolling } from "../../services/drag-scrolling.js";
-import { readJson, writeJson } from "../../services/store-service.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import { readJson, writeJson } from "../../shared-services/store-service.js";
 import { NovelHeading } from "./novel-heading-component/novel-heading-component.js";
 
 class ArchiveScene extends HTMLElement {
