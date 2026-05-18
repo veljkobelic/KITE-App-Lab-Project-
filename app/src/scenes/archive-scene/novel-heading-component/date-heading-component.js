@@ -17,6 +17,7 @@ export class DateHeading extends HTMLElement {
   }
 
   load() {
+    this.hex = this.novelData['novelColor']
     this.formatDate();
     this.classList = "flex flex-col w-full mt-[1cqw]";
     this.innerHTML = `
@@ -31,7 +32,7 @@ export class DateHeading extends HTMLElement {
         <span class="ml-[3cqw]">${this.formattedDate}</span>
         <img id="arrow-img" src="assets/Images/DropDown/Arrow_Left.png" class="w-[6cqw] h-[6cqw] mr-[4cqw] ml-auto"/>
       </div>
-      <div id="content-container"></div>
+      <div id="content-container" class="flex flex-col"></div>
     `;
     this.contentContainer = this.querySelector('#content-container');
     this.dateHeading = this.querySelector('#date-heading');
@@ -40,7 +41,27 @@ export class DateHeading extends HTMLElement {
     this.dateHeading.addEventListener("click", () => {
       if(this.contentContainer.childNodes.length === 0) {
         this.arrowImg.src = "assets/Images/DropDown/Arrow_Down.png"
-        this.contentContainer.innerHTML = "TEST";
+        this.contentContainer.innerHTML = `
+        <div class="flex flex-row border-b-5 h-[10cqw] items-center justify-center mx-[5cqw] p-4" style="border-color: ${this.hex}">
+          <p class="text-[4cqw] w-full text-center" style="color: ${this.hex}">Dialog</p>
+          <div 
+            id="arrow-img" 
+            class="w-[6cqw] h-[6cqw]"
+            style="
+              background-color: ${this.hex}; 
+              mask-image: url('assets/Images/DropDown/Arrow_Left.png'); 
+              mask-size: contain; 
+              mask-repeat: no-repeat; 
+              mask-position: center;
+              -webkit-mask-image: url('assets/Images/DropDown/Arrow_Left.png'); 
+              -webkit-mask-size: contain; 
+              -webkit-mask-repeat: no-repeat;
+              -webkit-mask-position: center;
+            ">
+          </div>
+
+        </div>
+        `;
       } else {
         this.arrowImg.src = "assets/Images/DropDown/Arrow_Left.png";
         this.contentContainer.replaceChildren();

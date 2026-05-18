@@ -7,22 +7,22 @@ class ArchiveScene extends HTMLElement {
   constructor() {
     super();
     // Adding Examples
-    writeJson("archive", {
-      entries: [
-        {
-          "novelName": "Eltern",
-          "date": new Date(),
-          "dialog" : null,
-          "kifeedback": null
-        },
-        {
-          "novelName": "Bank",
-          "date": new Date(),
-          "dialog" : null,
-          "kifeedback": null
-        }
-      ]
-    });
+    // writeJson("archive", {
+    //   entries: [
+    //     {
+    //       "novelName": "Eltern",
+    //       "date": new Date(),
+    //       "dialog" : null,
+    //       "kifeedback": null
+    //     },
+    //     {
+    //       "novelName": "Bank",
+    //       "date": new Date(),
+    //       "dialog" : null,
+    //       "kifeedback": null
+    //     }
+    //   ]
+    // });
   }
 
   async connectedCallback() {
@@ -60,10 +60,10 @@ class ArchiveScene extends HTMLElement {
     addDragScrolling(this.querySelector('#scroll-container'));
     this.novelContainer = this.querySelector("#novel-container");
 
-    const rawData = readJson("archive");
+    const rawData = Object.values(readJson("archive"));
     let data = {};
-    console.log(rawData.entries);
-    rawData.entries.forEach(element => {
+    console.log(rawData);
+    rawData.forEach(element => {
       const novelName = element.novelName;
       console.log(element);
       if(data[novelName] == null) {

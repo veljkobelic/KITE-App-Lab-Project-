@@ -1,21 +1,27 @@
+import { addDialogChoice, newNovelInfo } from "../../services/progress-tracking-service.js";
+
 export class EventResolver extends HTMLElement {
 
+  novelName;
   characterBox;
   dialogueList;
 
   events = {};
   currentEvent = {};
   currentChoices = [];
+  storageKey;
 
-  static create(events, dialogueList) {
+  static create(novelName, events, dialogueList) {
     const eventResolver = document.createElement('event-resolver');
     eventResolver.events = events;
     eventResolver.dialogueList = dialogueList;
+    eventResolver.novelName = novelName;
     return eventResolver
   }
 
   connectedCallback() {
     this.currentEvent = this.events[0]
+    this.storageKey = newNovelInfo(this.novelName);
   }
 
   async resolveCurrentEvent() {
@@ -57,7 +63,7 @@ export class EventResolver extends HTMLElement {
         await new Promise(r => setTimeout(r, 4000));
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
-            scene : "novel-selector"
+            scene : "completion-scene"
           },
           bubbles : true
         }));
@@ -91,6 +97,8 @@ export class EventResolver extends HTMLElement {
     
     console.log(this.currentChoices);
     console.log(choice);
+
+    addDialogChoice(this.storageKey, choice.detail["choiceIndex"]);
     this.switchTo(this.currentChoices[choice['detail']['choiceIndex']]['onChoice']);
     
     this.currentChoices = [];

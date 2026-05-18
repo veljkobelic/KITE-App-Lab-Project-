@@ -33,7 +33,7 @@ class NovelScene extends HTMLElement {
     //Create Child Elements
     this.createBackground();
     this.dialogueList = DialogueList.create();
-    this.eventResolver = EventResolver.create(this.novel['novelEvents'], this.dialogueList);
+    this.eventResolver = EventResolver.create(this.novel["name"], this.novel['novelEvents'], this.dialogueList);
     this.pausePopUp = PausePopUp.create(this.novel);
     this.continuePopUp = ContinuePopUp.create(this.novel, this);
     
