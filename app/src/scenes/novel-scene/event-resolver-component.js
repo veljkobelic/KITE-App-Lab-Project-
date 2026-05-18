@@ -1,4 +1,4 @@
-import { addDialogChoice, newNovelInfo } from "../../services/progress-tracking-service.js";
+import { addDialogChoice, newNovelInfo, setCompletedFlag } from "../../services/progress-tracking-service.js";
 
 export class EventResolver extends HTMLElement {
 
@@ -61,6 +61,7 @@ export class EventResolver extends HTMLElement {
       case 10: //Gpt Promt Event
         console.log("GPT Promt Event");
         await new Promise(r => setTimeout(r, 4000));
+        setCompletedFlag(this.storageKey);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "completion-scene"

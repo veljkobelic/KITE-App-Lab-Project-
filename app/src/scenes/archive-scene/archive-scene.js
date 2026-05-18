@@ -64,6 +64,9 @@ class ArchiveScene extends HTMLElement {
     let data = {};
     console.log(rawData);
     rawData.forEach(element => {
+      if(element.completed == false) {
+        return;
+      }
       const novelName = element.novelName;
       console.log(element);
       if(data[novelName] == null) {

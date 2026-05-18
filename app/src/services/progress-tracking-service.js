@@ -5,9 +5,7 @@ const storeKey = "archive"
 function setup() {
   if(readJson(storeKey) == undefined) {
     console.log("progress-tracking-service::setup");
-    writeJson(storeKey, {
-
-    });
+    writeJson(storeKey, {});
   }
 }
 
@@ -22,7 +20,8 @@ export function newNovelInfo(novelName) {
     "novelName": novelName,
     "date": new Date(),
     "dialog": [],
-    "kifeedback": null
+    "kifeedback": null,
+    "completed": false
   });
   writeJson("archive", archive);
   return storageInstanceKey;
@@ -38,4 +37,11 @@ export function addDialogChoice(UUID, choice) {
 
 export function getNovelInfo(UUID) {
   return readJson(storeKey)[UUID];
+}
+
+export function setCompletedFlag(UUID) {
+  console.log("progress-tracking-service::setCompletedFlag");
+  let archive = readJson(storeKey);
+  archive[UUID].completed = true;
+  writeJson(storeKey, archive);
 }
