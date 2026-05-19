@@ -42,12 +42,12 @@ export class PersonPopUp extends HTMLElement {
     this.overlay.className = overlayClass;
 
     const wrapper = document.createElement("div");
-    wrapper.className = `absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${modalWidth}`;
+    wrapper.className = `absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0 ${modalWidth}`;
 
     const personImg = document.createElement("img");
     personImg.src = "assets/Images/PopUp/Person_PopUp.png";
     personImg.alt = "";
-    personImg.className = "relative z-10 w-[52%] mb-[3.5cqw] object-contain pointer-events-none";
+    personImg.className = "block w-[52%] shrink-0 object-contain pointer-events-none";
 
     const modal = document.createElement("div");
     modal.className =

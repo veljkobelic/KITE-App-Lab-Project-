@@ -365,9 +365,6 @@
   .mb-\[3\.2cqw\] {
     margin-bottom: 3.2cqw;
   }
-  .mb-\[3\.5cqw\] {
-    margin-bottom: 3.5cqw;
-  }
   .mb-\[3cqw\] {
     margin-bottom: 3cqw;
   }
@@ -663,6 +660,9 @@
   }
   .justify-start {
     justify-content: flex-start;
+  }
+  .gap-0 {
+    gap: calc(var(--spacing) * 0);
   }
   .gap-\[1\.2cqw\] {
     gap: 1.2cqw;
