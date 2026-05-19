@@ -356,8 +356,8 @@
   .mr-\[5\%\] {
     margin-right: 5%;
   }
-  .-mb-\[8cqw\] {
-    margin-bottom: calc(8cqw * -1);
+  .-mb-\[4cqw\] {
+    margin-bottom: calc(4cqw * -1);
   }
   .mb-\[2\.4cqw\] {
     margin-bottom: 2.4cqw;
@@ -533,8 +533,8 @@
   .w-\[32\.4\%\] {
     width: 32.4%;
   }
-  .w-\[45\%\] {
-    width: 45%;
+  .w-\[50\%\] {
+    width: 50%;
   }
   .w-\[62cqw\] {
     width: 62cqw;
