@@ -1,4 +1,4 @@
-import { fetchFromJson } from "../services/fetch-service.js";
+import { fetchFromJson } from "../shared-services/fetch-service.js";
 
 const skinSprites = ['a','b','c','d'];
 const headSpriteCount = 2;

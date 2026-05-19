@@ -1,4 +1,4 @@
-import { fetchFromJson } from '../services/fetch-service.js';
+import { fetchFromJson } from '../shared-services/fetch-service.js';
 import '../shared-components/headers/closing-header.js';
 
 class NovelSelectorSidebar extends HTMLElement {
