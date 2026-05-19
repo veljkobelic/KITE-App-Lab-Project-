@@ -48,7 +48,7 @@ export class PersonPopUp extends HTMLElement {
     personImg.src = "assets/Images/PopUp/Person_PopUp.png";
     personImg.alt = "";
     personImg.className =
-      "relative z-0 block shrink-0 translate-y-[8cqw] -mb-[10cqw] object-contain pointer-events-none";
+      "relative z-0 block shrink-0 translate-y-[5cqw] -mb-[10cqw] object-contain pointer-events-none";
 
     const modal = document.createElement("div");
     modal.className =
