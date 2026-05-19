@@ -1,14 +1,18 @@
-// Datenschutz (privacy) page: JSON content; drag scroll + settings-style info popup.
+// Datenschutz (privacy) page: JSON content; drag scroll + shared information popup.
 import "../../shared-components/headers/back-header.js";
 import "../../shared-components/footer.js";
-import { attachDataprivacyInfoPopup } from "./dataprivacy-info-popup.js";
+import { hideSwapModal, showSwapModal, createInformationPopup } from "../../shared-services/information-popup-service.js";
 import {
-  attachLegalDragScroll,
+  attachDocumentPageDragScroll,
+  documentPageShell,
   escapeHtml,
-  legalPageShell,
-  renderDataprivacyToolbar,
-  renderLegalSections,
-} from "../../services/legal-content-service.js";
+  renderDocumentSections,
+  renderPrivacyToolbar,
+} from "../../shared-components/document-page-shared.js";
+import { fetchFromJson } from "../../shared-services/fetch-service.js";
+
+const DEFAULT_DATAPRIVACY_INFO_TEXT =
+  "Mit diesem Button kannst du deine App zurücksetzen. Sämtliche Daten, welche durch dein Spielen entstanden sind, werden gelöscht.";
 
 class DataprivacyScene extends HTMLElement {
   async connectedCallback() {
@@ -19,13 +23,12 @@ class DataprivacyScene extends HTMLElement {
     let toolbar = null;
     // data.datenschutz: title, toolbar (reset + info), sections[]
     try {
-      const res = await fetch("assets/json/legal-content.json");
-      const data = await res.json();
+      const data = await fetchFromJson("assets/json/legal-content.json");
       const block = data.datenschutz;
       if (block) {
         const title = escapeHtml(block.title || "Datenschutz");
-        const toolbarRow = renderDataprivacyToolbar(block.toolbar);
-        const body = renderLegalSections(block.sections);
+        const toolbarRow = renderPrivacyToolbar(block.toolbar);
+        const body = renderDocumentSections(block.sections);
         mainHtml = `<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#213a60]">${title}</h1>${toolbarRow}${body}`;
         toolbar = block.toolbar;
       }
@@ -33,9 +36,32 @@ class DataprivacyScene extends HTMLElement {
       // keep fallback
     }
 
-    this.innerHTML = legalPageShell(mainHtml);
-    attachLegalDragScroll(this);
-    attachDataprivacyInfoPopup(this, toolbar);
+    this.innerHTML = documentPageShell(mainHtml);
+    attachDocumentPageDragScroll(this);
+    this.attachToolbarInfoPopup(toolbar);
+  }
+
+  attachToolbarInfoPopup(toolbar) {
+    if (!toolbar) return;
+
+    const popup = createInformationPopup(
+      String(toolbar.infoText || DEFAULT_DATAPRIVACY_INFO_TEXT),
+    );
+
+    const popupContainer = this.querySelector("#document-popup-container");
+    if (!popupContainer) return;
+
+    popup.addEventListener("information-popup-close", () => {
+      hideSwapModal(popupContainer);
+    });
+
+    const openBtn = this.querySelector("[data-info-open]");
+    if (openBtn) {
+      openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showSwapModal(popupContainer, popup);
+      });
+    }
   }
 }
 

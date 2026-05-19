@@ -1,9 +1,12 @@
+// Shared helpers for scrollable document-style screens (legal, about KITE, etc.):
+// safe HTML, section markup, optional privacy toolbar, layout shell, drag scroll.
 // Used by legal sub-scenes and terms-consent-scene (accordion bodies).
-import { addDragScrolling } from "./drag-scrolling.js";
+
+import { addDragScrolling } from "../shared-services/drag-scrolling.js";
 
 const LEGAL_JSON_URL = "assets/json/legal-content.json";
 
-// Variant styles for the legal content
+// Variant styles for the document content
 const VARIANT_STYLES = {
   document: {
     heading: (top) =>
@@ -20,7 +23,7 @@ const VARIANT_STYLES = {
   },
 };
 
-// Escape text for safe insertion into HTML
+// Escape HTML characters
 export function escapeHtml(text) {
   return String(text)
     .replace(/&/g, "&amp;")
@@ -29,7 +32,7 @@ export function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
-// Only allow http(s) links in mixed text+link paragraphs
+// Check if the href is safe
 function isSafeHref(href) {
   const h = String(href || "").trim();
   return h.startsWith("https://") || h.startsWith("http://");
@@ -47,7 +50,6 @@ function renderParagraphBlock(p, variant) {
   }
   if (!Array.isArray(p)) return "";
 
-  // Render the paragraph block
   const inner = p
     .map((seg) => {
       if (typeof seg === "string") return escapeHtml(seg);
@@ -62,8 +64,8 @@ function renderParagraphBlock(p, variant) {
   return `<p class="${pClass}">${inner}</p>`;
 }
 
-// Render the legal sections
-export function renderLegalSections(sections, options = {}) {
+// Build HTML for sections (heading, optional lines, optional paragraphs).
+export function renderDocumentSections(sections, options = {}) {
   const variant = options.variant === "consentAccordion" ? "consentAccordion" : "document";
   const styles = getVariantStyles(variant);
   if (!sections || !sections.length) return "";
@@ -86,13 +88,13 @@ export function renderLegalSections(sections, options = {}) {
     .join("");
 }
 
-// Render the dataprivacy toolbar
-export function renderDataprivacyToolbar(toolbar) {
+// Build HTML for the privacy toolbar
+export function renderPrivacyToolbar(toolbar) {
   if (!toolbar || !toolbar.resetLabel) return "";
   return `
     <div class="mb-[6cqw] mt-[6cqw] flex w-full flex-row items-center justify-between">
       <div class="h-[6cqw] w-[6cqw] shrink-0"></div>
-      
+
       <button type="button" tabindex="-1" class="cursor-default select-none rounded border-[0.1cqw] border-[#0b1a2d] bg-transparent px-[4cqw] py-[3.2cqw] text-center text-[2.4cqw] font-bold uppercase tracking-wider text-[#0b1a2d]">
         ${escapeHtml(toolbar.resetLabel)}
       </button>
@@ -104,28 +106,28 @@ export function renderDataprivacyToolbar(toolbar) {
   `;
 }
 
-// Render the legal page shell
-export function legalPageShell(mainColumnHtml) {
+// Build the HTML for the document page shell
+export function documentPageShell(mainColumnHtml) {
   return `
       <div class="relative flex h-full min-h-0 w-full flex-col overflow-hidden font-sans text-[#0b1a2d]">
         <div class="pointer-events-none absolute inset-0 bg-bright bg-cover"></div>
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/40 to-transparent"></div>
         <div class="relative z-10 flex min-h-0 w-full flex-1 flex-col">
           <back-header class="w-full shrink-0"></back-header>
-          <main id="legal-scroll-container" class="min-h-0 flex-1 w-full overflow-x-hidden overflow-y-scroll no-scrollbar">
-            <div data-legal-content class="w-full text-left px-[9.6cqw] py-[4cqw] pb-[19.2cqw]">
+          <main id="document-scroll-container" class="min-h-0 flex-1 w-full overflow-x-hidden overflow-y-scroll no-scrollbar">
+            <div data-document-content class="w-full text-left px-[9.6cqw] py-[4cqw] pb-[19.2cqw]">
               ${mainColumnHtml}
             </div>
           </main>
         </div>
-        <div id="legal-popup-container" class="pointer-events-none absolute inset-0 z-50"></div>
+        <div id="document-popup-container" class="pointer-events-none absolute inset-0 z-50"></div>
       </div>
     `;
 }
 
-// Attach the legal drag scroll to the legal main column
-export function attachLegalDragScroll(rootEl) {
-  const scrollBox = rootEl.querySelector("#legal-scroll-container");
+// Attach the document page drag scroll
+export function attachDocumentPageDragScroll(rootEl) {
+  const scrollBox = rootEl.querySelector("#document-scroll-container");
   if (scrollBox) addDragScrolling(scrollBox);
 }
 

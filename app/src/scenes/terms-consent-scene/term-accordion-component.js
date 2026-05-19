@@ -1,8 +1,8 @@
 import {
   escapeHtml,
   fetchLegalContent,
-  renderLegalSections,
-} from "../../services/legal-content-service.js";
+  renderDocumentSections,
+} from "../../shared-components/document-page-shared.js";
 
 // Accordion configuration for the terms consent scene
 const ACCORDION_CONFIG = [
@@ -19,7 +19,7 @@ const FALLBACK_BODY =
 // Build the body HTML for the accordion
 function buildBody(block) {
   if (!block?.sections?.length) return FALLBACK_BODY;
-  return renderLegalSections(block.sections, { variant: "consentAccordion" });
+  return renderDocumentSections(block.sections, { variant: "consentAccordion" });
 }
 
 // Build the accordion item HTML
