@@ -1,10 +1,10 @@
+import { DetailHeading } from "./detail-heading-component.js";
+
 const heading_size = 4.5;
 
 export class DateHeading extends HTMLElement {
 
   static create(novelData, instanceData) {
-    console.log(novelData);
-    console.log(instanceData);
     const element = document.createElement("date-heading");
     element.novelData = novelData;
     element.instanceData = instanceData;
@@ -19,6 +19,7 @@ export class DateHeading extends HTMLElement {
   load() {
     this.hex = this.novelData['novelColor']
     this.formatDate();
+    console.log(this.createDialog());
     this.classList = "flex flex-col w-full mt-[1cqw]";
     this.innerHTML = `
       <div 
@@ -40,28 +41,11 @@ export class DateHeading extends HTMLElement {
 
     this.dateHeading.addEventListener("click", () => {
       if(this.contentContainer.childNodes.length === 0) {
-        this.arrowImg.src = "assets/Images/DropDown/Arrow_Down.png"
-        this.contentContainer.innerHTML = `
-        <div class="flex flex-row border-b-5 h-[10cqw] items-center justify-center mx-[5cqw] p-4" style="border-color: ${this.hex}">
-          <p class="text-[4cqw] w-full text-center" style="color: ${this.hex}">Dialog</p>
-          <div 
-            id="arrow-img" 
-            class="w-[6cqw] h-[6cqw]"
-            style="
-              background-color: ${this.hex}; 
-              mask-image: url('assets/Images/DropDown/Arrow_Left.png'); 
-              mask-size: contain; 
-              mask-repeat: no-repeat; 
-              mask-position: center;
-              -webkit-mask-image: url('assets/Images/DropDown/Arrow_Left.png'); 
-              -webkit-mask-size: contain; 
-              -webkit-mask-repeat: no-repeat;
-              -webkit-mask-position: center;
-            ">
-          </div>
-
-        </div>
-        `;
+        this.arrowImg.src = "assets/Images/DropDown/Arrow_Down.png";
+        this.contentContainer.replaceChildren(
+            DetailHeading.create(this.novelData, "Dialog", this.createDialog(), "Der Dialog wurde in die Zwischenablage kopiert"), 
+            DetailHeading.create(this.novelData, "KI-Feedback", "KI-Feedback", "Das Feedback wurde in die Zwischenablage kopiert")
+        );
       } else {
         this.arrowImg.src = "assets/Images/DropDown/Arrow_Left.png";
         this.contentContainer.replaceChildren();
@@ -95,7 +79,44 @@ export class DateHeading extends HTMLElement {
 
     this.formattedDate = customFormat; 
     // Output: Sa | 16.05.2026 | 10:24
+  }
 
+  createDialog() {
+    console.log(this.novelData);
+    console.log(this.instanceData);
+
+    let htmlElement = "";
+
+    let currentEvent = this.novelData.novelEvents[0];
+    let playerChoices = structuredClone(this.instanceData.dialog);
+    let currentChoices = [];
+    while(true) {
+      console.log(currentEvent.id)
+      switch (currentEvent.eventType){
+        case 2:
+        case 11:
+          currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
+          break;
+        case 4:
+          htmlElement += `<p>${currentEvent["text"]}</p>`
+          currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
+          break;
+        case 5:
+          currentChoices.push(currentEvent);
+          currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
+          break;
+        case 6:
+          let choice = currentChoices[playerChoices.shift()];
+          htmlElement += `<p>${choice["text"]}</p>`
+          currentEvent = this.novelData.novelEvents.find((element) => element.id == choice.onChoice);
+          currentChoices = [];
+          break;
+        default:
+          console.log(`Event with type ${currentEvent.eventType}`);
+          return htmlElement;
+      }
+    }
+    return htmlElement;
   }
 }
 customElements.define("date-heading", DateHeading);
