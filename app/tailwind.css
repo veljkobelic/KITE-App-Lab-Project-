@@ -607,8 +607,8 @@
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .translate-y-\[4cqw\] {
-    --tw-translate-y: 4cqw;
+  .translate-y-\[2cqw\] {
+    --tw-translate-y: 2cqw;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .scale-50 {
