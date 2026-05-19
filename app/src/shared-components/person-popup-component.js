@@ -47,7 +47,7 @@ export class PersonPopUp extends HTMLElement {
     const personImg = document.createElement("img");
     personImg.src = "assets/Images/PopUp/Person_PopUp.png";
     personImg.alt = "";
-    personImg.className = "relative z-10 w-50%] -mb-[6cqw] object-contain pointer-events-none";
+    personImg.className = "relative z-10 w-[50%] -mb-[6cqw] object-contain pointer-events-none";
 
     const modal = document.createElement("div");
     modal.className =
