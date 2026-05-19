@@ -215,8 +215,8 @@
   .inset-0 {
     inset: calc(var(--spacing) * 0);
   }
-  .top-\[40\%\] {
-    top: 40%;
+  .top-\[45\%\] {
+    top: 45%;
   }
   .top-\[67\.1cqw\] {
     top: 67.1cqw;
@@ -356,8 +356,8 @@
   .mr-\[5\%\] {
     margin-right: 5%;
   }
-  .-mb-\[4cqw\] {
-    margin-bottom: calc(4cqw * -1);
+  .-mb-\[6cqw\] {
+    margin-bottom: calc(6cqw * -1);
   }
   .mb-\[2\.4cqw\] {
     margin-bottom: 2.4cqw;
@@ -532,9 +532,6 @@
   }
   .w-\[32\.4\%\] {
     width: 32.4%;
-  }
-  .w-\[40\%\] {
-    width: 40%;
   }
   .w-\[62cqw\] {
     width: 62cqw;
