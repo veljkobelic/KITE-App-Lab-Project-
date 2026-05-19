@@ -200,6 +200,9 @@
   .invisible {
     visibility: hidden;
   }
+  .visible {
+    visibility: visible;
+  }
   .absolute {
     position: absolute;
   }
@@ -212,8 +215,8 @@
   .inset-0 {
     inset: calc(var(--spacing) * 0);
   }
-  .top-\[60\%\] {
-    top: 60%;
+  .top-\[40\%\] {
+    top: 40%;
   }
   .top-\[67\.1cqw\] {
     top: 67.1cqw;
@@ -250,6 +253,24 @@
   }
   .row-start-1 {
     grid-row-start: 1;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
   }
   .mx-\[10cqw\] {
     margin-inline: 10cqw;
@@ -334,6 +355,9 @@
   }
   .mr-\[5\%\] {
     margin-right: 5%;
+  }
+  .-mb-\[4cqw\] {
+    margin-bottom: calc(4cqw * -1);
   }
   .mb-\[2\.4cqw\] {
     margin-bottom: 2.4cqw;
@@ -508,6 +532,9 @@
   }
   .w-\[32\.4\%\] {
     width: 32.4%;
+  }
+  .w-\[40\%\] {
+    width: 40%;
   }
   .w-\[62cqw\] {
     width: 62cqw;
@@ -726,6 +753,14 @@
   }
   .rounded-\[4cqw\] {
     border-radius: 4cqw;
+  }
+  .rounded-t-\[3cqw\] {
+    border-top-left-radius: 3cqw;
+    border-top-right-radius: 3cqw;
+  }
+  .rounded-b-\[3cqw\] {
+    border-bottom-right-radius: 3cqw;
+    border-bottom-left-radius: 3cqw;
   }
   .border-0 {
     border-style: var(--tw-border-style);
