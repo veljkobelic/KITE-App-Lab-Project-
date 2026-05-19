@@ -41,8 +41,17 @@ export class PersonPopUp extends HTMLElement {
     this.overlay = document.createElement("div");
     this.overlay.className = overlayClass;
 
+    const wrapper = document.createElement("div");
+    wrapper.className = `absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${modalWidth}`;
+
+    const personImg = document.createElement("img");
+    personImg.src = "assets/Images/PopUp/Person_PopUp.png";
+    personImg.alt = "";
+    personImg.className = "relative z-10 w-[55%] -mb-[6cqw] object-contain pointer-events-none";
+
     const modal = document.createElement("div");
-    modal.className = `absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-white rounded-[3cqw] p-[6cqw] ${modalWidth} flex flex-col gap-[4cqw] font-sans`;
+    modal.className =
+      "w-full text-white rounded-t-[3cqw] rounded-b-[3cqw] p-[6cqw] flex flex-col gap-[4cqw] font-sans";
     modal.style.backgroundColor = novelColor;
 
     // Create the title element if there is a title
@@ -83,7 +92,9 @@ export class PersonPopUp extends HTMLElement {
     });
 
     modal.appendChild(btnContainer);
-    this.overlay.appendChild(modal);
+    wrapper.appendChild(personImg);
+    wrapper.appendChild(modal);
+    this.overlay.appendChild(wrapper);
     this.appendChild(this.overlay);
   }
 
