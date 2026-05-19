@@ -356,8 +356,8 @@
   .mr-\[5\%\] {
     margin-right: 5%;
   }
-  .-mb-\[7cqw\] {
-    margin-bottom: calc(7cqw * -1);
+  .-mb-\[14cqw\] {
+    margin-bottom: calc(14cqw * -1);
   }
   .mb-\[2\.4cqw\] {
     margin-bottom: 2.4cqw;
@@ -607,8 +607,8 @@
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .translate-y-\[5cqw\] {
-    --tw-translate-y: 5cqw;
+  .translate-y-\[8cqw\] {
+    --tw-translate-y: 8cqw;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .scale-50 {
