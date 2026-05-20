@@ -66,7 +66,7 @@ export class EventResolver extends HTMLElement {
         if(this.tracking) setCompletedFlag(this.storageKey);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
-            scene : "completion-scene"
+            scene : `${this.tracking ? "completion-scene" : "novel-selector"}`
           },
           bubbles : true
         }));
