@@ -6,8 +6,8 @@ import { bookmarkedNovelStore } from '../shared-services/store-service.js';
 const viewportSize = 1000;
 
 const hexXDiff = 380;
-const hexYEven = -228;
-const hexYOdd = -42;
+const hexYEven = -258;
+const hexYOdd = -72;
 const infoHexPos = {"x":347,"y":690};
 
 const bg2Scrolling = 48;
