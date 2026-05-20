@@ -10,6 +10,7 @@ import {
   renderPrivacyToolbar,
 } from "../../shared-components/document-page-shared.js";
 import { fetchFromJson } from "../../shared-services/fetch-service.js";
+import { PersonPopUp } from "../../shared-components/person-popup-component.js";
 
 const DEFAULT_DATAPRIVACY_INFO_TEXT =
   "Mit diesem Button kannst du deine App zurücksetzen. Sämtliche Daten, welche durch dein Spielen entstanden sind, werden gelöscht.";
@@ -35,10 +36,30 @@ class DataprivacyScene extends HTMLElement {
     } catch (_) {
       // keep fallback
     }
+    
 
     this.innerHTML = documentPageShell(mainHtml);
     attachDocumentPageDragScroll(this);
     this.attachToolbarInfoPopup(toolbar);
+
+    this.personPopUp = PersonPopUp.create();
+    this.personPopUp.config = {
+      novelColor: "#132034",
+      title: 'Wenn du fortfährst, wird die App zurückgesetzt.\n\nWenn du dies möchtest, drücke auf "DATEN LÖSCHEN". Fals nicht, drücke auf "ABBRECHEN".',
+      descriptions: [],
+      buttons: [
+          { text: "ABBRECHEN", isPrimary: true, onClick: () => {console.log("ABBRECHEN"); this.personPopUp.toggle(false)}},
+          { text: "DATEN LÖSCHEN", isPrimary: false, onClick: () => console.log("DATEN LÖSCHEN")}
+      ],
+      overlayClass: "absolute inset-0 bg-black/50 z-[100] hidden p-[4cqw] transition-opacity duration-300",
+    };
+    this.classList = "flex flex-col w-full h-full relative"
+    this.appendChild(this.personPopUp);
+    this.personPopUp.toggle(true);
+    document.querySelector('#reset-button').addEventListener("click", () => {
+      this.personPopUp.toggle(true);
+    });
+
   }
 
   attachToolbarInfoPopup(toolbar) {
