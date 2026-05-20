@@ -1,6 +1,6 @@
 import { mountTermsAccordion } from "./term-accordion-component.js";
 import { buildConsentCheckbox } from "./consent-checkbox-component.js";
-import { addDragScrolling } from "../../services/drag-scrolling.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
 
 // Storage key for the legal consent
 const LEGAL_CONSENT_STORAGE_KEY = "kite-legal-consent";
