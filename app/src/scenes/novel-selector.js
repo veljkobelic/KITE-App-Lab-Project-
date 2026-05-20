@@ -88,8 +88,8 @@ class NovelSelector extends HTMLElement {
 
     moveElements = () => {
         //console.log(this.bgPos);
-        document.getElementById('bg-1').style = `background-position: ${bg1Scrolling + this.bgPos * bg1ScrollingFactor}% 0%;`;
-        document.getElementById('bg-2').style = `background-position: ${bg2Scrolling + this.bgPos * bg2ScrollingFactor}% 0%;`;
+        document.getElementById('bg-1').style = `background-position: ${bg1Scrolling + this.bgPos * bg1ScrollingFactor}% 2cqw;`;
+        document.getElementById('bg-2').style = `background-position: ${bg2Scrolling + this.bgPos * bg2ScrollingFactor}% 2cqw;`;
 
         let novelHexes = this.querySelector('#novel-hexes');
         novelHexes.style.transform = `translateX(${this.bgPos * -hexScrollingFactor / 10}cqw)`;
