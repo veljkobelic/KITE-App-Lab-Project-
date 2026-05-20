@@ -99,7 +99,7 @@ export function renderPrivacyToolbar(toolbar) {
         ${escapeHtml(toolbar.resetLabel)}
       </button>
 
-      <button type="button" data-info-open aria-label="Info" class="flex shrink-0 cursor-pointer items-center justify-center transition-opacity active:opacity-70">
+      <button type="button" data-info-open aria-label="Info" class="flex shrink-0 items-center justify-center transition-opacity active:opacity-70">
         <img src="assets/Images/Buttons/Info_Circle.png" alt="" class="h-[6cqw] w-[6cqw] object-contain pointer-events-none select-none" />
       </button>
     </div>
