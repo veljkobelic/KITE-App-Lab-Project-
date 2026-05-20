@@ -47,9 +47,33 @@ class ArchiveScene extends HTMLElement {
     addDragScrolling(this.querySelector('#scroll-container'));
     this.novelContainer = this.querySelector("#novel-container");
 
+    this.addHeadings();
+
+
+
+
+
+
+    this.addEventListener("show-popup", (event) => {
+      console.log("Showing Popup")
+      this.popUpText.innerHTML = event.detail.text
+      this.popupContainer.classList.remove("hidden");
+      setTimeout(() => this.popupContainer.classList.add("hidden"), 1000);
+    });
+  }
+
+  addHeadings() {
+
+    const storageJson = readJson("archive");
+    if(storageJson == undefined) {
+      this.addEmptyinfoText();
+      return;
+    }
+
     const rawData = Object.values(readJson("archive"));
     let data = {};
     console.log(rawData);
+    
     rawData.forEach(element => {
       if(element.completed == false) {
         return;
@@ -62,21 +86,28 @@ class ArchiveScene extends HTMLElement {
       delete element["novelName"];
       data[novelName].push(element);
     });
+
     console.log(data);
     this.instanceData = data;
+
+
+    if(Object.entries(this.instanceData).length === 0) {
+      this.addEmptyinfoText();
+      return;
+    }
     Object.entries(this.instanceData).forEach(([key, value]) => {
       console.log(key);
       console.log(value);
       const heading = NovelHeading.create(this.novelData.visualNovels.find((element) => element.name == key), value);
-      this.novelContainer.appendChild(heading);
+      this.novelContainer.appendChild(heading);2
     });
+  }
 
-    this.addEventListener("show-popup", (event) => {
-      console.log("Showing Popup")
-      this.popUpText.innerHTML = event.detail.text
-      this.popupContainer.classList.remove("hidden");
-      setTimeout(() => this.popupContainer.classList.add("hidden"), 1000);
-    });
+  addEmptyinfoText() {
+    let emptyText = document.createElement("p");
+    emptyText.classList = "text-[3.6cqw] font-medium tracking-tight text-[#284673]"
+    emptyText.innerHTML = "Spiele eine Novel, um hier deinen ersten Eintrag zu sehen."
+    this.novelContainer.appendChild(emptyText);
   }
 
   createPopUp() {

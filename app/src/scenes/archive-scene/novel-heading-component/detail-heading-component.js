@@ -48,7 +48,14 @@ export class DetailHeading extends HTMLElement {
       `<img src="assets/Images/Buttons/copy.png" class="h-full"></img>
        <p class="font-bold ml-[2cqw]">Kopieren</p>`
     copyButton.addEventListener("click", () => {
-      navigator.clipboard.writeText("Test");
+      let copyText = this.extendedHTML;
+      copyText = copyText.replaceAll("<i>", "");
+      copyText = copyText.replaceAll("</i>", "");
+      copyText = copyText.replaceAll("<b>", "");
+      copyText = copyText.replaceAll("</b>", "");
+      copyText = copyText.replaceAll("<p>", "");
+      copyText = copyText.replaceAll("</p>", "\n\n");
+      navigator.clipboard.writeText(copyText);
       console.log("Emitting Event")
       this.dispatchEvent(new CustomEvent("show-popup", {
         detail: { 
@@ -70,7 +77,7 @@ export class DetailHeading extends HTMLElement {
         this.arrowImg.style.maskImage = "url('assets/Images/DropDown/Arrow_Down.png')"
         this.arrowImg.style.webkitMaskImage = "url('assets/Images/DropDown/Arrow_Down.png')"
         const content = document.createElement('div');
-        content.classList = "flex flex-col gap-[2cqw]"
+        content.classList = "flex flex-col gap-[2cqw] text-[3cqw]"
         content.innerHTML = this.extendedHTML;
         this.contentContainer.replaceChildren(content, copyButton);
       } else {

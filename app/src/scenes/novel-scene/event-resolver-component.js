@@ -5,23 +5,25 @@ export class EventResolver extends HTMLElement {
   novelName;
   characterBox;
   dialogueList;
+  tracking;
 
   events = {};
   currentEvent = {};
   currentChoices = [];
   storageKey;
 
-  static create(novelName, events, dialogueList) {
+  static create(novelName, events, dialogueList, tracking) {
     const eventResolver = document.createElement('event-resolver');
     eventResolver.events = events;
     eventResolver.dialogueList = dialogueList;
     eventResolver.novelName = novelName;
+    eventResolver.tracking = tracking;
     return eventResolver
   }
 
   connectedCallback() {
-    this.currentEvent = this.events[0]
-    this.storageKey = newNovelInfo(this.novelName);
+    this.currentEvent = this.events[0];
+    if(this.tracking) this.storageKey = newNovelInfo(this.novelName);
   }
 
   async resolveCurrentEvent() {
@@ -61,7 +63,7 @@ export class EventResolver extends HTMLElement {
       case 10: //Gpt Promt Event
         console.log("GPT Promt Event");
         await new Promise(r => setTimeout(r, 4000));
-        setCompletedFlag(this.storageKey);
+        if(this.tracking) setCompletedFlag(this.storageKey);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : "completion-scene"
@@ -98,8 +100,7 @@ export class EventResolver extends HTMLElement {
     
     console.log(this.currentChoices);
     console.log(choice);
-
-    addDialogChoice(this.storageKey, choice.detail["choiceIndex"]);
+    if(this.tracking) addDialogChoice(this.storageKey, choice.detail["choiceIndex"]);
     this.switchTo(this.currentChoices[choice['detail']['choiceIndex']]['onChoice']);
     
     this.currentChoices = [];

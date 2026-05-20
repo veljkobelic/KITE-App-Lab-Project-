@@ -81,6 +81,20 @@ export class DateHeading extends HTMLElement {
     // Output: Sa | 16.05.2026 | 10:24
   }
 
+  nameMap = {
+    1 : "Du",
+    2 : "Intro",
+    4 : "Info",
+    5 : "Journalistin",
+    6 : "Vermieter",
+    7 : "Vater",
+    8 : "Mutter",
+    9 : "Investor",
+    10 : "Notarin",
+    11 : "Sachbearbeiter",
+    12 : "Kundin"
+  }
+
   createDialog() {
     console.log(this.novelData);
     console.log(this.instanceData);
@@ -98,7 +112,7 @@ export class DateHeading extends HTMLElement {
           currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
           break;
         case 4:
-          htmlElement += `<p>${currentEvent["text"]}</p>`
+          htmlElement += `<p><b>${this.nameMap[currentEvent["character"]]}:</b> ${currentEvent["text"]}</p>`
           currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
           break;
         case 5:
@@ -107,9 +121,13 @@ export class DateHeading extends HTMLElement {
           break;
         case 6:
           let choice = currentChoices[playerChoices.shift()];
-          htmlElement += `<p>${choice["text"]}</p>`
+          htmlElement += `<p><b>${this.nameMap[1]}:</b> ${choice["text"]}</p>`
           currentEvent = this.novelData.novelEvents.find((element) => element.id == choice.onChoice);
           currentChoices = [];
+          break;
+        case 16:
+          htmlElement += `<p><i><b>Hinweis:</b> ${currentEvent["relevantBias"]}</i></p>`
+          currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
           break;
         default:
           console.log(`Event with type ${currentEvent.eventType}`);

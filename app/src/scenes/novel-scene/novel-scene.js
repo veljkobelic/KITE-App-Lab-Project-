@@ -8,6 +8,7 @@ import { PausePopUp } from "./pause-pop-up-component.js";
 import { ContinuePopUp } from "./continue-pop-up-component.js";
 import { EventResolver } from "./event-resolver-component.js";
 import { attachDialogueSkipOnOutsideClick } from "./dialogue-list-component/dialogue-skip-service.js";
+import { fetchFromJson } from "../../shared-services/fetch-service.js";
 
 class NovelScene extends HTMLElement {
 
@@ -34,7 +35,7 @@ class NovelScene extends HTMLElement {
     //Create Child Elements
     this.createBackground();
     this.dialogueList = DialogueList.create();
-    this.eventResolver = EventResolver.create(this.novel["name"], this.novel['novelEvents'], this.dialogueList);
+    this.eventResolver = EventResolver.create(this.novel["name"], this.novel['novelEvents'], this.dialogueList, !!!this.novel['disablePauseMenu']);
     this.pausePopUp = PausePopUp.create(this.novel);
     this.continuePopUp = ContinuePopUp.create(this.novel, this);
     
@@ -51,7 +52,9 @@ class NovelScene extends HTMLElement {
     this.appendChild(this.eventResolver);
     this.appendChild(header);
     this.appendChild(this.background);
-    this.background.appendChild(InteractiveObjects.create(this.novel['interactiveObjects']));
+
+    this.addInteractiveObjects();
+
     this.background.appendChild(this.dialogueList);
 
     this.appendChild(this.pausePopUp);
@@ -74,6 +77,11 @@ class NovelScene extends HTMLElement {
     let characterBox = await CharacterBox.create(this.novel['name'], characterId);
     this.background.appendChild(characterBox);
     this.eventResolver.addCharacterCallback();
+  }
+
+  async addInteractiveObjects() {
+    const interactiveObjectData = await fetchFromJson("assets/json/interactive-objects-info.json");
+    this.background.appendChild(InteractiveObjects.create(interactiveObjectData.visualNovels.find((element) => element.name == this.novel['name']).interactiveObjects));
   }
 }
 
