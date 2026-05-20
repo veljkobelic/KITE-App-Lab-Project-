@@ -332,9 +332,6 @@
   .mt-\[8cqw\] {
     margin-top: 8cqw;
   }
-  .mt-\[10cqw\] {
-    margin-top: 10cqw;
-  }
   .mt-auto {
     margin-top: auto;
   }
@@ -422,9 +419,6 @@
   .h-0 {
     height: calc(var(--spacing) * 0);
   }
-  .h-2\/5 {
-    height: calc(2 / 5 * 100%);
-  }
   .h-\[4\.6\%\] {
     height: 4.6%;
   }
@@ -464,14 +458,14 @@
   .h-\[43cqw\] {
     height: 43cqw;
   }
+  .h-\[45\%\] {
+    height: 45%;
+  }
   .h-\[70cqw\] {
     height: 70cqw;
   }
   .h-\[80\%\] {
     height: 80%;
-  }
-  .h-\[150cqw\] {
-    height: 150cqw;
   }
   .h-\[160cqw\] {
     height: 160cqw;
@@ -684,9 +678,6 @@
   }
   .gap-\[8cqw\] {
     gap: 8cqw;
-  }
-  .gap-x-\[6cqw\] {
-    column-gap: 6cqw;
   }
   .place-self-center {
     place-self: center;
