@@ -9,7 +9,7 @@ const viewportSize = 1000;
 const hexXDiff = 380;
 const hexYEven = -258;
 const hexYOdd = -72;
-const infoHexPos = {"x":347,"y":690};
+const infoHexPos = {"x":347,"y":720};
 
 const bg2Scrolling = 48;
 const bg1Scrolling = 10;
