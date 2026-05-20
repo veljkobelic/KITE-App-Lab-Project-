@@ -1,4 +1,4 @@
-import { DateHeading } from "./date-heading-component.js";
+import { DateHeading } from "./date-heading-component/date-heading-component.js";
 
 const heading_size = 4.5;
 
