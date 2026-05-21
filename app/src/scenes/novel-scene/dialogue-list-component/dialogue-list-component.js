@@ -15,7 +15,7 @@ export class DialogueList extends HTMLElement {
   }
 
   connectedCallback() {
-    this.classList.add("h-1/2", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden", "relative", "z-50", "scroll-container", "no-scrollbar", "w-full", "overflow-y-auto", "scroll-auto", "flex", "flex-col", "p-[2cqw]");
+    this.classList.add("h-[45%]", "shrink-0", "flex", "flex-col", "w-full", "overflow-hidden", "relative", "z-50", "scroll-container", "no-scrollbar", "w-full", "overflow-y-auto", "scroll-auto", "flex", "flex-col", "p-[2cqw]");
 
     this.addEventListener("scroll-to-bottom", (event) => {this.scrollToBottom()});
     this.addEventListener("handle-choice-selection", (event) => {this.handleChoiceSelection(event.detail['index'], event.detail['text'])});
@@ -29,16 +29,18 @@ export class DialogueList extends HTMLElement {
     addDragScrolling(this);
   }
 
-  async showMessage(text, isUser = false, characterId) {
+  async showMessage(text, isUser = false, characterId, isInstant = false) {
     this.renderQueue = this.renderQueue.then(() => {
-      return this.messageContainer.addMessage(text, isUser, characterId);
+      return this.messageContainer.addMessage(text, isUser, characterId, isInstant);
     });
+    return this.renderQueue;
   }
 
   showChoices(arrayOfChoices) {
     this.renderQueue = this.renderQueue.then(() => {
       return this.choiceContainer.addChoices(arrayOfChoices);
     });
+    return this.renderQueue;
   }
 
   async handleChoiceSelection(index, text) {
