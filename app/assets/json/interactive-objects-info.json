@@ -97,7 +97,8 @@
             "steaming_1": "assets/Images/EventAnimations/ElternInformieren/Mug_V2.png",
             "steaming_2": "assets/Images/EventAnimations/ElternInformieren/Mug_V3.png",
             "steaming_3": "assets/Images/EventAnimations/ElternInformieren/Mug_V4.png" 
-          }
+          },
+          "syncToCharacter": 8
         }
       ]
     },

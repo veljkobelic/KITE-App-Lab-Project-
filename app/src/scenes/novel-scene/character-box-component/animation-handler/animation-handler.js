@@ -30,7 +30,9 @@ export class AnimationHandler {
     this.eyesElement = characterBox.querySelector("#ImgEyes");
 
     this.styles = Array.from(characterBox.childNodes).map(child => child.style);
+    this.styles = this.styles.concat(characterBox.characterObjectSync.map(object => object.style));
 
+    console.log(this.styles);
     this.setBlinkingState(true);
   }
 
@@ -41,7 +43,7 @@ export class AnimationHandler {
     // Play animations based on new Expression
     switch(expressionId) {
       case 0: animationScared(this.styles, this.characterBox.characterInfo); break;
-      case 4: animationAmazed(this.styles, this.characterBox.characterInfo); break;
+      case 4: animationAmazed(this.styles, this.characterBox.characterInfo, this.characterBox.characterObjectSync); break;
       case 5: animationQuestioning(this.styles, this.characterBox.characterInfo); break;
     }
   }

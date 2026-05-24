@@ -98,6 +98,16 @@ export class InteractiveObjects extends HTMLElement {
         });
       }
 
+      if(objConfig.syncToCharacter) {
+        this.dispatchEvent(new CustomEvent("sync-object-to-character", {
+          detail: {
+            object: imgObj,
+            characterId : objConfig.syncToCharacter
+          },
+          bubbles: true
+        }));
+      }
+
       this.appendChild(imgObj);
     });
   }
