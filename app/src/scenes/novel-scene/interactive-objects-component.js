@@ -22,7 +22,7 @@ export class InteractiveObjects extends HTMLElement {
     
     this.id = 'interactive-objects';
     // pointer-events-none ist wichtig, damit Klicks ins Leere an den Hintergrund durchgereicht werden
-    this.className = 'absolute inset-0 w-full h-full pointer-events-none';
+    this.className = 'absolute w-full h-full pointer-events-none';
 
     // 3. Jedes Objekt aus der JSON iterieren und rendern
     this.data.forEach(objConfig => {

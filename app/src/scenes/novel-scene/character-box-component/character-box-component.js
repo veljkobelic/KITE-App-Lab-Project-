@@ -25,7 +25,7 @@ export class CharacterBox extends HTMLElement {
 
   async load() {
     console.log("Load");
-    this.classList.add("absolute", "w-[75cqw]", "grid", "grid-cols-1", "grid-rows-1", "z-30", "origin-[50%_20%]");
+    this.classList = "grid grid-cols-1 grid-rows-1 origin-[50%_20%]";
     this.id = `character-${this.characterId}`
     this.characterInfo = await characterInfoLoader(this.novelName, this.characterId);
     console.log(this.characterInfo);
@@ -38,9 +38,9 @@ export class CharacterBox extends HTMLElement {
   }
 
   setCharacterPosition() {
-    this.style.left = `${this.characterInfo["positionX"]}cqw`;
-    this.style.top = `${this.characterInfo["positionY"]}cqw`;
-    this.style.rotate = "0deg";
+    // this.style.left = `${this.characterInfo["positionX"]}cqw`;
+    // this.style.top = `${this.characterInfo["positionY"]}cqw`;
+    // this.style.rotate = "0deg";
   }
 
   
