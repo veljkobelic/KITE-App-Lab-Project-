@@ -86,14 +86,14 @@ export class PersonPopUp extends HTMLElement {
 
     if (infoText) {
       const infoEl = document.createElement("p");
-      infoEl.className = "text-[3cqw] leading-relaxed mb-[8cqw]";
+      infoEl.className = "user-font leading-relaxed mb-[8cqw]";
       infoEl.innerText = infoText;
       modal.appendChild(infoEl);
     }
 
     if (descriptions.length > 0) {
       const list = document.createElement("div");
-      list.className = "flex flex-col gap-[1.5cqw] text-[3cqw] leading-snug";
+      list.className = "user-font flex flex-col gap-[1.5cqw] leading-snug";
       for (const { label, text } of descriptions) {
         const line = document.createElement("p");
         line.className = "my-0";

@@ -16,7 +16,7 @@ class SettingsContentComponent extends HTMLElement {
           <p class="flex h-full items-center text-[5cqw] text-[#14305d]">Dialoge Vorlesen</p>
           <img draggable="false" id="voice-output-switch" class="mr-[5%] ml-auto h-full object-cover" src="assets/Images/IconsAndLogos/Icon_Settings_Inactive.png" alt="" />
         </div>
-        <p class="w-full text-[3cqw] font-medium tracking-wide text-[#14305d]">
+        <p class="user-font w-full font-medium tracking-wide text-[#14305d]">
           Dieser Button schaltet die Sprachausgabe in den Visual Novels an bzw. aus. Ist die Sprachausgabe aktiviert, werden die Dialoge vertont und der Text, auf welchen du drückst, wird dir vorgelesen.
         </p>
       </div>
@@ -27,10 +27,10 @@ class SettingsContentComponent extends HTMLElement {
           <p class="flex h-full items-center text-[5cqw] text-[#14305d]">Sounds aktivieren</p>
           <img draggable="false" id="sound-switch" class="mr-[5%] ml-auto h-full object-cover" src="assets/Images/IconsAndLogos/Icon_Settings_Inactive.png" alt="" />
         </div>
-        <p class="w-full text-[3cqw] font-medium tracking-wide text-[#14305d]">
+        <p class="user-font w-full font-medium tracking-wide text-[#14305d]">
           Hier kannst du Soundeffekte der gesammten App aktivieren und ihre Laudstärke steuern, unabhängig von der Vorleselautstärke
         </p>
-        <p class="w-full text-[3cqw] font-medium tracking-wide text-[#14305d]">
+        <p class="user-font w-full font-medium tracking-wide text-[#14305d]">
           Hinweis: Ist die Systemlautstärke auf 0 gestellt, oder der Stumm-Modus von iOS-Geräten aktiv, sind die Soundeffekte nicht hörbar.
         </p>
 
@@ -66,11 +66,11 @@ class SettingsContentComponent extends HTMLElement {
 
         <div id="example-text" class="mb-[3cqw] w-full text-center font-medium tracking-wide">Beispieltext</div>
 
-        <p class="mb-[3cqw] w-full text-[3cqw] font-medium tracking-wide text-[#14305d]">
+        <p class="user-font mb-[3cqw] w-full font-medium tracking-wide text-[#14305d]">
           Mit dem Regler kannst du die Schriftgröße für die meisten Texte in der App anpassen. An dem Beispieltext kannst du sehen, wie groß die Texte angezeigt werden, sobald du bestätigst.
         </p>
 
-        <div id="typeSize-button" class="flex h-[9cqw] w-full items-center justify-center bg-[#132e59] text-[3cqw] font-medium text-white">
+        <div id="typeSize-button" class="user-font flex h-[9cqw] w-full items-center justify-center bg-[#132e59] font-medium text-white">
           SCHRIFTGRÖSSE FESTLEGEN
         </div>
       </div>

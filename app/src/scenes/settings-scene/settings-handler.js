@@ -1,5 +1,6 @@
 import { loadAppSettings, saveAppSettings } from "../../shared-services/app-settings-session-service.js";
 import { hidePinnedModal, showPinnedModal } from "../../shared-services/information-popup-service.js";
+import { applyUserFontSize } from "../../shared-services/user-font-size-service.js";
 
 // Settings handler class to manage the settings UI and persistence
 export class SettingsHandler {
@@ -54,6 +55,7 @@ export class SettingsHandler {
     refs.typeSizeButton.addEventListener("click", () => {
       this.settings.typeSize = refs.typeSizeSlider.value;
       this.persistAndRefresh();
+      applyUserFontSize();
       refs.popup.setInformationText("Die Schriftgröße wurde angepasst");
       this.showPopup();
     });
@@ -81,7 +83,6 @@ export class SettingsHandler {
     refs.voiceOutputSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings.voiceOutput ? "Active" : "Inactive"}.png`;
     refs.soundsSwitch.src = `assets/Images/IconsAndLogos/Icon_Settings_${this.settings.soundsActive ? "Active" : "Inactive"}.png`;
     refs.typeSizeSlider.value = String(this.settings.typeSize);
-    console.log(refs.exampleTextEl);
     if (this.settings.soundsActive) {
       refs.slidebarCover.classList.remove("bg-white/50");
       refs.slidebarCover.classList.add("pointer-events-none");
