@@ -513,9 +513,6 @@
   .h-\[45\%\] {
     height: 45%;
   }
-  .h-\[70cqw\] {
-    height: 70cqw;
-  }
   .h-\[80\%\] {
     height: 80%;
   }
@@ -536,6 +533,12 @@
   }
   .min-h-\[20cqw\] {
     min-height: 20cqw;
+  }
+  .min-h-\[40cqw\] {
+    min-height: 40cqw;
+  }
+  .min-h-\[70cqw\] {
+    min-height: 70cqw;
   }
   .w-0 {
     width: calc(var(--spacing) * 0);

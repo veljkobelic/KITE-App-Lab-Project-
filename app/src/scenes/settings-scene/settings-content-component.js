@@ -10,7 +10,7 @@ class SettingsContentComponent extends HTMLElement {
         Audio-Optionen
       </div>
 
-      <div class="mb-[3cqw] h-[40cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
+      <div class="mb-[3cqw] min-h-[40cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
         <div class="flex h-[12cqw] w-full flex-row">
           <img draggable="false" class="h-full scale-50 object-cover" src="assets/Images/IconsAndLogos/Icon_Dialogue.png" alt="" />
           <p class="flex h-full items-center text-[5cqw] text-[#14305d]">Dialoge Vorlesen</p>
@@ -21,7 +21,7 @@ class SettingsContentComponent extends HTMLElement {
         </p>
       </div>
 
-      <div class="mb-[5cqw] h-[70cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
+      <div class="mb-[5cqw] min-h-[70cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
         <div class="flex h-[12cqw] w-full flex-row">
           <img draggable="false" class="h-full scale-50 object-cover" src="assets/Images/IconsAndLogos/Icon_Soundeffect.png" alt="" />
           <p class="flex h-full items-center text-[5cqw] text-[#14305d]">Sounds aktivieren</p>
@@ -50,7 +50,7 @@ class SettingsContentComponent extends HTMLElement {
         Textdarstellung
       </div>
 
-      <div class="mb-[5cqw] h-[70cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
+      <div class="mb-[5cqw] min-h-[70cqw] w-full rounded-[2cqw] bg-white p-[2cqw] font-semibold">
         <div class="flex h-[12cqw] w-full flex-row">
           <img draggable="false" class="h-full scale-50 object-cover" src="assets/Images/IconsAndLogos/Icon_Typesize.png" alt="" />
           <p class="flex h-full items-center text-[5cqw] text-[#14305d]">Schriftgröße anpassen</p>
