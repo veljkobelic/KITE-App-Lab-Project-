@@ -59,7 +59,7 @@ class SettingsContentComponent extends HTMLElement {
         <div class="flex h-[15cqw] w-full items-center">
           <div class="mx-[10cqw] flex h-[5cqw] items-center text-[5cqw]">A</div>
           <div class="[container-type:inline-size] h-[5cqw] w-full">
-            <input type="range" min="0" max="100" value="80" id="typeSize-slider" class="slider h-full w-full appearance-none" />
+            <input type="range" min="0" max="100" value="50" id="fontSize-slider" class="slider h-full w-full appearance-none" />
           </div>
           <div class="mx-[10cqw] flex h-[5cqw] items-center text-[10cqw]">A</div>
         </div>
@@ -70,7 +70,7 @@ class SettingsContentComponent extends HTMLElement {
           Mit dem Regler kannst du die Schriftgröße für die meisten Texte in der App anpassen. An dem Beispieltext kannst du sehen, wie groß die Texte angezeigt werden, sobald du bestätigst.
         </p>
 
-        <div id="typeSize-button" class="user-font flex h-[9cqw] w-full items-center justify-center bg-[#132e59] font-medium text-white">
+        <div id="fontSize-button" class="user-font flex h-[9cqw] w-full items-center justify-center bg-[#132e59] font-medium text-white">
           SCHRIFTGRÖSSE FESTLEGEN
         </div>
       </div>
