@@ -477,6 +477,9 @@
   .h-\[6cqw\] {
     height: 6cqw;
   }
+  .h-\[7\.5cqw\] {
+    height: 7.5cqw;
+  }
   .h-\[9cqw\] {
     height: 9cqw;
   }
@@ -504,12 +507,6 @@
   .h-\[30cqw\] {
     height: 30cqw;
   }
-  .h-\[40cqw\] {
-    height: 40cqw;
-  }
-  .h-\[43cqw\] {
-    height: 43cqw;
-  }
   .h-\[45\%\] {
     height: 45%;
   }
@@ -536,6 +533,9 @@
   }
   .min-h-\[40cqw\] {
     min-height: 40cqw;
+  }
+  .min-h-\[43cqw\] {
+    min-height: 43cqw;
   }
   .min-h-\[70cqw\] {
     min-height: 70cqw;
