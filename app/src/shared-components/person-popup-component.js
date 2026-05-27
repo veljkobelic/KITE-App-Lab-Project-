@@ -80,7 +80,7 @@ export class PersonPopUp extends HTMLElement {
     if (title) {
       const titleEl = document.createElement("h2");
       titleEl.innerText = title;
-      titleEl.className = "text-[3cqw] mb-[5cqw]";
+      titleEl.className = "user-font mb-[5cqw]";
       modal.appendChild(titleEl);
     }
 
