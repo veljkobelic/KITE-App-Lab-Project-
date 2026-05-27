@@ -3,7 +3,7 @@ import '../../shared-components/footer.js';
 import { createHex } from './hex-component.js';
 import { moveElements } from './move-elements-service.js';
 import { createBubble, removeBubble, refreshHexBookmarkMarker, bubbleAnimation } from "./bubble-component.js";
-import { bookmarkedNovelStore } from '../../services/store-service.js';
+import { bookmarkedNovelStore } from '../../shared-services/store-service.js';
 
 const viewportSize = 1000;
 
