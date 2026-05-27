@@ -44,6 +44,11 @@ class NovelSelector extends HTMLElement {
         this.renderHTML();
         this.addEventListeners();
         this.moveElements();
+
+        this.sceneManager = document.querySelector("scene-manager");
+        if (this.sceneManager.enterFirstTime) {
+            setTimeout(() => this.playIntroAnimation(), 500);
+        }
     }
     
     async loadNovels() {
@@ -134,6 +139,39 @@ class NovelSelector extends HTMLElement {
             }
         }
         requestAnimationFrame(animate);
+    }
+
+    playIntroAnimation = () => {
+        const duration = 4000; // Gesamtdauer der Animation in Millisekunden
+        const amplitude = 1200; // Maximale Auslenkung in bgPos-Einheiten
+        const startTime = performance.now();
+        
+        // Status-Flag, um die Animation bei Nutzerinteraktion abzubrechen
+        this.isAnimatingIntro = true; 
+
+        const animate = (currentTime) => {
+            // Abbruchbedingung: Wenn der Nutzer interagiert oder das Flag gelöscht wurde
+            if (!this.isAnimatingIntro || this.isDown) return; 
+
+            const elapsed = currentTime - startTime;
+            const progress = elapsed / duration; // Normalisiert auf 0.0 bis 1.0
+
+            if (progress < 1) {
+                // Eine volle Sinus-Welle (0 bis 2*PI):
+                // Start (0) -> Rechts (+) -> Mitte (0) -> Links (-) -> Ziel (0)
+                this.bgPos = Math.sin(progress * Math.PI * 2) * amplitude;
+                this.moveElements();
+                requestAnimationFrame(animate);
+            } else {
+                // Animation beendet: Exakt auf den Startpunkt zurücksetzen
+                this.bgPos = 0;
+                this.moveElements();
+                this.isAnimatingIntro = false;
+            }
+        };
+
+        requestAnimationFrame(animate);
+        this.sceneManager.enterFirstTime = false;
     }
     
     getNovel = (novelName) => {
@@ -307,6 +345,7 @@ class NovelSelector extends HTMLElement {
     addEventListeners() {
 
         const dragStart = (event) => {
+            this.isAnimatingIntro = false;
             this.isDown = true;
             this.startX = event.pageX ?? event.changedTouches[0].screenX;
         }
@@ -315,7 +354,6 @@ class NovelSelector extends HTMLElement {
             this.isDown = false;
             this.moveElements();
         }
-
         const drag = (event) => {
             if (!this.isDown) return;
             const x = event.pageX ?? event.changedTouches[0].screenX;
@@ -328,6 +366,7 @@ class NovelSelector extends HTMLElement {
         }
 
         this.addEventListener("wheel", (e) => {
+            this.isAnimatingIntro = false;
             console.log("Wheel Event " + e.deltaY);
             this.bgPos -= (e.deltaY + e.deltaX);
             this.scrollingVelocity = -(e.deltaY + e.deltaX);
