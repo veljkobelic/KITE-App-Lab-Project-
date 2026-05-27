@@ -55,7 +55,6 @@ export class InteractiveObjects extends HTMLElement {
       if (stateKeys.length > 1) {
         
         imgObj.addEventListener('click', async (e) => {
-          e.stopPropagation(); 
           
           // Animations-Lock: Verhindert Flackern durch Spam-Klicks
           if (imgObj.isAnimating) return;

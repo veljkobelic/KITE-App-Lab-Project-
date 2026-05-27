@@ -188,7 +188,7 @@ class NovelScene extends HTMLElement {
     for (const oldEvent of history) {
       switch (oldEvent.eventType) {
         case 2:
-          let characterBox = await CharacterBox.create(this.novel['name'], oldEvent.character);
+          let characterBox = await CharacterBox.create(this.novel['name'], oldEvent.character, this.characterObjectSync[oldEvent.character] ?? []);
           if (oldEvent.expressionType) {
             characterBox.updateCharacterExpression(oldEvent.expressionType);
           }
