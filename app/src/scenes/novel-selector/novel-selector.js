@@ -8,9 +8,9 @@ import { bookmarkedNovelStore } from '../../shared-services/store-service.js';
 const viewportSize = 1000;
 
 const hexXDiff = 380;
-const hexYEven = -298;
-const hexYOdd = -112;
-const infoHexPos = {"x":347,"y":800};
+const hexYEven = -258;
+const hexYOdd = -72;
+const infoHexPos = {"x":347,"y":720};
 
 const hexScrollingFactor = 0.09;
 
@@ -155,8 +155,14 @@ class NovelSelector extends HTMLElement {
             })
         });
 
-        this.querySelector('#InfoHex').addEventListener('click', () => {
+        this.querySelector('#InfoHex').addEventListener('click', (e) => {
             console.log("Switching to Info Screen");
+            e.stopPropagation(); 
+            this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+                detail: { scene: "about-kite-scene" },
+                bubbles: true,   
+                composed: true, 
+            }));
         });
     }
 }
