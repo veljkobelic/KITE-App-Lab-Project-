@@ -33,7 +33,7 @@ export class SettingsHandler {
       this.settings.soundsActive = !this.settings.soundsActive;
       this.persistAndRefresh();
       refs.popup.setInformationText(
-        this.settings.voiceOutput
+        this.settings.soundsActive
           ? "Sämtliche Soundeffekte der App wurden aktiviert. Dies ist unabhängig von der Vorlesefunktion."
           : "Sämtliche Soundeffekte der App wurden deaktiviert. Dies ist unabhängig von der Vorlesefunktion.",
       );
