@@ -47,6 +47,10 @@ class NovelSelector extends HTMLElement {
         this.renderHTML();
         this.addEventListeners();
         this.moveElements();
+        if (this.args && this.args.fromCompletion) {
+            console.log(this.args);
+            this.playNumberBlinkSequence();
+        }
     }
     
     async loadNovels() {
@@ -143,6 +147,36 @@ class NovelSelector extends HTMLElement {
         if (novelName === "Einstieg") return this.einstiegNovel;
         return this.novels.find(novel => novel.name === novelName);
     }
+
+    async playNumberBlinkSequence() {
+        // Hilfsfunktion, um den Thread zu pausieren
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Wir holen uns ALLE Spans, nicht nur den ersten
+        const numberSpans = this.querySelectorAll('.bubble-number');
+
+        // Wir iterieren über jede Bubble auf dem Spielfeld
+        for (let span of numberSpans) {
+            const newValue = span.getAttribute('data-new-value');
+            const oldValue = span.innerText;
+
+            // Wir lassen die Zahl nur blinken, wenn sich der Wert geändert hat
+            if (newValue !== oldValue) {
+                
+                // 3x Blinken
+                for (let i = 0; i < 3; i++) {
+                    span.style.opacity = '0'; // Unsichtbar
+                    await sleep(300);         
+                    
+                    span.style.opacity = '1'; // Sichtbar
+                    await sleep(300);         
+                }
+
+                // Danach neue Zahl setzen
+                span.innerText = newValue;
+            }
+        }
+    }
     
     createHex = (posX, posY, novel, isInfo = false) => {
         const left = posX / 10;
@@ -152,10 +186,12 @@ class NovelSelector extends HTMLElement {
 
         console.log(this.archiveData);
         let novelname = novel.name;
-        let keyValuePair = Object.entries(this.archiveData).find(([key, value]) => novelname == key)
-        console.log(keyValuePair);
+        let keyValuePair = Object.entries(this.archiveData).find(([key, value]) => novelname == key);
         let value = keyValuePair ? keyValuePair[1] : null;
-        console.log(value);
+        const numberOfPlayedDiaogues = value != null ? value.length : 0;
+        const returnFromCompletion = this.args && this.args.fromCompletion && this.args.novelName == novelname;
+        const displayCount = (returnFromCompletion && numberOfPlayedDiaogues > 0) ? 
+            (numberOfPlayedDiaogues - 1) : numberOfPlayedDiaogues;
 
         // Bookmark Marker: only show for non-info hexes and if the novel is bookmarked
         const bookmarkMarker = (!isInfo && this.isBookmarked(novel.name))
@@ -165,8 +201,8 @@ class NovelSelector extends HTMLElement {
 
         const counterBubble = (value != null) ?
             `
-                    <div class="flex justify-center items-center w-[5cqw] h-[5cqw] bg-[#fe5d03] rounded-full text-white font-mono z-10">
-                        ${value.length}
+                    <div class="absolute bottom-[2.5cqw] left-1/2 -translate-x-1/2 flex justify-center items-center w-[5cqw] h-[5cqw] bg-[#fe5d03] rounded-full text-white font-mono z-20">
+                        <span class="bubble-number" data-new-value="${numberOfPlayedDiaogues}">${displayCount}</span>
                     </div>
             ` : '';
         
@@ -183,12 +219,10 @@ class NovelSelector extends HTMLElement {
                         />
                     </svg>
                     ${bookmarkMarker}
-                    <div class="flex flex-col justify-center items-center gap-[2cqw]">
-                        <div class="relative z-10 w-[80%] text-center text-white text-[3cqw] font-semibold select-none pointer-events-none">
-                            ${novel.title}
-                        </div>
-                        ${counterBubble}
+                    <div class="relative z-10 w-[80%] text-center text-white text-[3.5cqw] font-semibold select-none pointer-events-none">
+                        ${novel.title}
                     </div>
+                    ${counterBubble}
                 </div>`;
     }
 
