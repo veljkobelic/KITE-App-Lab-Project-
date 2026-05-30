@@ -14,6 +14,10 @@ import { EventResolver } from "./event-resolver-component.js";
 import { attachDialogueSkipOnOutsideClick } from "./dialogue-list-component/dialogue-skip-service.js";
 import { fetchFromJson } from "../../shared-services/fetch-service.js";
 import { novelStateStore } from "../../shared-services/store-service.js";
+import {
+  markNovelSessionStarted,
+  markNovelSessionEnded,
+} from "../../shared-services/novel-session-service.js";
 
 class NovelScene extends HTMLElement {
 
@@ -29,7 +33,14 @@ class NovelScene extends HTMLElement {
   connectedCallback() {
     this.novel = this.args['novel']
     let flag = this.args['needBaseHeader'];
-    
+
+    // Mark a novel session as active. This stays set even after navigating
+    // away from the novel-scene (e.g. into Settings/Legal Info via the
+    // in-novel header) so other scenes can disable navigation that would
+    // abandon the running novel. It is cleared when the novel finishes or
+    // when the user explicitly leaves/pauses back to the novel selector.
+    markNovelSessionStarted();
+
     //Adding Styling
     this.classList.add("flex", "flex-col", "items-center", "justify-center", "w-full", "h-full", "bg-blue-50/30", "font-sans", "overflow-hidden", "relative");
 
@@ -37,7 +48,10 @@ class NovelScene extends HTMLElement {
     this.addEventListener("user-confirmation", (event) => { this.eventResolver.userConfirmation(event)});
     this.addEventListener("add-character", (event) => {this.addCharacter(event.detail.characterId)});
     this.addEventListener("resolve-event", (event) => {this.eventResolver.resolveCurrentEvent()});
-    this.addEventListener("novel-finished", (event) => {novelStateStore.clear(this.novel.name)});
+    this.addEventListener("novel-finished", (event) => {
+      novelStateStore.clear(this.novel.name);
+      markNovelSessionEnded();
+    });
     this.addEventListener("sync-object-to-character", (event) => {this.syncObjectToCharacter(event.detail.object, event.detail.characterId)});
 
     //Create Child Elements
@@ -55,10 +69,14 @@ class NovelScene extends HTMLElement {
           if (snapShot) {
               novelStateStore.save(this.novel.name, snapShot);
           }
+          // Pausing returns the user to the main hub; the novel is paused
+          // rather than actively running, so end the active session.
+          markNovelSessionEnded();
           this.switchToNovelSelector();
       },
       onLeaveNovel: () => {
           novelStateStore.clear(this.novel.name);
+          markNovelSessionEnded();
           this.switchToNovelSelector();
       }
     });

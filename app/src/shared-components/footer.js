@@ -9,10 +9,37 @@ export class Footer extends HTMLElement {
   connectedCallback() {
     this.render();
     this.setupEvents();
-    
+
+    // In disabled mode the footer stays visible but does not navigate.
+    // Pressing a button only darkens its icon for visual feedback and no
+    // button is highlighted as the active scene.
+    if (this.isDisabled()) {
+      this.applyDisabledStyles();
+      return;
+    }
+
     // Check which scene is currently active via attribute
     const currentScene = this.getAttribute('active-scene');
     this.initActiveButton(currentScene);
+  }
+
+  isDisabled() {
+    return this.hasAttribute('disabled');
+  }
+
+  // While the button is held, drop its opacity so the dark footer
+  // background bleeds through the icon (making it look darker). Releasing
+  // restores the inline style and the Tailwind `opacity-70` from
+  // `btnClass` takes over again. Pointer events cover mouse + touch.
+  applyDisabledStyles() {
+    this.querySelectorAll('button').forEach((b) => {
+      const press = () => { b.style.opacity = '0.4'; };
+      const release = () => { b.style.opacity = ''; };
+      b.addEventListener('pointerdown', press);
+      b.addEventListener('pointerup', release);
+      b.addEventListener('pointerleave', release);
+      b.addEventListener('pointercancel', release);
+    });
   }
 
   // Initial setup: finds the button that matches the current scene name
@@ -77,6 +104,10 @@ export class Footer extends HTMLElement {
     this.querySelectorAll('button').forEach(btn => {
       btn.onclick = (e) => {
         e.stopPropagation();
+
+        // When disabled, swallow the click entirely. The CSS `active:`
+        // pseudo handles the darken-on-press visual feedback.
+        if (this.isDisabled()) return;
 
         const targetScene = btn.getAttribute('data-scene');
         const currentActiveScene = this.getAttribute('active-scene');

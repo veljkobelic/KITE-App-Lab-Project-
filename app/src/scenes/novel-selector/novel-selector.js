@@ -4,6 +4,7 @@ import { createHex } from './hex-component.js';
 import { moveElements } from './move-elements-service.js';
 import { createBubble, removeBubble, refreshHexBookmarkMarker, bubbleAnimation } from "./bubble-component.js";
 import { bookmarkedNovelStore } from '../../shared-services/store-service.js';
+import { markNovelSessionEnded } from '../../shared-services/novel-session-service.js';
 
 const viewportSize = 1000;
 
@@ -33,6 +34,10 @@ class NovelSelector extends HTMLElement {
     }
 
     async connectedCallback() {
+        // Reaching the main hub means no novel is actively being played.
+        // Acts as a safety net in addition to explicit pause/leave/finish flows.
+        markNovelSessionEnded();
+
         await this.loadNovels();
         this.bookmarkedNovels = bookmarkedNovelStore.load(this.novels.map((n) => n.name));
         this.renderHTML();
