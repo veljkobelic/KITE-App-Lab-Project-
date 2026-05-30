@@ -1,4 +1,5 @@
 import { loadAppSettings, saveAppSettings } from "../../shared-services/app-settings-session-service.js";
+import { playAudio } from "../../shared-services/audio-playing-service.js";
 import { hidePinnedModal, showPinnedModal } from "../../shared-services/information-popup-service.js";
 
 // Settings handler class to manage the settings UI and persistence
@@ -39,11 +40,20 @@ export class SettingsHandler {
       this.showPopup();
     });
 
+    let volumeStore = false;
     // Set the volume slider listener
     refs.volumeSlider.oninput = () => {
       this.settings.soundVolume = refs.volumeSlider.value;
+      volumeStore = true;
       this.persistAndRefresh();
     };
+
+    window.addEventListener("mouseup", (event) => {
+      if(volumeStore) {
+        playAudio("SFX_InteractionButton_2");
+        volumeStore = false;
+      }
+    });
 
     // Set the type size slider listener
     refs.typeSizeSlider.oninput = () => {
@@ -99,3 +109,4 @@ export class SettingsHandler {
     refs.exampleTextEl.style = `font-size: ${3 + Number(refs.typeSizeSlider.value) / 50}cqw`;
   }
 }
+

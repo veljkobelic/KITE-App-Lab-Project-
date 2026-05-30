@@ -1,8 +1,10 @@
 // Information popup service for showing and hiding the information popup component
 import "../shared-components/information-popup-component.js";
+import { playAudio } from "./audio-playing-service.js";
 
 // Enable the popup layer
 export function enablePopupLayer(container) {
+  playAudio("SFX_Textpopup_2")
   container.classList.remove("pointer-events-none");
 }
 
