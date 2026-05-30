@@ -261,6 +261,9 @@
   .z-30 {
     z-index: 30;
   }
+  .z-40 {
+    z-index: 40;
+  }
   .z-50 {
     z-index: 50;
   }
@@ -693,6 +696,9 @@
   .cursor-not-allowed {
     cursor: not-allowed;
   }
+  .cursor-pointer {
+    cursor: pointer;
+  }
   .list-none {
     list-style-type: none;
   }
@@ -992,8 +998,8 @@
   .bg-\[length\:100\%_100\%\] {
     background-size: 100% 100%;
   }
-  .bg-\[length\:auto_110\%\] {
-    background-size: auto 110%;
+  .bg-\[length\:auto_100\%\] {
+    background-size: auto 100%;
   }
   .bg-contain {
     background-size: contain;
