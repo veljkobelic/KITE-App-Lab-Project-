@@ -1,34 +1,17 @@
-// Tracks whether the user currently has a novel session "in progress".
-
-/** 
-A novel session is considered active while the user is inside a novel-scene
-(or has navigated away from it without finishing/leaving it, e.g. into the
-Settings or Legal Information scene via the in-novel header). It is cleared
-when the novel ends (finished, explicitly left, or paused back to the
- selector) and as a safety net when the novel-selector becomes the active scene again.
-**/
+/* Tracks whether a novel is currently in progress. Active while in
+   novel-scene or after navigating to Settings/Legal via the in-novel
+   header; cleared on finish, leave, pause, or when returning to the
+   novel-selector hub. */
 const NOVEL_SESSION_KEY = "novelSessionActive";
 
 export function markNovelSessionStarted() {
-  try {
-    sessionStorage.setItem(NOVEL_SESSION_KEY, "1");
-  } catch {
-    // sessionStorage may be unavailable; treat as no-op
-  }
+  try { sessionStorage.setItem(NOVEL_SESSION_KEY, "1"); } catch { /* sessionStorage unavailable */ }
 }
 
 export function markNovelSessionEnded() {
-  try {
-    sessionStorage.removeItem(NOVEL_SESSION_KEY);
-  } catch {
-    // sessionStorage may be unavailable; treat as no-op
-  }
+  try { sessionStorage.removeItem(NOVEL_SESSION_KEY); } catch { /* sessionStorage unavailable */ }
 }
 
 export function isNovelSessionActive() {
-  try {
-    return sessionStorage.getItem(NOVEL_SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
+  try { return sessionStorage.getItem(NOVEL_SESSION_KEY) === "1"; } catch { return false; }
 }

@@ -34,11 +34,7 @@ class NovelScene extends HTMLElement {
     this.novel = this.args['novel']
     let flag = this.args['needBaseHeader'];
 
-    // Mark a novel session as active. This stays set even after navigating
-    // away from the novel-scene (e.g. into Settings/Legal Info via the
-    // in-novel header) so other scenes can disable navigation that would
-    // abandon the running novel. It is cleared when the novel finishes or
-    // when the user explicitly leaves/pauses back to the novel selector.
+    // Mark novel session active so Settings/Legal can disable footer nav while playing.
     markNovelSessionStarted();
 
     //Adding Styling
@@ -69,8 +65,7 @@ class NovelScene extends HTMLElement {
           if (snapShot) {
               novelStateStore.save(this.novel.name, snapShot);
           }
-          // Pausing returns the user to the main hub; the novel is paused
-          // rather than actively running, so end the active session.
+          // Pause returns to the hub: novel is no longer actively running.
           markNovelSessionEnded();
           this.switchToNovelSelector();
       },

@@ -6,8 +6,7 @@ import { isNovelSessionActive } from "../../shared-services/novel-session-servic
 
 class LegalInformationScene extends HTMLElement {
   connectedCallback() {
-    // If the user arrived here from inside a running novel, the footer
-    // navigation must not let them abandon that session.
+    // Disable footer nav if arriving from a running novel.
     const footerAttrs = isNovelSessionActive() ? "disabled" : "";
 
     // Static layout + footer; buttons dispatch sm-switch-scene for the router

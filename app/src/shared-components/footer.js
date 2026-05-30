@@ -3,6 +3,8 @@ export class Footer extends HTMLElement {
     super();
     // Shared Tailwind classes for buttons and icons
     this.btnClass = "bg-transparent flex flex-col items-center gap-[1.2cqw] outline-none transition-all duration-200 opacity-70";
+    // Disabled-mode press feedback: rests at 70%, dims to 40% while held.
+    this.disabledBtnClass = "bg-transparent flex flex-col items-center gap-[1.2cqw] outline-none transition-opacity opacity-70 active:opacity-40";
     this.imgClass = "w-[6cqw] h-[6cqw] object-contain pointer-events-none";
   }
 
@@ -10,13 +12,8 @@ export class Footer extends HTMLElement {
     this.render();
     this.setupEvents();
 
-    // In disabled mode the footer stays visible but does not navigate.
-    // Pressing a button only darkens its icon for visual feedback and no
-    // button is highlighted as the active scene.
-    if (this.isDisabled()) {
-      this.applyDisabledStyles();
-      return;
-    }
+    // Disabled mode: visible footer, no navigation, no active highlight.
+    if (this.isDisabled()) return;
 
     // Check which scene is currently active via attribute
     const currentScene = this.getAttribute('active-scene');
@@ -27,19 +24,8 @@ export class Footer extends HTMLElement {
     return this.hasAttribute('disabled');
   }
 
-  // While the button is held, drop its opacity so the dark footer
-  // background bleeds through the icon (making it look darker). Releasing
-  // restores the inline style and the Tailwind `opacity-70` from
-  // `btnClass` takes over again. Pointer events cover mouse + touch.
-  applyDisabledStyles() {
-    this.querySelectorAll('button').forEach((b) => {
-      const press = () => { b.style.opacity = '0.4'; };
-      const release = () => { b.style.opacity = ''; };
-      b.addEventListener('pointerdown', press);
-      b.addEventListener('pointerup', release);
-      b.addEventListener('pointerleave', release);
-      b.addEventListener('pointercancel', release);
-    });
+  getButtonClass() {
+    return this.isDisabled() ? this.disabledBtnClass : this.btnClass;
   }
 
   // Initial setup: finds the button that matches the current scene name
@@ -62,32 +48,33 @@ export class Footer extends HTMLElement {
   }
 
   render() {
+    const btnClass = this.getButtonClass();
     this.classList = "w-full h-[20cqw]"
     this.innerHTML = `
       <footer class="w-full h-full bg-[#0B1A2D] flex items-center box-border border-white/10">
         <div class="flex justify-between items-center w-full px-[6cqw]">
           
-          <button id="foot-start" data-scene="novel-selector" class="${this.btnClass}">
+          <button id="foot-start" data-scene="novel-selector" class="${btnClass}">
             <img src="assets/Images/Buttons/home.png" class="${this.imgClass}" />
             <span class="text-white text-[2cqw] font-sans">Start</span>
           </button>
 
-          <button id="foot-archive" data-scene="archive-scene" class="${this.btnClass}">
+          <button id="foot-archive" data-scene="archive-scene" class="${btnClass}">
             <img src="assets/Images/Buttons/archive.png" class="${this.imgClass}" />
             <span class="text-white text-[2cqw] font-sans">Archiv</span>
           </button>
 
-          <button id="foot-bookmark" data-scene="bookmarks-scene" class="${this.btnClass}">
+          <button id="foot-bookmark" data-scene="bookmarks-scene" class="${btnClass}">
             <img src="assets/Images/Buttons/bookmark.png" class="${this.imgClass}" />
             <span class="text-white text-[2cqw] font-sans">Gemerkt</span>
           </button>
 
-          <button id="foot-links" data-scene="links-scene" class="${this.btnClass}">
+          <button id="foot-links" data-scene="links-scene" class="${btnClass}">
             <img src="assets/Images/Buttons/weblinks.png" class="${this.imgClass}" />
             <span class="text-white text-[2cqw] font-sans">Links</span>
           </button>
 
-          <button id="foot-knowledge" data-scene="knowledge-scene" class="${this.btnClass}">
+          <button id="foot-knowledge" data-scene="knowledge-scene" class="${btnClass}">
             <img src="assets/Images/Buttons/knowledge.png" class="${this.imgClass}" />
             <span class="text-white text-[2cqw] font-sans">Wissen</span>
           </button>
@@ -105,8 +92,7 @@ export class Footer extends HTMLElement {
       btn.onclick = (e) => {
         e.stopPropagation();
 
-        // When disabled, swallow the click entirely. The CSS `active:`
-        // pseudo handles the darken-on-press visual feedback.
+        // Disabled: swallow click; press feedback is via active:opacity-40 on the button class.
         if (this.isDisabled()) return;
 
         const targetScene = btn.getAttribute('data-scene');

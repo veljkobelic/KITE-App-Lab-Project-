@@ -34,8 +34,7 @@ class NovelSelector extends HTMLElement {
     }
 
     async connectedCallback() {
-        // Reaching the main hub means no novel is actively being played.
-        // Acts as a safety net in addition to explicit pause/leave/finish flows.
+        // Safety net: reaching the hub means no novel is actively playing.
         markNovelSessionEnded();
 
         await this.loadNovels();
