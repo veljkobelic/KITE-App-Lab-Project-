@@ -1,6 +1,6 @@
 import { loadAppSettings, saveAppSettings } from "../../shared-services/app-settings-session-service.js";
 import { hidePinnedModal, showPinnedModal } from "../../shared-services/information-popup-service.js";
-import { applyUserFontSize } from "../../shared-services/user-font-size-service.js";
+import { applyUserFontSize, fontSizeToCqw } from "../../shared-services/user-font-size-service.js";
 
 // Settings handler class to manage the settings UI and persistence
 export class SettingsHandler {
@@ -48,7 +48,7 @@ export class SettingsHandler {
 
     // Set the font size slider listener
     refs.fontSizeSlider.oninput = () => {
-      refs.exampleTextEl.style = `font-size: ${3 + Number(refs.fontSizeSlider.value) / 50}cqw`;
+      refs.exampleTextEl.style = `font-size: ${fontSizeToCqw(refs.fontSizeSlider.value)}cqw`;
     };
 
     // Set the font size button listener
@@ -97,6 +97,6 @@ export class SettingsHandler {
   // Sync the example font from the slider
   syncExampleFontFromSlider() {
     const { refs } = this;
-    refs.exampleTextEl.style = `font-size: ${3 + Number(refs.fontSizeSlider.value) / 50}cqw`;
+    refs.exampleTextEl.style = `font-size: ${fontSizeToCqw(refs.fontSizeSlider.value)}cqw`;
   }
 }
