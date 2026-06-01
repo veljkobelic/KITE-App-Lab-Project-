@@ -194,6 +194,11 @@ export class EventResolver extends HTMLElement {
     if (snapShot && snapShot.eventId) {
       this.eventHistory = snapShot.history || [];
       this.currentChoices = snapShot.currentChoices || [];
+
+      if (snapShot.storageKey) {
+          this.storageKey = snapShot.storageKey;
+      }
+
       this.switchTo(snapShot.eventId);
     }
   }
@@ -203,7 +208,8 @@ export class EventResolver extends HTMLElement {
       return {
           eventId: this.currentEvent ? this.currentEvent['id'] : null,
           history: this.eventHistory,
-          currentChoices: this.currentChoices
+          currentChoices: this.currentChoices,
+          storageKey: this.storageKey
       };
   }
 }
