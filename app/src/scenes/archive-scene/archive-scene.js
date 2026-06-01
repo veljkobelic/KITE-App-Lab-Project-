@@ -63,7 +63,7 @@ class ArchiveScene extends HTMLElement {
   }
 
   addHeadings() {
-    this.instanceData = getArchiveData();
+    this.instanceData = getArchiveData(true);
 
     if(Object.entries(this.instanceData).length === 0) {
       this.addEmptyinfoText();
@@ -75,13 +75,6 @@ class ArchiveScene extends HTMLElement {
       const heading = NovelHeading.create(this.novelData.visualNovels.find((element) => element.name == key), value);
       this.novelContainer.appendChild(heading);
     });
-  }
-
-  addEmptyinfoText() {
-    let emptyText = document.createElement("p");
-    emptyText.classList = "text-[3.6cqw] font-medium tracking-tight text-[#284673]"
-    emptyText.innerHTML = "Spiele eine Novel, um hier deinen ersten Eintrag zu sehen."
-    this.novelContainer.appendChild(emptyText);
   }
 
   createPopUp() {
