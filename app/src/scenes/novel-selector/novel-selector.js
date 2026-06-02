@@ -55,7 +55,7 @@ class NovelSelector extends HTMLElement {
         this.sceneManager = document.querySelector("scene-manager");
         this.boundPlayAnimation = playIntroAnimation.bind(this, hexScrollingFactor, viewportSize, hexSizeX);
         if (this.sceneManager.enterFirstTime) {
-            setTimeout(() => this.boundPlayAnimation(), 500);
+            setTimeout(() => this.boundPlayAnimation(), 1000);
         }
     }
     

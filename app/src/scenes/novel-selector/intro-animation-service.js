@@ -1,7 +1,7 @@
 import { moveElements } from './move-elements-service.js';
 
 export function playIntroAnimation(hexScrollingFactor, viewportSize, hexSizeX) {
-    const duration = 4000; // Gesamtdauer der Animation in Millisekunden
+    const duration = 3000; // Gesamtdauer der Animation in Millisekunden
     const amplitude = 1200; // Maximale Auslenkung in bgPos-Einheiten
     const startTime = performance.now();
 
