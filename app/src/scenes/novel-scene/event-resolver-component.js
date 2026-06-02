@@ -72,7 +72,7 @@ export class EventResolver extends HTMLElement {
       case 10: //Gpt Promt Event
         console.log("GPT Promt Event");
         await new Promise(r => setTimeout(r, 4000));
-        if(this.tracking) setCompletedFlag(this.storageKey);
+        if(this.tracking) setCompletedFlag(this.storageKey, this.currentEvent['id'], false);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene : `${this.tracking ? "completion-scene" : "novel-selector"}`,
