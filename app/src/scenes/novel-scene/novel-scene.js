@@ -18,6 +18,7 @@ import {
   markNovelSessionStarted,
   markNovelSessionEnded,
 } from "../../shared-services/novel-session-service.js";
+import { setCompletedFlag } from "../../shared-services/progress-tracking-service.js";
 
 class NovelScene extends HTMLElement {
 
@@ -73,6 +74,16 @@ class NovelScene extends HTMLElement {
           novelStateStore.clear(this.novel.name);
           markNovelSessionEnded();
           this.switchToNovelSelector();
+      },
+      onFinish: () => {
+        console.log("Finishing event entered.");
+        if(this.eventResolver.tracking) setCompletedFlag(this.eventResolver.storageKey);
+        this.dispatchEvent(new CustomEvent("sm-switch-scene", {
+          detail: {
+            scene : `${this.eventResolver.tracking ? "completion-scene" : "novel-selector"}`
+          },
+          bubbles : true
+        }))
       }
     });
     
