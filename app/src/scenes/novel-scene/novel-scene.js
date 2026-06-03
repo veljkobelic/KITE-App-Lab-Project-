@@ -120,6 +120,7 @@ class NovelScene extends HTMLElement {
         },
       });
       this.appendChild(this.continuePopUp);
+      this.continuePopUp.toggle(true);
 
     } else {
       this.resolveEvent();
