@@ -30,7 +30,7 @@ export class ImageLoadingService {
             }
 
             const promises = imagePaths.map(path => {
-                return new Promise((resolve) => {
+                return new Promise(async (resolve) => {
                     const img = new Image();
                     img.src = path;
                     
