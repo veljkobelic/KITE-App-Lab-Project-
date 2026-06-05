@@ -18,7 +18,7 @@ import { novelStateStore } from "../../shared-services/store-service.js";
 import {
   markNovelSessionStarted,
   markNovelSessionEnded,
-} from "./novel-session-service.js";
+} from "../../shared-services/novel-session-service.js";
 import { playAudio } from "../../shared-services/audio-playing-service.js";
 import { setCompletedFlag } from "../../shared-services/progress-tracking-service.js";
 
@@ -238,6 +238,7 @@ class NovelScene extends HTMLElement {
 
   /**
    * Loads the interactive objects for this novel and appends them to the background.
+   * @returns {Promise<void>}
    */
   async addInteractiveObjects() {
     const interactiveObjectData = await fetchFromJson("assets/json/interactive-objects-info.json");
@@ -281,6 +282,7 @@ class NovelScene extends HTMLElement {
 
   /**
    * Restores a saved snapshot into the resolver, rebuilds the visual state and resumes play.
+   * @returns {Promise<void>}
    */
   async loadSnapshot() {
     const snapShot = novelStateStore.load(this.novel.name);
