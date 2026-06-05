@@ -10,13 +10,11 @@ export class ImageLoadingService {
     /**
      * Asynchronously fetches the static image paths and multiplexes the network requests.
      * * This method implements a fault-tolerant concurrency model. By resolving the promises 
-     * even on error events, it ensures that the main application lifecycle is not halted 
-     * by individual 404 (Not Found) network errors or decoding errors. The execution thread will strictly yield 
+     * even on `onerror` events, it ensures that the main application lifecycle is not halted 
+     * by individual 404 (Not Found) network errors. The execution thread will strictly yield 
      * until the entire asset pipeline has finished processing.
-     * * @returns {Promise<void>} Resolves when all asset requests have been successfully cached 
-     * and the pictures where decoded to be ready for rendering.
+     * * @returns {Promise<void>} Resolves when all asset requests have been either successfully cached or safely caught.
      * @throws {Error} Throws if the asset is malformed, unreachable, or fails structural validation.
-     * Also throws when picture decoding issues occured or network response was bad.
      */
     static async loadImages() {
         
@@ -34,13 +32,11 @@ export class ImageLoadingService {
                     const img = new Image();
                     img.src = path;
                     
-                    try {
-                        await img.decode();
-                        resolve();
-                    } catch(error) {
+                    img.onload = () => resolve();
+                    img.onerror = () => {
                         console.warn(`Error at loading: ${path}`);
                         resolve();
-                    }
+                    };
                 });
             });
 
