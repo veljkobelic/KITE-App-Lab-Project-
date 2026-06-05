@@ -32,11 +32,17 @@ export class ImageLoadingService {
                     const img = new Image();
                     img.src = path;
                     
-                    img.onload = () => resolve();
-                    img.onerror = () => {
-                        console.warn(`Error at loading: ${path}`);
+                    try {
+                        await img.decode();
+                        
+                        // Prevent image object to be collected from Garbage Collector
+                        AssetPreloadService.imageCache.set(path, img);
+                        
                         resolve();
-                    };
+                    } catch (error) {
+                        console.warn(`Error at decoding: ${path}`);
+                        resolve();
+                    }
                 });
             });
 
