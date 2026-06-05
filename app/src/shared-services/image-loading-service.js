@@ -28,27 +28,41 @@ export class ImageLoadingService {
                 throw new Error("No valid array.");
             }
 
-            const promises = imagePaths.map(path => {
-                return new Promise(async (resolve) => {
-                    const img = new Image();
-                    img.src = path;
-                    
-                    try {
-                        await img.decode();
-                        
-                        // Prevent image object to be collected from Garbage Collector
-                        AssetPreloadService.imageCache.set(path, img);
-                        
-                        resolve();
-                    } catch (error) {
-                        console.warn(`Error at decoding: ${path}`);
-                        resolve();
-                    }
-                });
-            });
+            const BATCH_SIZE = 25; 
+            let loadedCount = 0;
 
-            await Promise.all(promises);
-            console.log(`${imagePaths.length} Images have been cached.`);
+            for (let i = 0; i < imagePaths.length; i += BATCH_SIZE) {
+
+                const currentBatch = imagePaths.slice(i, i + BATCH_SIZE);
+
+                const promises = currentBatch.map(path => {
+                    return new Promise(async (resolve) => {
+                        const img = new Image();
+
+                        img.onerror = () => {
+                            console.error(`Error at: ${path}`);
+                            resolve(); 
+                        };
+
+                        img.src = path;
+                        
+                        try {
+                            await img.decode();
+                            
+                            // Prevent image object to be collected from Garbage Collector
+                            ImageLoadingService.imageCache.set(path, img);
+                            
+                            resolve();
+                        } catch (error) {
+                            resolve();
+                        }
+                    });
+                });
+
+                await Promise.all(promises);
+                loadedCount += currentBatch.length;
+                console.log(`Preloading Fortschritt: ${loadedCount} / ${imagePaths.length}`);
+            }
 
         } catch (error) {
             console.error("Error at preloading service: ", error);
