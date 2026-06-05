@@ -6,6 +6,8 @@ import { fetchFromJson } from "./fetch-service.js";
  * to execute HTTP GET requests before the assets are strictly required in the Document Object Model (DOM). 
  */
 export class ImageLoadingService {
+
+    static imageCache = new Map();
     
     /**
      * Asynchronously fetches the static image paths and multiplexes the network requests.
@@ -20,7 +22,6 @@ export class ImageLoadingService {
         
         try {
             const imagePaths = await fetchFromJson("assets/json/image-paths.json");
-            //const imagePaths = data.json();
             console.log(imagePaths);
 
             if (!Array.isArray(imagePaths)) {
