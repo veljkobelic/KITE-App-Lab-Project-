@@ -22,8 +22,8 @@ export class MessageContainer extends HTMLElement {
         messageBox.className = `${baseClasses} w-full self-center bg-[#0e7f90]`;
       }
 
-      // If the message is a choice bubble, add the necessary event listener
-      if (isChoiceBubble) {
+      // Only the user's own choices are undoable; characterId == 1 lines merely share the styling.
+      if (isUser) {
         messageBox.classList.add("js-choice-bubble", "cursor-pointer");
         messageBox.addEventListener("click", () => {
           this.dispatchEvent(
