@@ -27,7 +27,6 @@ class StartScene extends HTMLElement {
     const btn = this.querySelector('#start-btn'); // selecting button
     btn.addEventListener('click', async () => {
       
-      const sm = document.querySelector('scene-manager');
       try {
         const data = await fetchFromJson("assets/json/novels.json");
         const einstiegNovel = data.visualNovels.find(novel => novel.name === "Einstieg");
@@ -40,7 +39,8 @@ class StartScene extends HTMLElement {
                 novel: einstiegNovel,
                 needBaseHeader: true,
               }
-            }
+            },
+            bubbles : true
           })
         );
       } catch (error) {
