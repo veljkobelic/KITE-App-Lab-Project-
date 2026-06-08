@@ -1,11 +1,13 @@
 import { fetchFromJson } from "../shared-services/fetch-service.js";
+import { ImageLoadingService } from "../shared-services/image-loading-service.js";
+import { TermsConsentScene } from "./terms-consent-scene/terms-consent-scene.js";
 
 class LoadingScene extends HTMLElement {
   constructor() {
     super();
   }
 
-  connectedCallback() {
+  async connectedCallback() {
     console.log("Starting Scene loaded");
 
     // html body
@@ -21,23 +23,48 @@ class LoadingScene extends HTMLElement {
     
               <!-- Orange progress filler (Starts at ~8% like the image) -->
               <div 
-                  id="tailwind-progress-bar" 
-                  class="h-full w-[8%] bg-[#f26522] transition-all duration-300 ease-out"
+                  id="progress-bar" 
+                  class="h-full w-0 bg-[#f26522] transition-all duration-300 ease-out"
               ></div>
     
             </div>
           </div>
         `;
+
+    this.progressBar = this.querySelector('#progress-bar');
+
+    const progressTracker = {totalImageCount: 0, loadedCount: 0}
+
+    const proxy = new Proxy(progressTracker, {
+      set: (target, property, value) => {
+        target[property] = value;
+        console.log("Setting: " + property + " to " + value);
+        console.log(`Preloading Fortschritt: ${target["loadedCount"]} / ${target["totalImageCount"]}`);
+        if(target["loadedCount"] === target["totalImageCount"]) {
+          this.proceedToNextScene();
+        } else {
+          this.progressBar.style.width = ((target["loadedCount"] * 100) / target["totalImageCount"]) + "%";
+        }
+        return true;
+      }
+    });
+    
+    await ImageLoadingService.loadImages(proxy);
+
   }
 
+  /**
+   * Proceeds to either the start-scene or terms-content-scene depending on weather the TOS has already been accepted
+   */
   proceedToNextScene() {
-    
-    if (TermsConsentScene.hasLegalConsentCached()) {
-      this.switchScene("start-scene");
-    } else {
-      this.switchScene("terms-consent-scene");
-    }
+    this.dispatchEvent(
+      new CustomEvent("sm-switch-scene", {
+        detail: { scene: TermsConsentScene.hasLegalConsentCached() ? "start-scene" : "terms-consent-scene"},
+        bubbles: true,
+      }),
+    );
   }
 }
 
 customElements.define("loading-scene", LoadingScene);
+
