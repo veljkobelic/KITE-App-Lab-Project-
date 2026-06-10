@@ -14,6 +14,7 @@ class SpaMain extends HTMLElement {
     applyUserFontSize();
 
     this.classList.add("spa-main-style", "bg-blue-ud", "overflow-hidden", "@container", "select-none");
+
     const sceneManager = document.createElement("scene-manager");
     this.appendChild(sceneManager);
 
