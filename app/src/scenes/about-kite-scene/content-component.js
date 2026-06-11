@@ -61,7 +61,11 @@ const ABOUT_KITE_SECTIONS = [
   },
 ];
 
-// Build the HTML for the hexagon
+/**
+ * Build the HTML for the hexagon
+ * @param {Object} novel The novel which defines the Hexes colour sceme
+ * @returns The HTML Element
+ */
 function buildAboutKiteHexHtml(novel) {
   const fill = novel.novelColor ?? "#aa1c02";
   const stroke = novel.novelFrameColor ?? "#d04c03";
@@ -82,12 +86,15 @@ function buildAboutKiteHexHtml(novel) {
     </div>
   `;
 }
-
-// Build the HTML for the content component
-export function buildAboutKiteContentComponent(einstiegNovel) {
+/**
+ * Build the HTML for the content component
+ * @param {Object} introNovel The Specification of the Intro Novel
+ * @returns The HTML Element
+ */
+export function buildAboutKiteContentComponent(introNovel) {
   return `
     <div class="flex w-full justify-center pb-[4cqw] pt-[4cqw]">
-      ${buildAboutKiteHexHtml(einstiegNovel)}
+      ${buildAboutKiteHexHtml(introNovel)}
     </div>
     <p class="user-font mb-[3.2cqw] font-semibold text-[#0b1a2d]">
       KITE - kurz erklärt
@@ -110,22 +117,27 @@ export function buildAboutKiteContentComponent(einstiegNovel) {
   `;
 }
 
-// Wire the about kite content navigation
-export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
+/**
+ * Connect functionalities to the buttons
+ * @param {HTMLElement} hostEl the Element that contains the buttons
+ * @param {Object} introNovel The Specification of the Intro Novel
+ */
+export function wireAboutKiteContentNavigation(hostEl, introNovel) {
+  
+  // Wire the novel selector button
   hostEl.querySelector('[data-about-nav="novel-selector"]')?.addEventListener(
     "click",
     () => {
       hostEl.dispatchEvent(
         new CustomEvent("sm-switch-scene", {
           detail: { scene: "novel-selector" },
-          bubbles: true,
-          composed: true,
+          bubbles: true
         }),
       );
     },
   );
 
-  // Wire the einstieg button
+  // Wire the intro novel button
   hostEl.querySelector('[data-about-nav="einstieg"]')?.addEventListener(
     "click",
     () => {
@@ -133,10 +145,9 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
         new CustomEvent("sm-switch-scene", {
           detail: {
             scene: "novel-scene",
-            args: { novel: einstiegNovel, needBaseHeader: false},
+            args: { novel: introNovel, needBaseHeader: false},
           },
-          bubbles: true,
-          composed: true,
+          bubbles: true
         }),
       );
     },
@@ -149,8 +160,7 @@ export function wireAboutKiteContentNavigation(hostEl, einstiegNovel) {
       hostEl.dispatchEvent(
         new CustomEvent("sm-switch-scene", {
           detail: { scene: "knowledge-scene" },
-          bubbles: true,
-          composed: true,
+          bubbles: true
         }),
       );
     },
