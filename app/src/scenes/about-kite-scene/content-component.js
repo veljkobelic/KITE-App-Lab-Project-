@@ -1,7 +1,7 @@
 import {
   escapeHtml,
   renderDocumentSections,
-} from "../../shared-components/document-page-shared.js";
+} from "../../shared-services/shared-document-page-service.js";
 
 // The sections for the About Kite content component
 const ABOUT_KITE_SECTIONS = [

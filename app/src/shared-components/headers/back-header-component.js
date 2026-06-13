@@ -1,4 +1,4 @@
-import { BaseHeader } from './base-header.js';
+import { BaseHeader } from './base-header-component.js';
 
 export class BackHeader extends BaseHeader {
   // Back arrow with "Zurück" label

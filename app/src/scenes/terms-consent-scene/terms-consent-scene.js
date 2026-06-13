@@ -1,6 +1,6 @@
 import { mountTermsAccordion } from "./term-accordion-component.js";
 import { buildConsentCheckbox } from "./consent-checkbox-component.js";
-import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 import { fetchFromJson } from "../../shared-services/fetch-service.js";
 
 // Storage key for the legal consent

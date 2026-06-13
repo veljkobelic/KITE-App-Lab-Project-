@@ -1,5 +1,5 @@
-import '../../shared-components/headers/navigation-header.js';
-import '../../shared-components/footer.js';
+import '../../shared-components/headers/navigation-header-component.js';
+import '../../shared-components/footer-component.js';
 import { createHex } from './hex-component.js';
 import { moveElements } from './move-elements-service.js';
 import { createBubble, removeBubble, refreshHexBookmarkMarker, bubbleAnimation } from "./bubble-component.js";

@@ -1,4 +1,4 @@
-import "../../shared-components/headers/back-header.js";
+import "../../shared-components/headers/back-header-component.js";
 import { playAudio } from "../../shared-services/audio-playing-service.js";
 
 class CompletionScene extends HTMLElement {

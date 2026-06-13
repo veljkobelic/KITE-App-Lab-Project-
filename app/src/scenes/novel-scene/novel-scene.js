@@ -2,8 +2,8 @@
 import { DialogueList } from "./dialogue-list-component/dialogue-list-component.js";
 import { CharacterBox } from "./character-box-component/character-box-component.js";
 import { InteractiveObjects } from "./interactive-objects-component.js";
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/headers/base-header.js";
+import "../../shared-components/headers/back-header-component.js";
+import "../../shared-components/headers/base-header-component.js";
 import {
   createContinuePopUp,
   createPausePopUp,

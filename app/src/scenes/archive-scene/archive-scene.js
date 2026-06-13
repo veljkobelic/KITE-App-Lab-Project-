@@ -1,4 +1,4 @@
-import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 import { NovelHeading } from "./novel-heading-component/novel-heading-component.js";
 import { getArchiveData } from "../../shared-services/archive-data-service.js";
 import { fetchFromJson } from "../../shared-services/fetch-service.js";

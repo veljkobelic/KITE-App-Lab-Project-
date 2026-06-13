@@ -1,20 +1,20 @@
-import "../scenes/loading-scene.js";
-import "../scenes/start-scene.js";
-import "../scenes/settings-scene/settings-scene.js";
-import "../scenes/novel-scene/novel-scene.js";
-import "../scenes/novel-selector-scene/novel-selector-scene.js";
-import "../scenes/links-scene/links-scene.js";
-import "../scenes/novel-selector-sidebar-scene.js";
-import "../scenes/bookmarks-scene/bookmarks-scene.js";
-import { TermsConsentScene } from "../scenes/terms-consent-scene/terms-consent-scene.js";
-import "../scenes/legal_information/legal-information-scene.js";
-import "../scenes/legal_information/dataprivacy-scene.js";
-import "../scenes/legal_information/imprint-scene.js";
-import "../scenes/legal_information/tos-scene.js";
-import "../scenes/about-kite-scene/about-kite-scene.js";
-import "../scenes/completion-scene/completion-scene.js";
-import "../scenes/knowledge-scene/knowledge-scene.js";
-import "../scenes/archive-scene/archive-scene.js";
+import "./scenes/loading-scene.js";
+import "./scenes/start-scene.js";
+import "./scenes/settings-scene/settings-scene.js";
+import "./scenes/novel-scene/novel-scene.js";
+import "./scenes/novel-selector-scene/novel-selector-scene.js";
+import "./scenes/links-scene/links-scene.js";
+import "./scenes/novel-selector-sidebar-scene.js";
+import "./scenes/bookmarks-scene/bookmarks-scene.js";
+import { TermsConsentScene } from "./scenes/terms-consent-scene/terms-consent-scene.js";
+import "./scenes/legal-information-scene/legal-information-scene.js";
+import "./scenes/legal-information-scene/dataprivacy-scene.js";
+import "./scenes/legal-information-scene/imprint-scene.js";
+import "./scenes/legal-information-scene/tos-scene.js";
+import "./scenes/about-kite-scene/about-kite-scene.js";
+import "./scenes/completion-scene/completion-scene.js";
+import "./scenes/knowledge-scene/knowledge-scene.js";
+import "./scenes/archive-scene/archive-scene.js";
 
 class SceneManager extends HTMLElement {
   

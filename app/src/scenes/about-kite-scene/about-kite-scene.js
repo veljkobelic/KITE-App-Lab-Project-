@@ -1,8 +1,8 @@
-import "../../shared-components/headers/back-header.js";
+import "../../shared-components/headers/back-header-component.js";
 import {
   attachDocumentPageDragScroll,
   documentPageShell,
-} from "../../shared-components/document-page-shared.js";
+} from "../../shared-services/shared-document-page-service.js";
 import {
   buildAboutKiteContentComponent,
   wireAboutKiteContentNavigation,

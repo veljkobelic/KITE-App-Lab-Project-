@@ -2,7 +2,7 @@
 // safe HTML, section markup, optional privacy toolbar, layout shell, drag scroll.
 // Used by legal sub-scenes and terms-consent-scene (accordion bodies).
 
-import { addDragScrolling } from "../shared-services/drag-scrolling.js";
+import { addDragScrolling } from "./drag-scrolling-service.js";
 
 const LEGAL_JSON_URL = "assets/json/legal-content.json";
 

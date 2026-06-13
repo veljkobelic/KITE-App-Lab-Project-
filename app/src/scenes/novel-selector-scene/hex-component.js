@@ -15,8 +15,6 @@ export function createHex(posX, posY, novel, isInfo = false, isBookmarked, archi
   const w = 29.6; // 296/10
   const h = 26.6; // 266/10
 
-  console.log(archiveData);
-  console.log(args);
   let novelname = novel.name;
   let keyValuePair = Object.entries(archiveData).find(([key, value]) => novelname == key);
   let value = keyValuePair ? keyValuePair[1] : null;

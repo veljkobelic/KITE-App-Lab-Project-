@@ -1,6 +1,6 @@
 // Datenschutz (privacy) page: JSON content; drag scroll + shared information popup.
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/footer.js";
+import "../../shared-components/headers/back-header-component.js";
+import "../../shared-components/footer-component.js";
 import { hideSwapModal, showSwapModal, createInformationPopup, setInformationText } from "../../shared-services/information-popup-service.js";
 import {
   attachDocumentPageDragScroll,
@@ -8,7 +8,7 @@ import {
   escapeHtml,
   renderDocumentSections,
   renderPrivacyToolbar,
-} from "../../shared-components/document-page-shared.js";
+} from "../../shared-services/shared-document-page-service.js";
 import { fetchFromJson } from "../../shared-services/fetch-service.js";
 import { PersonPopUp } from "../../shared-components/person-popup-component.js";
 

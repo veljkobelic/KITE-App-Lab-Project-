@@ -1,4 +1,4 @@
-import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 
 export class ContainerComponent extends HTMLElement {
 

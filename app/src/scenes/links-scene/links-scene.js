@@ -1,6 +1,6 @@
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/footer.js";
-import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import "../../shared-components/headers/back-header-component.js";
+import "../../shared-components/footer-component.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 import "./list-component.js";
 
 class LinksScene extends HTMLElement {

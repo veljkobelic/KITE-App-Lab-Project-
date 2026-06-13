@@ -1,5 +1,5 @@
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/footer.js";
+import "../../shared-components/headers/back-header-component.js";
+import "../../shared-components/footer-component.js";
 import { isNovelSessionActive } from "../../shared-services/novel-session-service.js";
 
 /**

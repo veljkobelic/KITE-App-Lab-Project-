@@ -1,6 +1,6 @@
-import "../../shared-components/headers/back-header.js";
-import "../../shared-components/footer.js";
-import { addDragScrolling } from "../../shared-services/drag-scrolling.js";
+import "../../shared-components/headers/back-header-component.js";
+import "../../shared-components/footer-component.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 import { ensureSettingsDefaults } from "../../shared-services/app-settings-session-service.js";
 import { isNovelSessionActive } from "../../shared-services/novel-session-service.js";
 import { SettingsHandler } from "./settings-handler.js";
