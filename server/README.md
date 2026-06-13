@@ -2,6 +2,8 @@
 
 Lightweight Node.js server for the AI feedback feature. Uses only the native `http` module – no external dependencies.
 
+**Server and testing the api can just be runned locally, because the server should not be hosted.**
+
 ## Requirements
 
 - Node.js 18 or newer
