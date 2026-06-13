@@ -101,7 +101,7 @@ export function buildAboutKiteContentComponent(introNovel) {
     </p>
     ${renderDocumentSections(ABOUT_KITE_SECTIONS, { variant: "documentUserScalable" })}
     <div class="mt-[8cqw] flex w-full max-w-full flex-col items-center gap-[3.2cqw]">
-      <button type="button" data-about-nav="novel-selector"
+      <button type="button" data-about-nav="novel-selector-scene"
         class="w-[62cqw] max-w-full rounded border-[0.1cqw] border-transparent bg-[#0B1A2D] px-[1.8cqw] py-[3.2cqw] text-center text-[3.2cqw] font-bold uppercase tracking-wider text-white transition-opacity active:opacity-80">
         ZUR NOVEL-AUSWAHL
       </button>
@@ -125,12 +125,12 @@ export function buildAboutKiteContentComponent(introNovel) {
 export function wireAboutKiteContentNavigation(hostEl, introNovel) {
   
   // Wire the novel selector button
-  hostEl.querySelector('[data-about-nav="novel-selector"]')?.addEventListener(
+  hostEl.querySelector('[data-about-nav="novel-selector-scene"]')?.addEventListener(
     "click",
     () => {
       hostEl.dispatchEvent(
         new CustomEvent("sm-switch-scene", {
-          detail: { scene: "novel-selector" },
+          detail: { scene: "novel-selector-scene" },
           bubbles: true
         }),
       );

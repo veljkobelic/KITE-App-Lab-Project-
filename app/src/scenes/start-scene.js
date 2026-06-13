@@ -6,7 +6,6 @@ class StartScene extends HTMLElement {
   }
 
   connectedCallback() {
-    console.log("Starting Scene loaded");
 
     // html body
     this.innerHTML = `
@@ -21,7 +20,6 @@ class StartScene extends HTMLElement {
             </button>
           </div>
         `;
-
 
     // event listener for the button
     const btn = this.querySelector('#start-btn'); // selecting button

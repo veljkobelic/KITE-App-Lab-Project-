@@ -5,17 +5,11 @@ const heading_size = 4.5;
 export class NovelHeading extends HTMLElement {
 
   static create(novelData, instanceData) {
-    console.log(novelData);
-    console.log(instanceData);
     const element = document.createElement("novel-heading");
     element.novelData = novelData;
     element.instanceData = instanceData;
     element.load();
     return element;
-  }
-
-  connectedCallback() {
-    console.log("DEBUG: Heading Connected");
   }
 
   load() {

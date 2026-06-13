@@ -1,3 +1,4 @@
+import { fetchFromJson } from "../../../shared-services/fetch-service.js";
 import { pathFinding } from "./path-finding-service.js";
 
 const skinSprites = ['a','b','c','d'];
@@ -6,8 +7,7 @@ const headSpriteCount = 2;
 export async function characterInfoLoader(novelName, characterId) {
   console.log("novelCharacterGenerating");
 
-  let response = await fetch("assets/json/character-info.json");
-  let data = await response.json();
+  let data = await fetchFromJson("assets/json/character-info.json");
   let characterInfo = data["characters"].filter(c => c.id == characterId)[0];
 
   if (!characterInfo) return null;

@@ -81,7 +81,7 @@ export class EventResolver extends HTMLElement {
         if(this.tracking) setCompletedFlag(this.storageKey, this.currentEvent['id'], false);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
-            scene : `${this.tracking ? "completion-scene" : "novel-selector"}`,
+            scene : `${this.tracking ? "completion-scene" : "novel-selector-scene"}`,
             args: {
               novelName: this.novelName
             } 

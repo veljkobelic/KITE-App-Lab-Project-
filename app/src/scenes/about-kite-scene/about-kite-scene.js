@@ -36,7 +36,6 @@ export class AboutKiteScene extends HTMLElement {
    */
   async fetchIntroNovel() {
     const data = await fetchFromJson("assets/json/novels.json");
-    console.log(data);
     const novel = data.visualNovels?.find((n) => n.name === "Einstieg");
 
     return novel;

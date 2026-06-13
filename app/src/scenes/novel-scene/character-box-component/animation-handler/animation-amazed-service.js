@@ -1,4 +1,8 @@
-export function animationAmazed(styles, characterInfo, characterObjectSync) {
+/**
+ * Plays the Amazed Animation.
+ * @param {*} styles References to the styles of all parts of the character
+ */
+export function animationAmazed(styles) {
   console.log("Starting animation Amazed");
   const maxUp = 20;
   const speedFactor = 1.7;
@@ -8,7 +12,6 @@ export function animationAmazed(styles, characterInfo, characterObjectSync) {
   console.log(originPositions);
 
   const animate = () => {
-  console.log("Amazed animation frame " + frame);
     
     styles.forEach((style, index) => {
       style.top = `${originPositions[index] - maxUp + Math.abs(maxUp - frame*speedFactor)}cqw`;

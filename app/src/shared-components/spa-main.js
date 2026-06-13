@@ -4,10 +4,6 @@ import { ensureSettingsDefaults } from "../shared-services/app-settings-session-
 import { applyUserFontSize } from "../shared-services/user-font-size-service.js";
 
 class SpaMain extends HTMLElement {
-  
-  constructor() {
-    super();
-  }
 
   connectedCallback() {
     ensureSettingsDefaults();

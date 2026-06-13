@@ -16,10 +16,10 @@ const DATAPRIVACY_INFO_TEXT = "Mit diesem Button kannst du deine App zurücksetz
 const RESET_INFO_TEXT = "Die App wurde erfolgreich zurückgesetzt";
 
 class DataprivacyScene extends HTMLElement {
+
   async connectedCallback() {
     // Fallback HTML if fetch fails or block missing
-    let mainHtml =
-      '<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-[3cqw] leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
+    let mainHtml = '<h1 class="mb-[4.8cqw] text-center text-[4.8cqw] font-bold tracking-tight text-[#0b1a2d]">Datenschutz</h1><p class="text-[3cqw] leading-[1.55] text-[#0b1a2d]">Content could not be loaded.</p>';
 
     let toolbar = null;
     // data.datenschutz: title, toolbar (reset + info), sections[]
@@ -72,8 +72,10 @@ class DataprivacyScene extends HTMLElement {
 
   }
 
-  attachToolbarInfoPopup(toolbar) {
-    if (!toolbar) return;
+  /**
+   * Creates an Information Pop-Up and attaches it to its container.
+   */
+  attachToolbarInfoPopup() {
 
     this.infoPopup = createInformationPopup();
 
