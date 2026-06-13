@@ -17,6 +17,8 @@ node --env-file=.env server/server.js
 
 ## Testing
 
+**Server must be started before testing to run in the background in its own terminal. After that exectute the testing commands in a second terminal.**
+
 To run the API Test run:
 
 ```bash
