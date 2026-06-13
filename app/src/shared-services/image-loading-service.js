@@ -21,9 +21,7 @@ export class ImageLoadingService {
   static async loadImages(progressTracker) {
     try {
       const imagePaths = await fetchFromJson("assets/json/image-paths.json");
-      console.log(imagePaths.length);
       progressTracker.totalImageCount = imagePaths.length;
-      console.log(imagePaths);
 
       if (!Array.isArray(imagePaths)) {
         throw new Error("No valid array.");

@@ -8,7 +8,6 @@ import "./settings-content-component.js";
 
 class SettingsScene extends HTMLElement {
   connectedCallback() {
-    console.log("Settings Scene loaded");
     ensureSettingsDefaults();
 
     // Disable footer nav if arriving from a running novel.

@@ -29,8 +29,6 @@ class SearchbarComponent extends HTMLElement {
     this.searchInput.addEventListener('input', (e) => {
       const query = e.target.value.trim().toLowerCase();
       this.clearBtn.classList.toggle('hidden', query.length === 0);
-      console.log("Input text " + query);
-      console.log("Categories: " + this.categoryElements);
       this.handleSearch(query);
     });
 

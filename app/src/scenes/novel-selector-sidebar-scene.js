@@ -7,7 +7,6 @@ class NovelSelectorSidebarScene extends HTMLElement {
 
   async connectedCallback() {
 
-    console.log("Added New Novel Selector Component");
     let data = await fetchFromJson("assets/json/novels.json");
     this.novels = data['visualNovels'].filter(novel => novel.name != "Einstieg");
 
@@ -40,17 +39,16 @@ class NovelSelectorSidebarScene extends HTMLElement {
     this.addEventListeners();
   }
 
-  // listener for clicking on a novel
+  /**
+   * Add listener for clicking on a novel.
+   */
   addEventListeners() {
     const items = this.querySelectorAll('.novel-item');
     items.forEach(item => {
       item.addEventListener('click', (event) => {
 
-        // just for log info (for now)
         const novelId = event.currentTarget.getAttribute('data-id');
-        console.log(`Novel clicked: ${novelId}`);
 
-        // switching to a scene
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
             scene: "novel-scene",

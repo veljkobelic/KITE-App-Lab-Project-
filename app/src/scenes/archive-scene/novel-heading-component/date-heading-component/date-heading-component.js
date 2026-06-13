@@ -18,7 +18,6 @@ export class DateHeading extends HTMLElement {
   load() {
     this.hex = this.novelData['novelColor']
     this.formatDate();
-    console.log(this.createDialog());
     this.classList = "flex flex-col w-full mt-[1cqw]";
     this.innerHTML = `
       <div 
@@ -56,7 +55,6 @@ export class DateHeading extends HTMLElement {
    * Gets the current date, formats it correctly and saves it in this.formattedDate
    */
   formatDate() {
-    console.log(this.instanceData['date'])
     const date = new Date(this.instanceData['date']);
 
     // 1. Get the short weekday in German (e.g., "Sa")
@@ -141,7 +139,7 @@ export class DateHeading extends HTMLElement {
           // In this case, we stop here and simply return the dialogue 
           // that has been played UP TO THIS POINT, to prevent an exception.
           if (!choice) {
-              console.log("Archiv-Info: Dialog wurde vom Nutzer vorzeitig beendet.");
+              console.warn("Archiv-Info: Dialog wurde vom Nutzer vorzeitig beendet.");
               return htmlElement;
           }
 
@@ -154,7 +152,7 @@ export class DateHeading extends HTMLElement {
           currentEvent = this.novelData.novelEvents.find((element) => element.id == currentEvent.nextId);
           break;
         default:
-          console.log(`Event with type ${currentEvent.eventType}`);
+          console.warn(`Event with type ${currentEvent.eventType}`);
           return htmlElement;
       }
     }

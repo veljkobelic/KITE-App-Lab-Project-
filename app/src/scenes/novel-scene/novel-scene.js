@@ -84,7 +84,6 @@ class NovelScene extends HTMLElement {
           this.switchToNovelSelector();
       },
       onFinish: () => {
-        console.log("Finishing event entered.");
         if(this.eventResolver.tracking) setCompletedFlag(this.eventResolver.storageKey, this.eventResolver.getCurrentEventId(), true);
         this.dispatchEvent(new CustomEvent("sm-switch-scene", {
           detail: {
@@ -119,7 +118,6 @@ class NovelScene extends HTMLElement {
         e.stopPropagation();
         this.eventResolver.pause();
         this.pausePopUp.toggle(true);
-        console.log("Back button was clicked!");
       });
     }
 
@@ -252,7 +250,6 @@ class NovelScene extends HTMLElement {
    * @returns {Promise<void>}
    */
   async restoreVisualState(history) {
-    console.log("History " + history);
     if (!history || history.length === 0) return;
 
     for (const oldEvent of history) {
@@ -280,7 +277,6 @@ class NovelScene extends HTMLElement {
       this.args.snapshot = snapShot
       novelStateStore.save(this.novel.name, snapShot);
     }
-    console.log(this.args);
   }
 
   /**

@@ -49,17 +49,15 @@ class DataprivacyScene extends HTMLElement {
       descriptions: [],
       buttons: [
           { text: "ABBRECHEN", isPrimary: true, onClick: () => {
-              console.log("ABBRECHEN");
               this.personPopUp.toggle(false)
           }},
           { text: "DATEN LÖSCHEN", isPrimary: false, onClick: () => {
-              console.log("DATEN LÖSCHEN");
             this.personPopUp.toggle(false);
-              const popupContainer = this.querySelector('#document-popup-container');
-              localStorage.clear();
-              sessionStorage.clear();
-              setInformationText(this.infoPopup, RESET_INFO_TEXT);
-              showSwapModal(popupContainer, this.infoPopup);
+            const popupContainer = this.querySelector('#document-popup-container');
+            localStorage.clear();
+            sessionStorage.clear();
+            setInformationText(this.infoPopup, RESET_INFO_TEXT);
+            showSwapModal(popupContainer, this.infoPopup);
           }}
       ],
       overlayClass: "absolute inset-0 bg-black/50 z-[100] hidden p-[4cqw] transition-opacity duration-300",

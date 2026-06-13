@@ -66,7 +66,7 @@ export class AnimationHandler {
    */
   setSpeakingState(value) {
     if((this.animationStatus["speakingId"] == null) != value) return;
-    console.log("setSpeakingState " + value);
+    
     if (value) {
       this.animationStatus["speakingId"] = crypto.randomUUID();
       animationSpeak(this.animationStatus, this.faceElement, this.characterBox.characterInfo);

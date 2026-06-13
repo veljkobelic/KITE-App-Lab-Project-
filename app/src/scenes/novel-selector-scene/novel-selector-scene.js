@@ -49,7 +49,6 @@ class NovelSelectorScene extends HTMLElement {
     this.boundMovedElements = moveElements.bind(this, hexScrollingFactor, viewportSize, hexSizeX);
     this.boundMovedElements();
     if (this.args && this.args.fromCompletion) {
-      console.log(this.args);
       playNumberBlinkSequence();
     }
 
@@ -63,6 +62,9 @@ class NovelSelectorScene extends HTMLElement {
     }
   }
   
+  /**
+   * Loads in the details about all novels.
+   */
   async loadNovels() {
     let data = await fetchFromJson("assets/json/novels.json");
     const allNovels = data['visualNovels'];
@@ -70,6 +72,9 @@ class NovelSelectorScene extends HTMLElement {
     this.novels = allNovels.filter(novel => novel.name !== "Einstieg");
   }
 
+  /**
+   * Adds the DOM contents of this Element.
+   */
   renderHTML() {
     let counter = 0;
     const novelItemsHtml = this.novels.map(novel => {
@@ -109,7 +114,7 @@ class NovelSelectorScene extends HTMLElement {
   }
 
   /**
-   * Adds all Listeners for components of the novel selector
+   * Adds all Listeners for components of the novel selector.
    */
   addEventListeners() {
 
@@ -131,13 +136,11 @@ class NovelSelectorScene extends HTMLElement {
       this.startX = x;
       this.bgPos -= (walk*24.3);
       this.scrollingVelocity = -(walk*24.3);
-      console.log("Dragging with velocity " + this.scrollingVelocity);
       this.boundMovedElements();
     }
 
     this.addEventListener("wheel", (e) => {
       this.isAnimatingIntro = false;
-      console.log("Wheel Event " + e.deltaY);
       this.bgPos -= (e.deltaY + e.deltaX);
       this.scrollingVelocity = -(e.deltaY + e.deltaX);
       this.boundMovedElements();
@@ -159,7 +162,6 @@ class NovelSelectorScene extends HTMLElement {
       Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {
         let path = hex.querySelector("path");
         let novel = this.getNovel(hex.getAttribute('data-id'));
-        console.log(novel);
         if(event["activeHex"] == hex) {
           path.setAttribute("stroke", novel.novelColor);
           createBubble.call(this, novel);
@@ -174,15 +176,12 @@ class NovelSelectorScene extends HTMLElement {
     });
 
     Array.from(this.querySelector("#novel-hexes").children).forEach(hex => {
-      console.log("Adding listener to hex");
       hex.addEventListener("click", (event) => {
-        console.log("Clicked on Hex");
         event["activeHex"] = hex;
       })
     });
 
     this.querySelector('#InfoHex').addEventListener('click', (e) => {
-      console.log("Switching to Info Screen");
       e.stopPropagation(); 
       this.dispatchEvent(new CustomEvent("sm-switch-scene", {
         detail: { scene: "about-kite-scene" },

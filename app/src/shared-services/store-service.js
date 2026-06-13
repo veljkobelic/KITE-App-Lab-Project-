@@ -29,7 +29,7 @@ export function writeJson(storageKey, value) {
   try {
     localStorage?.setItem(storageKey, JSON.stringify(value));
   } catch {
-    // Error handling
+    console.warn(`An error occured while trying to write into ${storageKey} in localStorage`)
   }
 }
 

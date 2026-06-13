@@ -92,7 +92,7 @@ class SceneManager extends HTMLElement {
       this.replaceChildren(newScene);
       
     } else {
-      console.log("No previous scenes to switch to.");
+      console.warn("No previous scenes to switch to.");
     }
   }
 }

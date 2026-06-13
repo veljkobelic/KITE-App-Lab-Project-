@@ -64,11 +64,7 @@ export function createBubble(novel) {
   });
 
   this.querySelector('#play-button').addEventListener('click', (event) => {
-    // just for log info (for now)
-    const novelId = novel.name;
-    console.log(`Novel clicked: ${novelId}`);
       
-    // switching to a scene
     this.dispatchEvent(new CustomEvent("sm-switch-scene", {
       detail: { 
         scene: "novel-scene",
@@ -99,7 +95,7 @@ export function createBubble(novel) {
     }
 
     refreshHexBookmarkMarker.call(this, novel.name);
-    console.log(`Novel "${novel.name}" bookmarked: ${this.isBookmarked(novel.name)}`);
+    console.info(`Novel "${novel.name}" bookmarked: ${this.isBookmarked(novel.name)}`);
   });
 }
 
