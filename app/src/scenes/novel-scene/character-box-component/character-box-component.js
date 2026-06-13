@@ -15,8 +15,8 @@ export class CharacterBox extends HTMLElement {
    * Creates a new character box.
    * @param {string} novelName the name of the novel that is currently active
    * @param {number} characterId the ID of this character
-   * @param {*} characterObjectSync 
-   * @returns 
+   * @param {Object} characterObjectSync An object that matches interactiveObjects to the Characters they are synced with
+   * @returns the new CharacterBox
    */
   static async create(novelName, characterId, characterObjectSync) {
     const newCharacterBox = document.createElement('character-box');

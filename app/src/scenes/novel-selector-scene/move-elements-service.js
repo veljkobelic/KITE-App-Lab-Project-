@@ -6,6 +6,9 @@ const bg1ScrollingFactor = 0.001;
 
 const velocityDragFactor = 5;
 
+/**
+ * Moves all elements in tehe novelSelector
+ */
 export function moveElements(hexScrollingFactor, viewportSize, hexSizeX) {
   
   document.getElementById('bg-1').style = `background-position: ${bg1Scrolling + this.bgPos * bg1ScrollingFactor}% 0%;`;

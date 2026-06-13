@@ -7,7 +7,7 @@
  * @param {boolean} isBookmarked whether the Hexagon shall have a bookmared flag
  * @param {*} archiveData 
  * @param {*} args 
- * @returns 
+ * @returns the newly created hex
  */
 export function createHex(posX, posY, novel, isInfo = false, isBookmarked, archiveData, args) {
   const left = posX / 10;

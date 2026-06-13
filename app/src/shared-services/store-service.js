@@ -6,7 +6,12 @@ export const STORAGE_KEYS = {
   pausedNovelStates: 'pausedNovelStates', 
 };
 
-// Helper function to read the JSON from the localStorage
+/**
+ * Helper function to read the JSON from the localStorage
+ * @param {*} storageKey 
+ * @param {*} fallback 
+ * @returns 
+ */
 export function readJson(storageKey, fallback) {
   let raw = null;
   try {
@@ -24,7 +29,11 @@ export function readJson(storageKey, fallback) {
   }
 }
 
-// Helper function to write the JSON to the localStorage
+/**
+ * Helper function to write the JSON to the localStorage
+ * @param {*} storageKey 
+ * @param {*} value 
+ */
 export function writeJson(storageKey, value) {
   try {
     localStorage?.setItem(storageKey, JSON.stringify(value));
@@ -67,7 +76,9 @@ export const novelStateStore = {
   }
 }
 
-// Store for the bookmarked novels
+/**
+ * Store for the bookmarked novels
+ */
 export const bookmarkedNovelStore = {
   // Load the bookmarked novels from the localStorage
   load(validNames) {

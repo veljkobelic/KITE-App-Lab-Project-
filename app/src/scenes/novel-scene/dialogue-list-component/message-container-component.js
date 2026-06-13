@@ -12,7 +12,7 @@ export class MessageContainer extends HTMLElement {
    * @param {*} isUser Whether this message is the result of a user choice
    * @param {*} characterId The ID of the Character that speaks this message
    * @param {*} isInstant Whether the message is added without an animation
-   * @returns 
+   * @returns a promise for the created messageBox
    */
   addMessage(text, isUser = false, characterId, isInstant = false) {
     return new Promise((resolve) => {
@@ -67,8 +67,6 @@ export class MessageContainer extends HTMLElement {
           },
         });
       }
-
-      
     })
   }
 }

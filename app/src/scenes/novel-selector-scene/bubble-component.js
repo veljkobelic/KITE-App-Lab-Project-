@@ -99,7 +99,9 @@ export function createBubble(novel) {
   });
 }
 
-// Add or remove the hex bookmark marker
+/**
+ * Add or remove the hex bookmark marker
+ */
 export function refreshHexBookmarkMarker(novelName) {
   const hex = this.querySelector(`#novel-hexes [data-id="${CSS.escape(novelName)}"]`);
   if (!hex) return;
@@ -118,11 +120,18 @@ export function refreshHexBookmarkMarker(novelName) {
   }
 }
 
+/**
+ * Removes the contents of the bubble element.
+ */
 export function removeBubble() {
   const bubble = document.getElementById('bubble');
   bubble.replaceChildren();
 }
 
+/**
+ * Plays the animation for the bubble element.
+ * @param {*} destination The position the bubble shoud move to
+ */
 export function bubbleAnimation(destination) {
 
   let frame = 0;

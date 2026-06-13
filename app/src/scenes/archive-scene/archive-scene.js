@@ -5,10 +5,6 @@ import { fetchFromJson } from "../../shared-services/fetch-service.js";
 
 class ArchiveScene extends HTMLElement {
 
-  constructor() {
-    super();
-  }
-
   async connectedCallback() {
 
     this.novelData = await fetchFromJson("assets/json/novels.json");
@@ -56,6 +52,9 @@ class ArchiveScene extends HTMLElement {
     });
   }
 
+  /**
+   * Adds a novel Heading for each Archive Storage Entry.
+   */
   addHeadings() {
     this.instanceData = getArchiveData(true);
     Object.entries(this.instanceData).forEach(([key, value]) => {
@@ -64,6 +63,9 @@ class ArchiveScene extends HTMLElement {
     });
   }
 
+  /**
+   * Creates the PopUp element.
+   */
   createPopUp() {
     this.popupContainer = this.querySelector('#popup-container');
     let popUp = document.createElement('div');
@@ -73,6 +75,9 @@ class ArchiveScene extends HTMLElement {
     this.popupContainer.appendChild(popUp);
   }
 
+  /**
+   * Adds the Informational Text, that shows, when no entry is present.
+   */
   addEmptyinfoText() {
     const novelContainer = this.querySelector("#novel-container");
     let emptyText = document.createElement("p");

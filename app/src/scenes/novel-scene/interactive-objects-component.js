@@ -4,6 +4,11 @@ export class InteractiveObjects extends HTMLElement {
 
   data;
 
+  /**
+   * Creates a new InteractiveObjects element.
+   * @param {*} interactiveObjectsData the data for all interactive Objects in this novel
+   * @returns The newly created element
+   */
   static create(interactiveObjectsData) {
     const newInteractiveObjects = document.createElement('interactive-objects');
     newInteractiveObjects.data = interactiveObjectsData;
