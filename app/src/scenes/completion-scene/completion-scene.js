@@ -1,6 +1,9 @@
 import "../../shared-components/headers/back-header.js";
 import { playAudio } from "../../shared-services/audio-playing-service.js";
 import { fetchAiFeedback } from "../../shared-services/ai-feedback-service.js";
+import { CopyToast } from "./copy-toast-component.js";
+
+const COPY_TOAST_TEXT = "Das Feedback wurde in die Zwischenablage kopiert.";
 
 const LOADING_INFO_TEXT =
   "Das Feedback wird gerade geladen. Dies dauert durchschnittlich zwischen 30 und 60 Sekunden. Solltest du nicht so lange warten wollen, kannst du dir das Feedback einfach im Archiv anschauen, sobald es fertig ist.";
@@ -17,7 +20,7 @@ class CompletionScene extends HTMLElement {
   }
 
   connectedCallback() {
-    this.className = "flex flex-col w-full h-full bg-bright font-sans overflow-hidden";
+    this.className = "relative flex flex-col w-full h-full bg-bright font-sans overflow-hidden";
 
     const header = document.createElement("back-header");
     header.addEventListener("sm-back", (e) => {
@@ -156,10 +159,7 @@ class CompletionScene extends HTMLElement {
 
     copyBtn.addEventListener("click", () => {
       navigator.clipboard.writeText(this.feedbackText);
-      label.innerText = "Kopiert!";
-      setTimeout(() => {
-        label.innerText = "Kopieren";
-      }, 2000);
+      CopyToast.show(this, COPY_TOAST_TEXT);
     });
 
     return copyBtn;
