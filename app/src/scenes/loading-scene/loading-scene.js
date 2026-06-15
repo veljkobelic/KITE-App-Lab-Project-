@@ -1,6 +1,6 @@
-import { fetchFromJson } from "../shared-services/fetch-service.js";
-import { ImageLoadingService } from "../shared-services/image-loading-service.js";
-import { TermsConsentScene } from "./terms-consent-scene/terms-consent-scene.js";
+import { fetchFromJson } from "../../shared-services/fetch-service.js";
+import { ImageLoadingService } from "../../shared-services/image-loading-service.js";
+import { TermsConsentScene } from "../terms-consent-scene/terms-consent-scene.js";
 
 class LoadingScene extends HTMLElement {
 

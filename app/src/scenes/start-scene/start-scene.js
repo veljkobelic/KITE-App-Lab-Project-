@@ -1,4 +1,4 @@
-import { fetchFromJson } from "../shared-services/fetch-service.js";
+import { fetchFromJson } from "../../shared-services/fetch-service.js";
 
 class StartScene extends HTMLElement {
 

@@ -100,6 +100,9 @@ export class EventResolver extends HTMLElement {
         playAudio(this.currentEvent.audioClipToPlay);
         break;
 
+      case 16: //Bias Event
+        break;
+        
       case 1: //Set Background Event (This case does not exist)
       case 7: //End Novel Event (This case does not exist)
       case 8: //Save Persistent Event (This case does not exist)
@@ -107,7 +110,6 @@ export class EventResolver extends HTMLElement {
       case 12: //Mark Bias Event (This case does not exist)
       case 13: //Save Variable Event (This case does not exist)
       case 14: //Add Feedback Event (This case does not exist)
-      case 16: //???
       default:
         console.warn(`Unknown event with Id ${this.currentEvent['id']}`);
     }

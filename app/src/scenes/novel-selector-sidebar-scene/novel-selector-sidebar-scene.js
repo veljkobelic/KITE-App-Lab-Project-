@@ -1,5 +1,5 @@
-import { fetchFromJson } from '../shared-services/fetch-service.js';
-import '../shared-components/headers/closing-header-component.js';
+import { fetchFromJson } from '../../shared-services/fetch-service.js';
+import '../../shared-components/headers/closing-header-component.js';
 
 class NovelSelectorSidebarScene extends HTMLElement {
 

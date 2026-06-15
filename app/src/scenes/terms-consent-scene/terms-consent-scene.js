@@ -134,11 +134,11 @@ export class TermsConsentScene extends HTMLElement {
 
   // Navigate to the intro novel
   async navigateToIntroNovel() {
-    const sm = document.querySelector("scene-manager");
-    if (!sm) return;
     const einstiegNovel = await this.loadEinstiegNovel();
-    if (!einstiegNovel) return;
-    sm.dispatchEvent(
+    if (!einstiegNovel) {
+      throw "Intro Novel not Found"
+    };
+    this.dispatchEvent(
       new CustomEvent("sm-switch-scene", {
         detail: {
           scene: "novel-scene",
@@ -152,7 +152,7 @@ export class TermsConsentScene extends HTMLElement {
   // Load the einstieg novel
   async loadEinstiegNovel() {
     try {
-      const data = fetchFromJson("assets/json/novels.json");
+      const data = await fetchFromJson("assets/json/novels.json");
       return data.visualNovels.find((novel) => novel.name === "Einstieg") ?? null;
     } catch {
       return null;

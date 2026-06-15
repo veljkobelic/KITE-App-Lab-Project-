@@ -1,10 +1,10 @@
-import "./scenes/loading-scene.js";
-import "./scenes/start-scene.js";
+import "./scenes/loading-scene/loading-scene.js";
+import "./scenes/start-scene/start-scene.js";
 import "./scenes/settings-scene/settings-scene.js";
 import "./scenes/novel-scene/novel-scene.js";
 import "./scenes/novel-selector-scene/novel-selector-scene.js";
 import "./scenes/links-scene/links-scene.js";
-import "./scenes/novel-selector-sidebar-scene.js";
+import "./scenes/novel-selector-sidebar-scene/novel-selector-sidebar-scene.js";
 import "./scenes/bookmarks-scene/bookmarks-scene.js";
 import { TermsConsentScene } from "./scenes/terms-consent-scene/terms-consent-scene.js";
 import "./scenes/legal-information-scene/legal-information-scene.js";
