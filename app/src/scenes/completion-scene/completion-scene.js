@@ -1,4 +1,4 @@
-import "../../shared-components/headers/back-header.js";
+import "../../shared-components/headers/back-header-component.js";
 import { playAudio } from "../../shared-services/audio-playing-service.js";
 import { fetchAiFeedback } from "../../shared-services/ai-feedback-service.js";
 import { CopyToast } from "./copy-toast-component.js";
@@ -169,7 +169,7 @@ class CompletionScene extends HTMLElement {
     this.dispatchEvent(
       new CustomEvent("sm-switch-scene", {
         detail: {
-          scene: "novel-selector",
+          scene: "novel-selector-scene",
           args: {
             fromCompletion: true,
             novelName: this.args?.novelName,
