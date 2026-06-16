@@ -1,9 +1,20 @@
 import "../../shared-components/headers/back-header-component.js";
 import { playAudio } from "../../shared-services/audio-playing-service.js";
+import { addDragScrolling } from "../../shared-services/drag-scrolling-service.js";
 import { fetchAiFeedback } from "../../shared-services/ai-feedback-service.js";
+import { setAiFeedback } from "../../shared-services/progress-tracking-service.js";
+import {
+  createInformationPopup,
+  showPinnedModal,
+  hidePinnedModal,
+} from "../../shared-services/information-popup-service.js";
 import { CopyToast } from "./copy-toast-component.js";
 
 const COPY_TOAST_TEXT = "Das Feedback wurde in die Zwischenablage kopiert.";
+
+const ERROR_POPUP_TEXT = "Ein unerwarteter Serverfehler ist aufgetreten.";
+
+const ERROR_POPUP_HEADING = "FEHLERMELDUNG";
 
 const LOADING_INFO_TEXT =
   "Das Feedback wird gerade geladen. Dies dauert durchschnittlich zwischen 30 und 60 Sekunden. Solltest du nicht so lange warten wollen, kannst du dir das Feedback einfach im Archiv anschauen, sobald es fertig ist.";
@@ -40,10 +51,34 @@ class CompletionScene extends HTMLElement {
     this.heading = heading;
 
     this.appendChild(this.contentContainer);
+    addDragScrolling(this.contentContainer);
+
+    this.setupErrorPopup();
 
     playAudio("SFX_ResultKI");
 
     this.loadFeedback();
+  }
+
+  /**
+   * Builds the information popup used to inform the user about errors.
+   */
+  setupErrorPopup() {
+    this.popupContainer = document.createElement("div");
+    this.popupContainer.className =
+      "pointer-events-none absolute inset-0 z-[100] grid grid-cols-1 grid-rows-1";
+
+    this.popup = createInformationPopup(ERROR_POPUP_TEXT);
+    this.popup.setHeading(ERROR_POPUP_HEADING);
+    this.popup.addEventListener("information-popup-close", () => {
+      hidePinnedModal(this.popupContainer, this.popup);
+    });
+
+    this.popupContainer.appendChild(this.popup);
+    this.appendChild(this.popupContainer);
+    // Hide AFTER the popup is connected to the DOM: its connectedCallback resets
+    // className on connect, which would otherwise wipe a "hidden" added earlier.
+    this.popup.classList.add("hidden");
   }
 
   async loadFeedback() {
@@ -51,7 +86,23 @@ class CompletionScene extends HTMLElement {
     this.renderState("loading");
 
     const { ok, feedback } = await fetchAiFeedback(dialogueText || "");
-    this.renderState(ok ? "result" : "error", feedback);
+
+    if (ok) {
+      this.saveFeedbackToArchive(feedback);
+      this.renderState("result", feedback);
+    } else {
+      this.renderState("error");
+      showPinnedModal(this.popupContainer, this.popup);
+    }
+  }
+
+  /**
+   * Persists the AI feedback text to the matching archive entry.
+   * @param {string} feedback The AI generated feedback text
+   */
+  saveFeedbackToArchive(feedback) {
+    const storageKey = this.args?.storageKey;
+    if (storageKey) setAiFeedback(storageKey, feedback);
   }
 
   renderState(state, feedbackText = "") {
@@ -104,12 +155,9 @@ class CompletionScene extends HTMLElement {
     infoText.className =
       "user-font text-[#14305d] leading-[6cqw] text-left self-start";
 
-    const bottomBtn = this.createActionButton();
-
     this.contentContainer.appendChild(topBtn);
     this.contentContainer.appendChild(infoText);
     this.contentContainer.appendChild(this.createDisclaimer());
-    this.contentContainer.appendChild(bottomBtn);
   }
 
   createActionButton(

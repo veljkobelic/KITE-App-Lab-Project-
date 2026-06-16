@@ -83,7 +83,8 @@ export class EventResolver extends HTMLElement {
             scene : `${this.tracking ? "completion-scene" : "novel-selector-scene"}`,
             args: {
               novelName: this.novelName,
-              dialogueText: this.getDialogueTranscript()
+              dialogueText: this.getDialogueTranscript(),
+              storageKey: this.storageKey
             } 
           },
           bubbles : true

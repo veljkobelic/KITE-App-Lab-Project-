@@ -90,7 +90,8 @@ class NovelScene extends HTMLElement {
             scene : `${this.eventResolver.tracking ? "completion-scene" : "novel-selector-scene"}`,
             args: {
               novelName: this.novel.name,
-              dialogueText: this.eventResolver.getDialogueTranscript()
+              dialogueText: this.eventResolver.getDialogueTranscript(),
+              storageKey: this.eventResolver.storageKey
             } 
           },
           bubbles : true
