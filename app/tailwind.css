@@ -305,6 +305,9 @@
     &::-webkit-slider-runnable-track {
       background-color: #0a1622;
     }
+    &::-webkit-slider-runnable-track {
+      margin-inline: 6cqw;
+    }
     &::-webkit-slider-thumb {
       appearance: none;
     }
@@ -321,16 +324,13 @@
       border-radius: calc(infinity * 1px);
     }
     &::-webkit-slider-thumb {
-      margin-top: -1.5cqw;
+      margin-top: -4.5cqw;
     }
     &::-moz-range-track {
       height: 4cqw;
     }
     &::-moz-range-track {
       background-color: #0a1622;
-    }
-    &::-moz-range-track {
-      margin-inline: 6cqw;
     }
     &::-moz-range-thumb {
       width: 12cqw;
