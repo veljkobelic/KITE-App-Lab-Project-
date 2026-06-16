@@ -12,11 +12,11 @@ export class CopyToast extends HTMLElement {
   connectedCallback() {
     // Full-scene overlay, centered, never blocks interaction.
     this.className =
-      "pointer-events-none absolute inset-0 z-[200] flex items-center justify-center px-[10cqw]";
+      "pointer-events-none absolute inset-0 z-[200] flex items-center justify-center px-[10cqw] pt-[40cqw]";
 
     const box = document.createElement("div");
     box.className =
-      "bg-black/85 text-white font-bold text-center text-[4cqw] leading-[5.5cqw] rounded-[2cqw] px-[6cqw] py-[5cqw] max-w-[80%] transition-opacity duration-300 opacity-0";
+      "bg-[#132034] text-white font-bold text-center text-[4cqw] leading-[5.5cqw] rounded-[2cqw] px-[6cqw] py-[5cqw] max-w-[80%] transition-opacity duration-300 opacity-0";
     box.innerText = this.message || "";
     this.appendChild(box);
 

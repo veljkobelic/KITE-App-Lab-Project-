@@ -284,6 +284,24 @@
   .row-start-1 {
     grid-row-start: 1;
   }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
   .mx-\[5cqw\] {
     margin-inline: 5cqw;
   }
@@ -373,9 +391,6 @@
   }
   .mt-\[8cqw\] {
     margin-top: 8cqw;
-  }
-  .mt-\[15cqw\] {
-    margin-top: 15cqw;
   }
   .mt-auto {
     margin-top: auto;
@@ -518,9 +533,6 @@
   .h-\[20cqw\] {
     height: 20cqw;
   }
-  .h-\[23cqw\] {
-    height: 23cqw;
-  }
   .h-\[26\.6cqw\] {
     height: 26.6cqw;
   }
@@ -604,9 +616,6 @@
   }
   .w-\[40\%\] {
     width: 40%;
-  }
-  .w-\[55cqw\] {
-    width: 55cqw;
   }
   .w-\[62cqw\] {
     width: 62cqw;
@@ -995,12 +1004,6 @@
       background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
     }
   }
-  .bg-black\/85 {
-    background-color: color-mix(in srgb, #000 85%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-black) 85%, transparent);
-    }
-  }
   .bg-blue-50\/30 {
     background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1174,6 +1177,9 @@
   }
   .pt-\[18cqw\] {
     padding-top: 18cqw;
+  }
+  .pt-\[40cqw\] {
+    padding-top: 40cqw;
   }
   .pr-\[0\.5cqw\] {
     padding-right: 0.5cqw;

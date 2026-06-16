@@ -8,7 +8,7 @@ import {
   showPinnedModal,
   hidePinnedModal,
 } from "../../shared-services/information-popup-service.js";
-import { CopyToast } from "./copy-toast-component.js";
+import { CopyToast } from "../../shared-components/copy-toast-component.js";
 
 const COPY_TOAST_TEXT = "Das Feedback wurde in die Zwischenablage kopiert.";
 
