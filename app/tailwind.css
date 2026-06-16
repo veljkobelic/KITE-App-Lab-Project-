@@ -410,6 +410,9 @@
   .-mb-\[9cqw\] {
     margin-bottom: calc(9cqw * -1);
   }
+  .mb-\[1\.2cqw\] {
+    margin-bottom: 1.2cqw;
+  }
   .mb-\[2\.4cqw\] {
     margin-bottom: 2.4cqw;
   }
@@ -735,6 +738,9 @@
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .zoom-120 {
+    zoom: 120%;
   }
   .cursor-default {
     cursor: default;
@@ -1066,6 +1072,12 @@
   }
   .bg-\[length\:auto_100\%\] {
     background-size: auto 100%;
+  }
+  .bg-\[length\:auto_110\%\] {
+    background-size: auto 110%;
+  }
+  .bg-\[length\:auto_150\%\] {
+    background-size: auto 150%;
   }
   .bg-contain {
     background-size: contain;
