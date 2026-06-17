@@ -149,7 +149,7 @@ export class TermsConsentScene extends HTMLElement {
     );
   }
 
-  // Load the einstieg novel
+  // Load the intro novel
   async loadEinstiegNovel() {
     try {
       const data = await fetchFromJson("assets/json/novels.json");
