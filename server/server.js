@@ -19,7 +19,7 @@ function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
     "Content-Length": Buffer.byteLength(body),
-    "Access-Control-Allow-Origin": "https://team-04-d7efe7.pages.it.hs-heilbronn.de/", // Allow all origins to access the resource. For GitLab Pages.
+    "Access-Control-Allow-Origin": "https://team-04-d7efe7.pages.it.hs-heilbronn.de", // Allow origin to send resources
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS", // Allow the following methods to access the resource.
     "Access-Control-Allow-Headers": "Content-Type", // Allow the following headers to be sent with the request.
   });
@@ -76,7 +76,7 @@ function handleRequest(req, res) {
   // Handling CORS preflight requests.
   if (method === "OPTIONS") {
     res.writeHead(204, {
-      "Access-Control-Allow-Origin": "https://team-04-d7efe7.pages.it.hs-heilbronn.de/",
+      "Access-Control-Allow-Origin": "https://team-04-d7efe7.pages.it.hs-heilbronn.de",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     });
