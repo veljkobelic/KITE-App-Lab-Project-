@@ -61,7 +61,7 @@ async function generateGeminiFeedback(dialogueText) {
 
               Richte den Text in der Du-Form an die Spielerin. Sei wohlwollend und ermunternd. Sprich die Spielerin nicht mit ihrem Namen an. Formuliere den Text aus einer unbestimmten Ich-Perspektive. 
 
-              Bitte sende kein markdown Format zurück und übergebe einen normalen Fließtext mit Abschnitten falls sinnvoll.`
+              Bitte sende kein markdown Format zurück, und markiere keinen Text oder Überschrift als fett und übergebe einen normalen Fließtext mit Abschnitten falls sinnvoll.`
       }]
     }],
     generationConfig: {
