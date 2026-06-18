@@ -35,7 +35,7 @@ export function createBubble(novel) {
         style = "background-color: ${novel.novelColor}"
       >
         <!-- Text-Inhalt -->
-        <p class="user-font p-[3.2cqw] font-semibold leading-normal mb-[1.2cqw]">
+        <p class="user-font p-[3.2cqw] font-normal leading-normal mb-[1.2cqw]">
           ${novel.description}
         </p>
 
